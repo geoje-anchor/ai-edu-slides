@@ -1,0 +1,1578 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 실무 적용 워크숍 — 2회차 | 거제대학교 앵커사업단</title>
+<meta name="description" content="AI 실무 적용 워크숍 2회차 — AI 3사 비교 · 개인비서로 죽는 시간 줄이기 (3시간 180분 과정). 거제대학교 앵커사업단 옥영희.">
+<link rel="icon" href="assets/pini-favicon.png" type="image/png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --green:#03C75A;
+  --green-d:#02A64B;
+  --green-dd:#028C3F;
+  --green-soft:#E8F9EF;
+  --green-line:#C6EFD6;
+  --charcoal:#1E2022;
+  --ink:#26292C;
+  --muted:#6E757D;
+  --bg:#F5F6F8;
+  --line:#E3E7EC;
+  --white:#fff;
+  --blue:#4285F4;
+  --claude:#D97757;
+  --warn:#C2410C;
+  --warn-bg:#FFF7EC;
+  --warn-line:#F1D7A7;
+  --ok:#028C3F;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:#E9ECF0;
+  color:var(--ink);
+  font-family:'Pretendard Variable',Pretendard,'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow:hidden;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+button{font-family:inherit}
+
+/* ---------- viewer ---------- */
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;flex:none;position:relative;transform-origin:center center}
+.slide{
+  position:absolute;inset:0;width:1280px;height:720px;
+  background:var(--white);border-radius:16px;overflow:hidden;
+  display:none;flex-direction:column;
+  font-size:22px;line-height:1.45;
+  padding:1.55em 2.4em 1.2em;
+  box-shadow:0 30px 90px rgba(30,32,34,.28);
+}
+.slide.active{display:flex}
+.slide::before{
+  content:"";position:absolute;left:0;top:0;height:.3em;width:100%;
+  background:linear-gradient(90deg,var(--green) 0%,#37D57C 55%,#BDF3D2 100%);
+}
+
+/* top bar */
+.s-top{display:flex;align-items:center;justify-content:space-between;gap:1em;margin-bottom:.3em;font-size:.62em;line-height:1.2}
+.s-brand{display:flex;align-items:center;gap:.5em;font-weight:700;color:var(--muted);letter-spacing:.01em}
+.s-brand img{height:2.1em;width:auto;display:block}
+.s-pg{font-weight:800;color:var(--green-dd);font-variant-numeric:tabular-nums;letter-spacing:.04em;white-space:nowrap}
+.light .s-brand{color:#D5DADF}
+.light .s-pg{color:#6BE39D}
+
+/* head */
+.s-head{margin-bottom:.45em}
+.kicker{
+  display:inline-block;font-size:.63em;font-weight:800;color:var(--green-dd);
+  background:var(--green-soft);border-radius:999px;padding:.38em .95em;letter-spacing:.02em;
+}
+.kicker.light{background:rgba(3,199,90,.18);color:#7BEEAA}
+.s-title{margin:.32em 0 0;font-size:1.82em;line-height:1.2;font-weight:800;color:var(--charcoal);letter-spacing:-.025em}
+.s-sub{margin:.28em 0 0;font-size:.8em;color:var(--muted);font-weight:500}
+
+/* body */
+.s-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.6em}
+
+/* common */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.65em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.55em}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9em;padding:.8em .95em}
+.ic{width:1.25em;height:1.25em;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.f-arrow{font-size:1.5em;font-weight:800;color:var(--green);line-height:1;flex:none}
+.msg-banner{
+  display:flex;align-items:center;gap:.65em;
+  background:linear-gradient(100deg,var(--green) 0%,var(--green-d) 100%);
+  color:#fff;border-radius:.9em;padding:.75em 1.05em;
+  font-size:.95em;font-weight:700;line-height:1.4;
+  box-shadow:0 .35em .9em rgba(3,199,90,.22);
+}
+.msg-banner img{height:2.2em;width:auto;flex:none;filter:drop-shadow(0 .1em .2em rgba(0,0,0,.2))}
+.msg-banner .hl{color:#FFF3A8}
+.msg-banner.slim{font-size:.84em;padding:.6em .95em;margin-top:0}
+.msg-banner.dark{background:linear-gradient(100deg,var(--charcoal) 0%,#33383c 100%);box-shadow:0 .35em .9em rgba(30,32,34,.22)}
+
+/* ---------- slide 1 cover ---------- */
+.s-cover{
+  background:
+    radial-gradient(50em 30em at 88% 12%, #DFF8E9 0%, rgba(223,248,233,.5) 40%, rgba(255,255,255,0) 72%),
+    linear-gradient(155deg,#FFFFFF 0%,#F1FBF5 100%);
+  color:var(--charcoal);
+}
+.s-cover::before{background:linear-gradient(90deg,var(--green) 0%,#22CE6E 55%,#9BF0BE 100%)}
+.cover-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:.8em}
+.cover-left{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.cover-badge{
+  font-size:.62em;font-weight:700;letter-spacing:.02em;color:var(--green-dd);
+  border:1px solid var(--green-line);background:var(--green-soft);
+  border-radius:999px;padding:.45em 1em;margin-bottom:.8em;
+}
+.cover-title{margin:0;font-size:2.36em;line-height:1.12;font-weight:900;letter-spacing:-.04em;color:var(--charcoal)}
+.cover-title span{display:block;margin-top:.1em;font-size:.8em;font-weight:800;color:var(--green);letter-spacing:-.015em}
+.cover-sub{margin:.5em 0 .8em;font-size:1.04em;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.searchbar{
+  width:100%;display:flex;align-items:center;gap:.55em;
+  background:#fff;border:.12em solid var(--green);border-radius:999px;
+  padding:.38em .42em .38em 1em;font-size:.78em;
+  box-shadow:0 .4em 1.1em rgba(3,199,90,.16);
+  margin-bottom:.95em;
+}
+.sb-ic{width:1.2em;height:1.2em;flex:none;stroke:var(--green);fill:none;stroke-width:2.4;stroke-linecap:round}
+.sb-text{flex:1;min-width:0;color:#8B939B;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center}
+.sb-caret{display:inline-block;width:.09em;height:1.05em;background:var(--green);margin-left:.14em;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sb-btn{flex:none;background:var(--green);color:#fff;border-radius:999px;padding:.46em 1.05em;font-weight:800;font-size:.92em}
+.cover-meta{display:flex;gap:1.3em;flex-wrap:wrap}
+.cm{padding-left:.85em;border-left:.18em solid var(--green)}
+.cm small{display:block;font-size:.52em;letter-spacing:.14em;color:var(--green-dd);font-weight:800;margin-bottom:.18em}
+.cm b{display:block;font-size:.8em;font-weight:800;letter-spacing:-.01em;color:var(--charcoal)}
+.cm span{display:block;font-size:.58em;color:var(--muted);margin-top:.18em;font-weight:500}
+.cover-right{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+.rank-card{
+  width:100%;background:linear-gradient(160deg,#03C75A 0%,#02A04A 100%);
+  color:#fff;border-radius:1.25em;padding:.95em 1em 1em;
+  box-shadow:0 .6em 1.5em rgba(3,199,90,.3);
+}
+.rank-head{display:flex;justify-content:space-between;align-items:center;font-size:.58em;font-weight:800;letter-spacing:.04em;opacity:.95}
+.rank-title{margin-top:.35em;font-size:1.02em;font-weight:900;letter-spacing:-.02em}
+.rank-list{display:grid;grid-template-columns:1fr 1fr;gap:.3em .45em;margin-top:.6em}
+.rank-item{display:flex;align-items:baseline;gap:.35em;background:rgba(255,255,255,.15);border-radius:.5em;padding:.34em .5em;font-size:.62em;font-weight:700;line-height:1.25}
+.rank-item i{font-style:normal;font-weight:900;color:#FFF08A;min-width:.85em}
+.rank-foot{margin-top:.65em;font-size:.56em;font-weight:600;opacity:.9}
+
+/* ---------- slide 2 reminder ---------- */
+.target-box{display:flex;align-items:center;gap:.7em;background:#F5FCF8;border:1.5px dashed var(--green-line);border-radius:.85em;padding:.58em .9em}
+.target-label{flex:none;font-size:.58em;font-weight:800;color:#fff;background:var(--charcoal);border-radius:.45em;padding:.38em .7em;letter-spacing:.04em}
+.target-box p{margin:0;font-size:.8em;font-weight:600;color:var(--ink)}
+.target-box strong{color:var(--green-dd);font-weight:800}
+.rem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em}
+.rem-card{background:#fff;border:1px solid var(--line);border-radius:.95em;padding:.8em .9em;display:flex;flex-direction:column;gap:.22em;position:relative;overflow:hidden}
+.rem-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:.24em;background:var(--green)}
+.rem-no{font-size:.62em;font-weight:900;color:var(--green-dd);background:var(--green-soft);border-radius:.4em;align-self:flex-start;padding:.22em .55em;letter-spacing:.05em}
+.rem-card b{font-size:.96em;font-weight:800;color:var(--charcoal);letter-spacing:-.01em;margin-top:.15em}
+.rem-card p{margin:0;font-size:.7em;color:var(--muted);line-height:1.42}
+.rem-eg{margin-top:.25em;padding-top:.3em;border-top:1px dashed var(--line);font-size:.66em;color:var(--ink)}
+.rem-eg b{font-size:1em;color:var(--green-dd)}
+.done-chips{display:flex;align-items:center;gap:.4em;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:.85em;padding:.55em .8em}
+.done-chips .cap{font-size:.62em;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.chip{font-size:.64em;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.32em .7em;color:var(--ink);white-space:nowrap}
+.chip.g{background:var(--green-soft);border-color:var(--green-line);color:var(--green-dd)}
+
+/* ---------- slide 3-4 making-of ---------- */
+.steps{display:flex;flex-direction:column;gap:.55em}
+.step{
+  display:grid;grid-template-columns:1.9em minmax(0,1.45fr) 1.5em minmax(0,1fr);
+  grid-template-areas:"no quote arrow result";
+  align-items:center;gap:.55em;
+  background:var(--bg);border:1px solid var(--line);border-radius:.9em;padding:.65em .85em;
+}
+.step-no{grid-area:no;width:1.75em;height:1.75em;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.95em}
+.step-quote{grid-area:quote;min-width:0}
+.say{display:flex;align-items:center;gap:.35em;font-size:.55em;font-weight:800;color:var(--green-dd);letter-spacing:.04em;margin-bottom:.22em}
+.say::before{content:"";width:.45em;height:.45em;border-radius:50%;background:var(--green);flex:none}
+.step-quote p{margin:0;font-size:.86em;line-height:1.42;font-weight:700;color:var(--charcoal);letter-spacing:-.015em}
+.step-quote p::before{content:"“";color:var(--green);font-weight:900}
+.step-quote p::after{content:"”";color:var(--green);font-weight:900}
+.step-quote.long p{font-size:.72em;font-weight:600;line-height:1.42}
+.step-arrow{grid-area:arrow;display:flex;align-items:center;justify-content:center}
+.step-arrow .f-arrow{font-size:1.7em}
+.step-result{grid-area:result;min-width:0;border-left:.2em solid var(--green);padding:.15em 0 .15em .7em}
+.step-result b{display:block;font-size:.88em;line-height:1.32;color:var(--green-dd);font-weight:800;letter-spacing:-.01em}
+.step-result span{display:block;font-size:.64em;color:var(--muted);line-height:1.4;margin-top:.2em;font-weight:500}
+.make-note{margin:0;font-size:.6em;color:var(--muted);text-align:right;font-weight:500}
+.mk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em}
+.mk-card{background:var(--bg);border:1px solid var(--line);border-radius:.9em;padding:.75em .8em;display:flex;flex-direction:column;gap:.4em}
+.mk-q{background:#fff;border:1.5px dashed var(--green-line);border-radius:.7em;padding:.5em .65em;font-size:.74em;font-weight:800;color:var(--charcoal);line-height:1.38;position:relative}
+.mk-q::before{content:"“";color:var(--green);font-weight:900}
+.mk-q::after{content:"”";color:var(--green);font-weight:900}
+.mk-q .tag{display:block;font-size:.72em;font-weight:800;color:var(--green-dd);letter-spacing:.03em;margin-bottom:.14em}
+.mk-arrow{color:var(--green);font-weight:900;font-size:.95em;line-height:1;text-align:center}
+.mk-res b{display:block;font-size:.82em;font-weight:800;color:var(--green-dd);line-height:1.32}
+.mk-res span{display:block;font-size:.64em;color:var(--muted);line-height:1.42;margin-top:.15em}
+
+/* ---------- slide 5 timetable ---------- */
+.timeline{display:flex;gap:.45em;align-items:stretch}
+.tl{
+  border-radius:.75em;padding:.45em .6em;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;min-width:0;
+  background:var(--bg);border:1px solid var(--line);
+}
+.tl.lesson{background:linear-gradient(155deg,var(--green) 0%,var(--green-dd) 100%);color:#fff;border:none}
+.tl.break{flex:0 0 4.4em;background:#FFF7E6;border-color:#F3D9A6;color:#8A5A14;padding:.3em .2em}
+.tl b{font-size:.86em;line-height:1.2;font-weight:800}
+.tl span{font-size:.64em;opacity:.9;font-weight:600}
+.tl em{font-style:normal;font-size:.56em;opacity:.9;margin-top:.16em;font-weight:500}
+.tt-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em}
+.tt-card{background:#fff;border:1px solid var(--line);border-radius:.9em;padding:.7em .85em;position:relative}
+.tt-card .tt-head{display:flex;align-items:center;gap:.45em;margin-bottom:.38em}
+.tt-card .tt-badge{font-size:.56em;font-weight:800;color:#fff;background:var(--green);border-radius:.4em;padding:.3em .55em;letter-spacing:.02em}
+.tt-card h3{margin:0;font-size:.9em;font-weight:800;color:var(--charcoal);letter-spacing:-.01em}
+.tt-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.2em}
+.tt-card li{font-size:.7em;color:var(--ink);line-height:1.4;display:flex;gap:.4em;align-items:baseline}
+.tt-card li::before{content:"›";color:var(--green);font-weight:900;flex:none}
+.roadmap{display:flex;align-items:center;flex-wrap:wrap;gap:.3em;font-size:.6em}
+.roadmap .rm-cap{font-weight:800;color:var(--charcoal);margin-right:.25em}
+.roadmap .rm{background:var(--green-soft);color:var(--green-dd);border-radius:999px;padding:.3em .7em;font-weight:700;white-space:nowrap}
+.roadmap .rm.now{background:var(--charcoal);color:#fff}
+.roadmap .rm-arrow{color:#B4C0C8;font-weight:800}
+
+/* ---------- slide 6 any AI ---------- */
+.statement{
+  font-size:1.28em;font-weight:800;color:var(--charcoal);letter-spacing:-.025em;line-height:1.34;
+}
+.statement mark{background:linear-gradient(transparent 58%,#BDF3D2 58%);color:inherit;padding:0 .08em}
+.flip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em}
+.flip-card{background:var(--bg);border:1px solid var(--line);border-radius:.9em;padding:.65em .8em;display:flex;flex-direction:column;gap:.3em}
+.flip-card .fh{display:flex;align-items:center;gap:.4em;font-size:.84em;font-weight:800;color:var(--charcoal)}
+.flip-card .fh .dot{width:.55em;height:.55em;border-radius:50%;flex:none;background:var(--green)}
+.flip-card.c2 .fh .dot{background:var(--claude)}
+.flip-card.c3 .fh .dot{background:var(--blue)}
+.flip-rows{display:flex;flex-direction:column;gap:.26em}
+.flip-row{display:flex;align-items:center;gap:.4em;font-size:.66em;line-height:1.32;color:var(--ink)}
+.flip-row .d{flex:none;font-size:.86em;font-weight:800;color:#fff;background:var(--charcoal);border-radius:.35em;padding:.14em .45em;letter-spacing:.01em}
+.flip-row.new .d{background:var(--green)}
+.flip-row b{font-weight:800;color:var(--charcoal)}
+.take3{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em}
+.tk{display:flex;gap:.5em;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:.85em;padding:.6em .75em}
+.tk .tno{flex:none;width:1.25em;height:1.25em;border-radius:50%;background:var(--green);color:#fff;font-size:.7em;display:flex;align-items:center;justify-content:center;font-weight:900;margin-top:.1em}
+.tk p{margin:0;font-size:.7em;line-height:1.42;color:var(--ink)}
+.tk b{color:var(--charcoal);font-weight:800}
+
+/* ---------- slide 7 comparison table ---------- */
+.cmp-wrap{border:1px solid var(--line);border-radius:.9em;overflow:hidden;background:#fff}
+.cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.615em;line-height:1.38}
+.cmp th,.cmp td{padding:.42em .5em;vertical-align:top;text-align:left;border-bottom:1px solid #EDF0F3}
+.cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
+.cmp thead th{background:var(--charcoal);color:#fff;font-weight:800;padding:.5em .55em;border-bottom:0}
+.cmp thead th.rowh{background:#111315;width:15%;font-size:.92em;color:#C9D0D6;letter-spacing:.03em}
+.cmp thead th .co{display:flex;align-items:center;gap:.4em;font-size:1.12em;letter-spacing:-.01em}
+.cmp thead th .co i{font-style:normal;width:.6em;height:.6em;border-radius:50%;background:#37D57C;flex:none}
+.cmp thead th.c2 .co i{background:var(--claude)}
+.cmp thead th.c3 .co i{background:#7CA8F7}
+.cmp thead th small{display:block;font-size:.76em;font-weight:500;opacity:.8;margin-top:.12em;letter-spacing:0}
+.cmp tbody th{background:var(--bg);color:var(--charcoal);font-weight:800;width:15%;font-size:.95em}
+.cmp td{color:var(--ink)}
+.cmp td b{color:var(--charcoal);font-weight:800}
+.cmp td .li{display:block}
+.cmp td .li + .li{margin-top:.14em}
+.cmp-note{margin:0;font-size:.56em;color:var(--muted);font-weight:500;text-align:right}
+.cmp-note b{color:var(--green-dd)}
+
+/* ---------- slide 8 UI structure ---------- */
+.ui-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em}
+.ui-win{border:1px solid var(--line);border-radius:.8em;overflow:hidden;background:#fff;display:flex;flex-direction:column;min-width:0}
+.ui-bar{display:flex;align-items:center;gap:.28em;background:var(--charcoal);color:#fff;padding:.34em .55em;font-size:.56em;font-weight:800}
+.ui-bar .dot{width:.55em;height:.55em;border-radius:50%;background:#5B6168}
+.ui-bar .ttl{margin-left:.4em;letter-spacing:.01em}
+.ui-body{display:flex;flex:1;min-height:0;font-size:.5em;line-height:1.3}
+.ui-side{width:35%;background:var(--bg);border-right:1px solid var(--line);padding:.4em .35em;display:flex;flex-direction:column;gap:.2em}
+.ui-side .si{padding:.26em .35em;border-radius:.4em;color:#555D64;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ui-side .si.on{background:var(--green-soft);color:var(--green-dd);font-weight:800}
+.ui-main{flex:1;min-width:0;padding:.42em;display:flex;flex-direction:column;gap:.28em}
+.ui-pill{align-self:flex-start;background:var(--green-soft);color:var(--green-dd);border:1px solid var(--green-line);border-radius:999px;padding:.18em .5em;font-weight:800;font-size:.94em;white-space:nowrap}
+.ui-bubble{background:var(--charcoal);color:#fff;border-radius:.6em .6em .12em .6em;padding:.28em .5em;font-size:.92em;align-self:flex-end;max-width:92%}
+.ui-art{border:1px dashed var(--green);border-radius:.5em;padding:.3em .4em;color:var(--green-dd);font-weight:800;font-size:.9em;background:#F3FCF6;text-align:center;margin-top:auto}
+.ui-cap{display:flex;gap:.2em .3em;flex-wrap:wrap;padding:.34em .5em .38em;border-top:1px solid var(--line);background:#fff}
+.ui-cap span{font-size:.5em;font-weight:700;color:var(--muted);background:var(--bg);border-radius:.4em;padding:.2em .45em;line-height:1.25}
+.mt-wrap{border:1px solid var(--line);border-radius:.85em;overflow:hidden}
+.mt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.6em;line-height:1.32}
+.mt th,.mt td{padding:.34em .5em;text-align:left;vertical-align:top;border-bottom:1px solid #EDF0F3}
+.mt tr:last-child th,.mt tr:last-child td{border-bottom:0}
+.mt thead th{background:var(--bg);color:var(--muted);font-weight:800;font-size:.92em;border-bottom:1px solid var(--line)}
+.mt tbody th{background:var(--charcoal);color:#fff;font-weight:800;width:14%}
+.mt td b{color:var(--charcoal);font-weight:800}
+.mt td i{font-style:normal;color:var(--green-dd);font-weight:800}
+
+/* ---------- slide 9 vs ---------- */
+.vs-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:.45em;align-items:stretch}
+.vs-card{border:1px solid var(--line);border-radius:.95em;padding:.7em .85em;background:#fff}
+.vs-card.q{border-top:.28em solid #9AA3AB;background:#FBFCFD}
+.vs-card.a{border-top:.28em solid var(--green);background:#F5FCF8}
+.vs-card h3{margin:0 0 .3em;font-size:.95em;font-weight:800;color:var(--charcoal);display:flex;align-items:center;gap:.4em}
+.vs-tag{font-size:.52em;font-weight:800;border-radius:.4em;padding:.22em .5em;background:var(--bg);color:var(--muted)}
+.vs-card.a .vs-tag{background:var(--green-soft);color:var(--green-dd)}
+.vs-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.25em}
+.vs-card li{font-size:.72em;line-height:1.42;color:var(--ink);display:flex;gap:.4em;align-items:baseline}
+.vs-card li::before{content:"·";font-weight:900;flex:none;color:#9AA3AB}
+.vs-card.a li::before{color:var(--green)}
+.vs-card li b{color:var(--charcoal);font-weight:800}
+.vs-mid{align-self:center;width:2.1em;height:2.1em;border-radius:50%;background:var(--charcoal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.78em;letter-spacing:.02em}
+.flow4{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:.3em}
+.fstep{background:var(--bg);border:1px solid var(--line);border-radius:.8em;padding:.5em .6em;min-width:0}
+.fstep .fn{font-size:.56em;font-weight:900;color:var(--green-dd);letter-spacing:.06em}
+.fstep b{display:block;font-size:.8em;font-weight:800;color:var(--charcoal);margin-top:.1em}
+.fstep span{display:block;font-size:.6em;color:var(--muted);line-height:1.38;margin-top:.14em}
+.flow4 .f-arrow{font-size:1.05em}
+
+/* ---------- slide 10 ecosystem ---------- */
+.eco-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5em}
+.eco-card{background:var(--bg);border:1px solid var(--line);border-radius:.85em;padding:.55em .65em;display:flex;flex-direction:column;gap:.16em;min-width:0}
+.eco-name{display:flex;align-items:baseline;gap:.35em}
+.eco-name b{font-size:.95em;font-weight:800;color:var(--charcoal);letter-spacing:-.01em}
+.eco-name small{font-size:.56em;font-weight:700;color:var(--muted)}
+.eco-desc{margin:0;font-size:.64em;line-height:1.4;color:var(--ink)}
+.eco-tag{margin-top:auto;font-size:.54em;font-weight:800;color:var(--green-dd);background:var(--green-soft);border-radius:.4em;align-self:flex-start;padding:.18em .5em}
+.eco-card.me{background:linear-gradient(160deg,var(--green) 0%,var(--green-dd) 100%);border:none;color:#fff}
+.eco-card.me .eco-name b{color:#fff}
+.eco-card.me .eco-name small{color:#DDFAEA}
+.eco-card.me .eco-desc{color:#F1FFF7}
+.eco-card.me .eco-tag{background:rgba(255,255,255,.2);color:#fff}
+.eco-card.tip{background:#fff;border:1.5px dashed var(--green-line)}
+.eco-card.tip .eco-name b{color:var(--green-dd)}
+
+/* ---------- slide 11 call case ---------- */
+.case-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:.55em}
+.call-card{background:var(--bg);border:1px solid var(--line);border-radius:.9em;padding:.6em .8em}
+.call-head{display:flex;align-items:center;gap:.4em;font-size:.64em;font-weight:800;color:var(--green-dd);margin-bottom:.28em;letter-spacing:.01em}
+.call-head .ph{width:1.15em;height:1.15em;border-radius:50%;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.9em;flex:none}
+.call-say{margin:0;font-size:.8em;font-weight:700;color:var(--charcoal);line-height:1.42;letter-spacing:-.01em}
+.call-say::before{content:"“";color:var(--green);font-weight:900}
+.call-say::after{content:"”";color:var(--green);font-weight:900}
+.call-res{margin-top:.3em;display:flex;gap:.4em;align-items:baseline;font-size:.68em;color:var(--ink);line-height:1.4}
+.call-res .ar{color:var(--green);font-weight:900;flex:none}
+.call-res b{color:var(--green-dd);font-weight:800}
+.call-qa{margin-top:.35em;background:#fff;border:1px solid var(--green-line);border-radius:.65em;padding:.4em .6em;font-size:.66em;line-height:1.42;color:var(--ink)}
+.call-qa b{color:var(--charcoal)}
+.call-qa .who{display:inline-block;font-size:.86em;font-weight:800;color:#fff;background:var(--green);border-radius:.35em;padding:.05em .4em;margin-right:.3em}
+.call-qa .who.her{background:#66707A}
+.safe-box{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:.85em;padding:.55em .75em}
+.safe-item{display:flex;gap:.42em;align-items:flex-start}
+.safe-item .no{flex:none;width:1.25em;height:1.25em;border-radius:50%;background:#E08A2E;color:#fff;font-size:.66em;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:.1em}
+.safe-item p{margin:0;font-size:.66em;line-height:1.4;color:#7C4A12}
+.safe-item b{color:#5E3508;font-weight:800}
+
+/* ---------- slide 12 briefing ---------- */
+.brief-wrap{display:grid;grid-template-columns:1.16fr .84fr;gap:.55em;align-items:stretch}
+.brief-card{border:1px solid var(--line);border-radius:.95em;background:#fff;padding:.5em .55em .55em;box-shadow:0 .3em .9em rgba(30,32,34,.08);display:flex;flex-direction:column}
+.brief-head{display:flex;justify-content:space-between;align-items:center;font-size:.62em;font-weight:800;color:#fff;background:var(--charcoal);border-radius:.65em;padding:.4em .7em}
+.brief-head span:last-child{font-weight:600;opacity:.85}
+.brief-list{display:flex;flex-direction:column;gap:.26em;margin-top:.4em}
+.bri{display:grid;grid-template-columns:3.2em 1fr;gap:.45em;align-items:start;background:var(--bg);border-radius:.55em;padding:.34em .5em}
+.bri .cat{font-size:.54em;font-weight:900;color:#fff;background:var(--green);border-radius:.35em;padding:.2em .25em;text-align:center;letter-spacing:.02em}
+.bri .cat.c2{background:#4B8DF5}
+.bri .cat.c3{background:#E08A2E}
+.bri .cat.c4{background:#7A8691}
+.bri p{margin:0;font-size:.66em;line-height:1.38;color:var(--ink)}
+.bri p b{color:var(--charcoal);font-weight:800}
+.brief-btns{display:flex;gap:.35em;margin-top:.45em;flex-wrap:wrap}
+.bbtn{font-size:.58em;font-weight:800;border-radius:.5em;padding:.35em .6em;background:var(--green);color:#fff}
+.bbtn.ghost{background:#fff;color:var(--green-dd);border:1px solid var(--green-line)}
+.src-flow{background:var(--bg);border:1px solid var(--line);border-radius:.95em;padding:.65em .75em;display:flex;flex-direction:column;gap:.4em}
+.src-flow .sf-cap{font-size:.6em;font-weight:800;color:var(--muted);letter-spacing:.03em}
+.sf-row{display:flex;flex-direction:column;gap:.28em}
+.sf-chip{display:flex;align-items:center;justify-content:space-between;gap:.4em;background:#fff;border:1px solid var(--line);border-radius:.55em;padding:.36em .6em;font-size:.7em;font-weight:800;color:var(--charcoal)}
+.sf-chip span{font-size:.74em;font-weight:700;color:var(--muted)}
+.sf-core{align-self:center;background:var(--green);color:#fff;border-radius:999px;padding:.4em 1em;font-size:.68em;font-weight:800;letter-spacing:.01em}
+.sf-out{background:#fff;border:1px solid var(--green-line);border-radius:.6em;padding:.42em .6em;font-size:.66em;line-height:1.4;color:var(--ink)}
+.sf-out b{color:var(--green-dd);font-weight:800}
+
+/* ---------- slide 13 schedule ---------- */
+.sk-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:.55em}
+.sk-card{background:var(--bg);border:1px solid var(--line);border-radius:.9em;padding:.6em .75em}
+.sk-card h4{margin:0 0 .35em;font-size:.78em;font-weight:800;color:var(--charcoal);display:flex;align-items:center;gap:.4em}
+.sk-card h4 .ic{width:1.05em;height:1.05em;color:var(--green)}
+.cf{display:grid;grid-template-columns:4.6em 1fr;gap:.45em;align-items:center;background:#fff;border:1px solid var(--line);border-radius:.6em;padding:.36em .5em}
+.cf + .cf{margin-top:.28em}
+.cf .when{font-size:.6em;font-weight:800;color:#fff;background:var(--green);border-radius:.4em;padding:.25em .3em;text-align:center;line-height:1.25}
+.cf p{margin:0;font-size:.66em;line-height:1.38;color:var(--ink)}
+.cf p b{color:var(--charcoal);font-weight:800}
+.cf p .x{color:var(--warn);font-weight:900;margin:0 .15em}
+.task-flow{display:flex;align-items:center;gap:.4em;flex-wrap:wrap}
+.say-pill{background:#fff;border:1.5px dashed var(--green-line);border-radius:.65em;padding:.34em .6em;font-size:.68em;font-weight:700;color:var(--charcoal);line-height:1.35}
+.task-pill{display:inline-flex;align-items:center;gap:.4em;background:var(--charcoal);color:#fff;border-radius:.55em;padding:.36em .65em;font-size:.7em;font-weight:800;white-space:nowrap}
+.task-pill i{font-style:normal;font-size:.7em;background:rgba(255,255,255,.2);border-radius:.35em;padding:.1em .4em;font-weight:700}
+.sk-card p.note{margin:.35em 0 0;font-size:.62em;color:var(--muted);line-height:1.4}
+.cal2{display:grid;grid-template-columns:1fr 1fr;gap:.4em}
+.cal-box{background:#fff;border:1px solid var(--line);border-radius:.6em;padding:.42em .55em}
+.cal-box b{display:block;font-size:.72em;font-weight:800;color:var(--charcoal)}
+.cal-box span{display:block;font-size:.6em;color:var(--muted);line-height:1.35;margin-top:.1em}
+.cal-box .tagx{display:inline-block;font-size:.58em;font-weight:800;color:#fff;background:var(--green);border-radius:.35em;padding:.14em .45em;margin-bottom:.2em}
+.cal-box.c2 .tagx{background:#66707A}
+
+/* ---------- slide 14-15 practice ---------- */
+.pr-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:.55em}
+.pr-steps{display:flex;flex-direction:column;gap:.4em}
+.pr-step{display:grid;grid-template-columns:1.55em 1fr;gap:.5em;background:var(--bg);border:1px solid var(--line);border-radius:.8em;padding:.5em .7em;align-items:start}
+.pr-no{width:1.55em;height:1.55em;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.86em}
+.pr-step p{margin:0;font-size:.74em;line-height:1.42;color:var(--ink)}
+.pr-step b{color:var(--charcoal);font-weight:800}
+.pr-step code{font-family:inherit;background:#fff;border:1px solid var(--line);border-radius:.35em;padding:.02em .32em;font-weight:700;color:var(--green-dd)}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:.45em}
+.check-item{display:flex;align-items:flex-start;gap:.5em;background:var(--bg);border:1px solid var(--line);border-radius:.75em;padding:.5em .65em}
+.check-item .box{flex:none;width:1.15em;height:1.15em;border-radius:.3em;border:.14em solid var(--green);background:#fff;margin-top:.12em}
+.check-item p{margin:0;font-size:.74em;line-height:1.4;color:var(--ink)}
+.check-item b{color:var(--charcoal);font-weight:800}
+.check-item small{display:block;font-size:.8em;color:var(--muted);margin-top:.1em}
+.warn-line{display:flex;align-items:center;gap:.5em;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:.75em;padding:.48em .8em;font-size:.68em;color:#7C4A12;font-weight:600;line-height:1.4}
+.warn-ic{flex:none;width:1.3em;height:1.3em;border-radius:50%;background:#E08A2E;color:#fff;font-weight:900;font-size:.78em;display:flex;align-items:center;justify-content:center}
+.lead{margin:0;font-size:.9em;font-weight:600;color:var(--ink);line-height:1.42}
+.lead b{color:var(--green-dd);font-weight:800}
+.say-chips{display:flex;gap:.35em;flex-wrap:wrap}
+.say-chips .sc{font-size:.62em;font-weight:700;background:#fff;border:1.5px dashed var(--green-line);border-radius:999px;padding:.34em .75em;color:var(--charcoal)}
+.ws{display:flex;flex-direction:column;gap:.45em}
+.ws-row{
+  display:grid;grid-template-columns:2em 1.25fr 1.3fr 1.15fr;grid-template-areas:"no a b c";
+  align-items:center;gap:.55em;background:#fff;border:1px solid var(--line);border-radius:.8em;padding:.55em .75em;
+}
+.ws-no{grid-area:no;width:1.75em;height:1.75em;border-radius:.5em;background:var(--green-soft);color:var(--green-dd);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.92em}
+.ws-a{grid-area:a}.ws-b{grid-area:b}.ws-c{grid-area:c}
+.ws-a,.ws-b,.ws-c{min-width:0}
+.ws-label{display:block;font-size:.56em;font-weight:800;color:var(--green-dd);letter-spacing:.02em;margin-bottom:.12em}
+.ws-blank{border-bottom:.12em dashed #B9C4CC;height:1.3em}
+.ws-tip{display:flex;align-items:center;gap:.5em;font-size:.66em;color:var(--muted);background:var(--bg);border-radius:.7em;padding:.45em .75em;flex-wrap:wrap}
+.ws-tip b{color:var(--charcoal)}
+
+/* ---------- slide 16 next ---------- */
+.next-wrap{display:grid;grid-template-columns:1fr 1fr;gap:.7em;align-items:stretch}
+.col-h{margin:0 0 .4em;font-size:.9em;font-weight:800;color:var(--charcoal);letter-spacing:-.01em}
+.done-col{display:flex;flex-direction:column}
+.done-col .check-item{background:#fff}
+.next-card{
+  background:linear-gradient(155deg,var(--charcoal) 0%,#2F3A34 115%);
+  color:#fff;border-radius:.95em;padding:.8em .95em;display:flex;flex-direction:column;gap:.3em;
+  box-shadow:0 .35em .9em rgba(30,32,34,.22);
+}
+.next-badge{align-self:flex-start;font-size:.55em;font-weight:800;letter-spacing:.05em;background:var(--green);color:#fff;border-radius:999px;padding:.3em .75em}
+.next-card h3{margin:.1em 0 .1em;font-size:.98em;font-weight:800;letter-spacing:-.015em;line-height:1.3}
+.next-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.2em}
+.next-card li{font-size:.7em;line-height:1.42;display:flex;gap:.4em;align-items:baseline;color:#E7ECEA}
+.next-card li::before{content:"›";color:#5BE38F;font-weight:900}
+.next-prep{margin-top:auto;font-size:.64em;background:rgba(255,255,255,.1);border-radius:.6em;padding:.42em .65em;color:#E7ECEA}
+.next-prep b{color:#8FF3B6;margin-right:.35em}
+
+/* ---------- slide 17 end ---------- */
+.s-end{
+  background:
+    radial-gradient(58em 34em at 86% 28%, #0B7A3A 0%, rgba(3,199,90,.28) 42%, rgba(30,32,34,0) 72%),
+    linear-gradient(150deg,#1E2022 0%,#151719 100%);
+  color:#fff;
+}
+.s-end::before{background:linear-gradient(90deg,#03C75A,#9BF0BE 60%,#03C75A)}
+.s-end .end-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:.6em}
+.end-left{display:flex;flex-direction:column;align-items:flex-start}
+.end-quote{margin:.45em 0 .7em;font-size:1.62em;line-height:1.32;font-weight:800;letter-spacing:-.03em;color:#fff}
+.end-quote em{font-style:normal;color:#5BE38F}
+.end-points{display:flex;flex-wrap:wrap;gap:.4em;margin-bottom:.85em}
+.end-points span{font-size:.66em;font-weight:700;color:#E7ECEA;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:.36em .8em}
+.end-by{display:flex;align-items:baseline;gap:.7em;flex-wrap:wrap}
+.end-by b{font-size:.98em;font-weight:800;color:#fff}
+.end-by span{font-size:.7em;color:#B9C2C7;font-weight:600}
+.end-right{display:flex;justify-content:center;align-items:center}
+.end-card{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:1.1em;padding:.9em .9em;}
+.end-card-cap{font-size:.58em;font-weight:800;letter-spacing:.12em;color:#8FF3B6;margin-bottom:.45em}
+.end-search{display:flex;align-items:center;gap:.4em;background:#fff;border:.11em solid var(--green);border-radius:999px;padding:.35em .35em .35em .8em;font-size:.72em}
+.end-search .es-ic{width:1.1em;height:1.1em;stroke:var(--green);fill:none;stroke-width:2.4;flex:none}
+.end-search .es-text{flex:1;font-weight:800;color:var(--charcoal);font-size:.82em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.end-search .es-btn{background:var(--green);color:#fff;border-radius:999px;padding:.34em .8em;font-weight:800;font-size:.82em}
+.end-card-foot{margin-top:.55em;font-size:.6em;color:#C9D0D6;line-height:1.45}
+.end-card-foot b{color:#8FF3B6;font-weight:800}
+
+/* ---------- HUD ---------- */
+.progress{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--green),#7BEEAA);z-index:70;transition:width .25s ease}
+.hud{
+  position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;
+  display:flex;align-items:center;gap:5px;
+  background:rgba(30,32,34,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:999px;padding:6px 8px;color:#fff;font-size:13px;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+  white-space:nowrap;
+}
+.hud button{
+  border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;
+  padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;
+  display:inline-flex;align-items:center;gap:5px;line-height:1;
+  transition:background .15s ease;
+}
+.hud button:hover{background:rgba(255,255,255,.22)}
+.hud button:focus-visible{outline:2px solid #8FF3B6;outline-offset:2px}
+.hud button[aria-pressed="true"]{background:var(--green)}
+.hud .count{min-width:54px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.03em;opacity:.95}
+.hud svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* notes */
+.notes{
+  position:fixed;left:50%;bottom:66px;transform:translateX(-50%);z-index:65;
+  width:min(860px,calc(100vw - 24px));
+  background:rgba(24,26,28,.95);color:#EAF3FF;border:1px solid rgba(255,255,255,.16);
+  border-radius:16px;padding:12px 16px 13px;font-size:14px;line-height:1.5;
+  box-shadow:0 14px 40px rgba(0,0,0,.45);
+}
+.notes[hidden]{display:none}
+.notes .n-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;letter-spacing:.08em;color:#8FF3B6;margin-bottom:4px}
+.notes p{margin:0}
+.notes .n-body{white-space:pre-line}
+
+/* ---------- reflow (mobile portrait) ---------- */
+body.reflow{background:#F1F3F6;overflow-y:auto;-webkit-overflow-scrolling:touch}
+body.reflow #viewport{position:static;display:block;padding:0 0 66px}
+body.reflow #stage{width:100%;height:auto;transform:none!important}
+body.reflow .slide{
+  position:relative;width:100%;height:auto;min-height:calc(100vh - 66px);
+  border-radius:0;box-shadow:none;overflow:visible;
+  font-size:clamp(15px,4.25vw,20px);
+  padding:1.45em 1.05em 1.4em;
+}
+body.reflow .s-title{font-size:1.48em}
+body.reflow .s-sub{font-size:.78em}
+body.reflow .s-body{justify-content:flex-start}
+body.reflow .grid2,body.reflow .grid3,body.reflow .grid4,
+body.reflow .rem-grid,body.reflow .mk-grid,body.reflow .flip-grid,body.reflow .take3,
+body.reflow .ui-grid,body.reflow .eco-grid,body.reflow .case-grid,body.reflow .brief-wrap,
+body.reflow .sk-grid,body.reflow .pr-grid,body.reflow .next-wrap,body.reflow .check-grid,
+body.reflow .vs-grid,body.reflow .cal2,body.reflow .safe-box,body.reflow .tt-row3{grid-template-columns:1fr}
+body.reflow .eco-grid{grid-template-columns:1fr 1fr}
+body.reflow .cover-grid,body.reflow .s-end .end-grid{grid-template-columns:1fr}
+body.reflow .cover-right{order:-1;margin:.2em 0 .9em}
+body.reflow .cover-title{font-size:2em}
+body.reflow .cover-meta{gap:.8em;flex-direction:column}
+body.reflow .searchbar{font-size:.72em}
+body.reflow .step{grid-template-columns:1.8em minmax(0,1fr);grid-template-areas:"no quote" ". result";align-items:start;gap:.4em .5em}
+body.reflow .step-arrow{display:none}
+body.reflow .timeline{flex-direction:column}
+body.reflow .tl{flex:auto!important;padding:.5em .6em}
+body.reflow .tl.break{flex:auto!important}
+body.reflow .flow4{grid-template-columns:1fr}
+body.reflow .flow4 .f-arrow{transform:rotate(90deg);justify-self:center}
+body.reflow .vs-mid{justify-self:center}
+body.reflow .ws-row{grid-template-columns:1.9em minmax(0,1fr);grid-template-areas:"no a" ". b" ". c";align-items:start}
+body.reflow .end-quote{font-size:1.42em}
+body.reflow .notes{bottom:58px;font-size:13px}
+body.reflow .hud{bottom:8px;font-size:12px;padding:5px 6px;gap:3px;max-width:calc(100vw - 12px)}
+body.reflow .hud button{padding:7px 9px;font-size:12px}
+
+/* reflow: tables become stacked cards */
+body.reflow .cmp,body.reflow .cmp tbody,body.reflow .cmp tr,body.reflow .cmp th,body.reflow .cmp td{display:block;width:auto}
+body.reflow .cmp thead{display:none}
+body.reflow .cmp{font-size:.8em}
+body.reflow .cmp tr{margin:0 0 .7em;border:1px solid var(--line);border-radius:.7em;overflow:hidden;background:#fff}
+body.reflow .cmp tbody th{background:var(--charcoal);color:#fff;font-size:.86em;padding:.45em .6em}
+body.reflow .cmp td{border-bottom:1px dashed var(--line);padding:.45em .6em}
+body.reflow .cmp td:last-child{border-bottom:0}
+body.reflow .cmp td::before{content:attr(data-col);display:block;font-size:.82em;font-weight:800;color:var(--green-dd);margin-bottom:.15em}
+body.reflow .mt,body.reflow .mt tbody,body.reflow .mt tr,body.reflow .mt th,body.reflow .mt td{display:block;width:auto}
+body.reflow .mt thead{display:none}
+body.reflow .mt{font-size:.8em}
+body.reflow .mt tr{margin:0 0 .6em;border:1px solid var(--line);border-radius:.7em;overflow:hidden;background:#fff}
+body.reflow .mt tbody th{width:auto;background:var(--charcoal);color:#fff}
+body.reflow .mt td{border-bottom:1px dashed var(--line);padding:.42em .6em}
+body.reflow .mt td:last-child{border-bottom:0}
+body.reflow .mt td::before{content:attr(data-col);display:block;font-size:.82em;font-weight:800;color:var(--green-dd);margin-bottom:.12em}
+
+@media (max-width:760px){
+  .hud .lbl-long{display:none}
+  .hud .count{min-width:44px}
+}
+@media (max-width:400px){
+  .hud button{padding:7px 8px;font-size:11.5px}
+  .hud button .lbl{display:none}
+  .hud .lbl-long{display:none}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  html,body{overflow:visible!important;height:auto!important;background:#fff!important}
+  .hud,.notes,.progress{display:none!important}
+  #viewport{position:static!important;display:block!important;padding:0!important}
+  #stage{width:auto!important;height:auto!important;transform:none!important}
+  .slide,body.reflow .slide{
+    display:flex!important;position:relative!important;
+    width:1280px!important;height:720px!important;min-height:0!important;
+    border-radius:0!important;box-shadow:none!important;overflow:hidden!important;
+    font-size:22px!important;padding:1.55em 2.4em 1.2em!important;
+    break-after:page;page-break-after:always;zoom:.8;
+  }
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+</style>
+</head>
+<body>
+
+<main id="viewport" aria-label="AI 실무 적용 워크숍 2회차 슬라이드">
+<div id="stage">
+
+<!-- ============ 1. 표지 ============ -->
+<section class="slide s-cover active" data-notes="2회차 시작 인사. 지난 1회차에서 적은 불편함 Top 3를 꺼내 놓고, 오늘 3시간은 어떤 AI든 내 일을 맡기는 연습을 한다고 안내합니다. 검색창 모양은 이번 회차가 네이버 스타일이라는 점을 보여 줍니다.">
+  <div class="s-top">
+    <div class="s-brand">
+      <img src="assets/pini.webp" alt="" aria-hidden="true">
+      <span>거제대학교 앵커사업단 · GEOJE UNIVERSITY</span>
+    </div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="cover-grid">
+    <div class="cover-left">
+      <div class="cover-badge">AI 실무 역량 강화 워크숍 · 전체 6회차 중 2회차</div>
+      <h1 class="cover-title">AI 실무 적용 워크숍<span>— 2회차</span></h1>
+      <p class="cover-sub">AI 3사 비교 · 개인비서로 죽는 시간 줄이기</p>
+      <div class="searchbar" aria-hidden="true">
+        <svg class="sb-ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="sb-text">AI 3사 비교 · 개인비서로 죽는 시간 줄이기<span class="sb-caret"></span></span>
+        <span class="sb-btn">검색</span>
+      </div>
+      <div class="cover-meta">
+        <div class="cm"><small>과정</small><b>3시간(180분) 과정</b><span>1교시 50분 · 휴식 10분 · 2교시 60분 · 휴식 10분 · 3교시 50분</span></div>
+        <div class="cm"><small>강사</small><b>거제대학교 앵커사업단 옥영희</b><span>2026. 12.</span></div>
+      </div>
+    </div>
+    <div class="cover-right">
+      <div class="rank-card">
+        <div class="rank-head"><span>오늘의 검색어</span><span>2회차 · 2026.12</span></div>
+        <div class="rank-title">AI 실무 워크숍 2회차</div>
+        <div class="rank-list">
+          <div class="rank-item"><i>1</i>AI 3사 비교</div>
+          <div class="rank-item"><i>2</i>개인비서</div>
+          <div class="rank-item"><i>3</i>피클 실사용</div>
+          <div class="rank-item"><i>4</i>죽는 시간 줄이기</div>
+          <div class="rank-item"><i>5</i>네이버 스타일</div>
+          <div class="rank-item"><i>6</i>3회차 예고</div>
+        </div>
+        <div class="rank-foot">키워드를 따라 이번 3시간이 이어집니다</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. 지난 1회차 리마인드 ============ -->
+<section class="slide" data-notes="지난 1회차에서 적은 불편함 Top 3를 꺼내 보게 합니다. 손에 든 목록이 오늘 2교시·3교시의 재료입니다. 1회차에 세팅한 구글 4종과 보안 3원칙도 한 줄로 되짚습니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">도입 · 지난 1회차 리마인드</div>
+    <h2 class="s-title">지난 1회차에 적은 ‘내 불편함 Top 3’ — 아직 가지고 계신가요?</h2>
+  </div>
+  <div class="s-body">
+    <div class="target-box">
+      <span class="target-label">오늘의 대상</span>
+      <p>챗GPT 유료를 결제했지만, <strong>무료처럼 단순 질문·검색에만</strong> 쓰고 있는 대학 동료 직원</p>
+    </div>
+    <div class="rem-grid">
+      <div class="rem-card">
+        <span class="rem-no">TOP 1</span>
+        <b>매주 반복되는 일</b>
+        <p>‘또 이거 하네’가 매주, 어쩌면 매일 돌아옵니다.</p>
+        <div class="rem-eg">예: <b>주간 보고 정리</b> · 월요일 아침 회의 안내</div>
+      </div>
+      <div class="rem-card">
+        <span class="rem-no">TOP 2</span>
+        <b>10분 이상 걸리는 일</b>
+        <p>손이 많이 가지만, 똑같은 순서로 반복되는 단순 작업.</p>
+        <div class="rem-eg">예: <b>메일함 훑어 마감만 골라내기</b> · 예산표 옮겨 적기</div>
+      </div>
+      <div class="rem-card">
+        <span class="rem-no">TOP 3</span>
+        <b>틀리면 다시 해야 하는 일</b>
+        <p>틀릴까 봐 긴장되고, 한 번 틀리면 처음부터 다시.</p>
+        <div class="rem-eg">예: <b>일정 겹침 확인</b> · 할 일 목록 옮겨 적기</div>
+      </div>
+    </div>
+    <div class="done-chips">
+      <span class="cap">1회차에 세팅한 것</span>
+      <span class="chip g">Gmail 자동 전달 + 라벨</span>
+      <span class="chip g">드라이브 업무 폴더</span>
+      <span class="chip g">캘린더 구분 · 태스크</span>
+      <span class="chip g">보안 3원칙</span>
+      <span class="f-arrow" aria-hidden="true">→</span>
+      <span class="chip" style="background:var(--charcoal);color:#fff;border-color:var(--charcoal)">오늘: 이 불편함을 ‘비서’에게 맡기기</span>
+    </div>
+    <div class="msg-banner slim"><span>1회차가 <span class="hl">‘재료 모으기’</span>였다면, 오늘 2회차는 <span class="hl">‘비서에게 맡겨 보기’</span>입니다.</span></div>
+  </div>
+</section>
+
+<!-- ============ 3. 제작 과정 1/2 ============ -->
+<section class="slide" data-notes="이 슬라이드도 AI로 만든 과정을 그대로 공개합니다. 12월 18일 커리큘럼을 말씀하시고, 12월 19일 0시 48분에 ‘2회차진행’ 한 마디를 입력하셨습니다. 그 한 마디로 오늘 2회차 제작과 배포가 시작됐습니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">이 슬라이드의 실제 제작 과정 · 1/2</div>
+    <h2 class="s-title">“2회차진행” — 한 마디로 시작했습니다</h2>
+  </div>
+  <div class="s-body">
+    <div class="steps">
+      <div class="step">
+        <div class="step-no">1</div>
+        <div class="step-quote">
+          <span class="say">옥영희 님 실제 입력 · 12/19 00:48</span>
+          <p>2회차진행</p>
+        </div>
+        <div class="step-arrow"><span class="f-arrow" aria-hidden="true">→</span></div>
+        <div class="step-result"><b>2회차 슬라이드 제작·배포 착수</b><span>최신 AI 3사 확인 → 슬라이드 제작 → 온라인 배포까지 맡김</span></div>
+      </div>
+      <div class="step">
+        <div class="step-no">2</div>
+        <div class="step-quote long">
+          <span class="say">옥영희 님 실제 입력 · 12/18 커리큘럼</span>
+          <p>2회차 어떤 인공지능이라도 좋다. 엎치락 뒤치락 개인의 취향의 차이. 인공지능 3사 장단점 정리 12월 10일 기준. 개인 비서로 일정관리와 할일 관리 (피클 뮤즈 큐 부이 클릭 닷츠 제미나이에인저트까지) 피클 실시용 사례 출퇴근길 전화로 업무지시. 아침 브리핑 받기. 일정관리를 통해 죽는 시간 줄이기</p>
+        </div>
+        <div class="step-arrow"><span class="f-arrow" aria-hidden="true">→</span></div>
+        <div class="step-result"><b>오늘의 2회차 뼈대</b><span>3사 비교 · 화면/메뉴 차이 · 개인비서 생태계 · 피클 실사용 사례 3가지</span></div>
+      </div>
+    </div>
+    <p class="make-note">— 옥영희 님이 실제로 입력한 명령 그대로 —</p>
+  </div>
+</section>
+
+<!-- ============ 4. 제작 과정 2/2 ============ -->
+<section class="slide" data-notes="그다음 세 가지를 구체적으로 주문했습니다. 네이버 스타일, 12월 10일 기준 3사 최신 화면·메뉴 차이, 구체적 실사용 예시. 말하듯 지시하니 지금 보시는 화면이 됐습니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">이 슬라이드의 실제 제작 과정 · 2/2</div>
+    <h2 class="s-title">말한 대로, 요청한 대로 — 지금 이 화면이 됐습니다</h2>
+  </div>
+  <div class="s-body">
+    <div class="mk-grid">
+      <div class="mk-card">
+        <div class="mk-q"><span class="tag">요청 ①</span>네이버 스타일로 — 그린·차콜·검색바 포인트</div>
+        <div class="mk-arrow">↓</div>
+        <div class="mk-res"><b>#03C75A · #1E2022 · #F5F6F8</b><span>1회차 거제대 네이비·블루와 완전히 다른 톤으로 바뀜</span></div>
+      </div>
+      <div class="mk-card">
+        <div class="mk-q"><span class="tag">요청 ②</span>12월 10일 기준, 3사 최신 화면·메뉴 차이까지</div>
+        <div class="mk-arrow">↓</div>
+        <div class="mk-res"><b>공식 도움말로 직접 확인</b><span>최신 모델명·요금제·사이드바·Projects/Artifacts/Canvas 위치를 검색해 반영</span></div>
+      </div>
+      <div class="mk-card">
+        <div class="mk-q"><span class="tag">요청 ③</span>구체적 실사용 예시로 채워 줘</div>
+        <div class="mk-arrow">↓</div>
+        <div class="mk-res"><b>실제 했던 일을 그대로</b><span>출근길 통화 지시 · 아침 브리핑 · 일정 겹침 감지를 사례로 사용</span></div>
+      </div>
+    </div>
+    <div class="msg-banner">
+      <img src="assets/pini.webp" alt="" aria-hidden="true">
+      <span>전문 코딩이 아니라, <span class="hl">내 생각을 말하듯 순서대로 지시</span>하면 결과물이 나옵니다.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. 오늘의 3시간 ============ -->
+<section class="slide" data-notes="오늘 3시간의 지도입니다. 1교시는 3사 비교와 화면·메뉴 차이, 휴식 10분 뒤 2교시는 개인비서 생태계와 피클 실사용 사례, 다시 휴식 10분 뒤 3교시는 내 계정에 비서를 붙이고 말로 지시하는 실습입니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">진행 안내</div>
+    <h2 class="s-title">오늘의 3시간 — 이렇게 흐릅니다</h2>
+  </div>
+  <div class="s-body">
+    <div class="timeline" aria-label="오늘의 시간표">
+      <div class="tl lesson" style="flex:50"><b>1교시 · 50분</b><span>AI 3사 비교 · 화면/메뉴 차이</span><em>어떤 AI라도 좋다 · 취향의 차이</em></div>
+      <div class="tl break"><b>휴식</b><span>10분</span></div>
+      <div class="tl lesson" style="flex:60"><b>2교시 · 60분</b><span>개인비서 생태계 · 피클 실사용</span><em>전화 지시 · 아침 브리핑 · 죽는 시간 줄이기</em></div>
+      <div class="tl break"><b>휴식</b><span>10분</span></div>
+      <div class="tl lesson" style="flex:50"><b>3교시 · 50분</b><span>내 계정 연결 · 말로 지시 실습</span><em>오늘 바로 한 가지 맡겨 보기</em></div>
+    </div>
+    <div class="tt-row3">
+      <div class="tt-card">
+        <div class="tt-head"><span class="tt-badge">1교시</span><h3>어떤 AI라도 좋다 — 3사 최신 비교</h3></div>
+        <ul>
+          <li>엎치락뒤치락, 결국 개인 취향의 차이</li>
+          <li>12월 10일 기준 ChatGPT · Claude · Gemini 비교표</li>
+          <li>최신 화면 구조·메뉴 차이 (Projects·Artifacts·Canvas·연동)</li>
+          <li>‘질문하는 AI’ vs ‘일하는 개인비서’</li>
+        </ul>
+      </div>
+      <div class="tt-card">
+        <div class="tt-head"><span class="tt-badge">2교시</span><h3>개인비서 AI &amp; 피클 실사용 사례</h3></div>
+        <ul>
+          <li>개인비서 생태계: 피클·뮤즈·큐·부이·클릭·닷츠·제미나이 에이전트</li>
+          <li>사례 ① 출퇴근길 전화로 업무 지시</li>
+          <li>사례 ② 매일 아침 브리핑 받기</li>
+          <li>사례 ③ 일정·할 일 관리로 ‘죽는 시간’ 줄이기</li>
+        </ul>
+      </div>
+      <div class="tt-card">
+        <div class="tt-head"><span class="tt-badge">3교시</span><h3>본인 적용 실습 &amp; 3회차 예고</h3></div>
+        <ul>
+          <li>실습 ① 비서 연결 → 오늘·내일 일정·할 일 1건 정리</li>
+          <li>실습 ② 불편함 Top 3 중 1가지 말로 지시</li>
+          <li>정리 &amp; 3회차 예고 — 바이브코딩 입문 · 따님 제작 게임 · 내 불편함 푸는 스킬</li>
+        </ul>
+      </div>
+    </div>
+    <div class="roadmap" aria-label="전체 6회차 로드맵">
+      <span class="rm-cap">전체 6회차 로드맵</span>
+      <span class="rm">01 불편함·구글 허브</span><span class="rm-arrow">→</span>
+      <span class="rm now">02 AI 3사 비교·개인비서 (오늘)</span><span class="rm-arrow">→</span>
+      <span class="rm">03 스킬 제작</span><span class="rm-arrow">→</span>
+      <span class="rm">04 실무 적용·명령법</span><span class="rm-arrow">→</span>
+      <span class="rm">05 자동화·도구 연결</span><span class="rm-arrow">→</span>
+      <span class="rm">06 나만의 AI 규칙</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. 1교시 — 어떤 AI라도 좋다 ============ -->
+<section class="slide" data-notes="오늘 1교시의 첫 메시지입니다. 3사 순위는 몇 주 만에 뒤집힙니다. 12월 한 달만 봐도 세 곳 모두 새 모델과 기능을 쏟아냈습니다. 결국 내 일을 가장 편하게 해 주는 AI가 내 1등이라는 점을 짚어 줍니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">1교시 · 개념 ① 어떤 AI라도 좋다</div>
+    <h2 class="s-title">어떤 인공지능이라도 좋다 — 엎치락뒤치락, 결국 개인 취향의 차이</h2>
+  </div>
+  <div class="s-body">
+    <p class="statement">이번 달 1등이, <mark>다음 달 1등이 아닙니다.</mark> 12월 한 달만 봐도 세 곳 모두 새 모델을 쏟아냈습니다.</p>
+    <div class="flip-grid">
+      <div class="flip-card">
+        <div class="fh"><span class="dot"></span>OpenAI · ChatGPT</div>
+        <div class="flip-rows">
+          <div class="flip-row"><span class="d">11/23</span><span><b>GPT-6.2</b> (채팅 기본) 배포</span></div>
+          <div class="flip-row new"><span class="d">12/11</span><span><b>GPT-6.3 Astra</b> 출시 (Plus·Pro·Business)</span></div>
+          <div class="flip-row"><span class="d">12/14</span><span>Chat·Work 탭 통합, 모델 슬라이더 하나로</span></div>
+        </div>
+      </div>
+      <div class="flip-card c2">
+        <div class="fh"><span class="dot"></span>Anthropic · Claude</div>
+        <div class="flip-rows">
+          <div class="flip-row"><span class="d">9/22</span><span><b>Opus 5.5</b> · 9/28 <b>Sonnet 5.5</b></span></div>
+          <div class="flip-row"><span class="d">10/07</span><span><b>Haiku 5.5</b> (빠르고 가벼운 모델)</span></div>
+          <div class="flip-row new"><span class="d">11/09</span><span><b>Fable 5.2</b> — 가장 어려운 작업용</span></div>
+        </div>
+      </div>
+      <div class="flip-card c3">
+        <div class="fh"><span class="dot"></span>Google · Gemini</div>
+        <div class="flip-rows">
+          <div class="flip-row"><span class="d">10/13</span><span>Gemini 4 Argon (Pro·Ultra)</span></div>
+          <div class="flip-row new"><span class="d">11/18</span><span><b>Gemini 4 Neon</b> (AI Pro·Ultra)</span></div>
+          <div class="flip-row"><span class="d">12/14</span><span><b>Gemini 에이전트</b> 공개 — 한국 무료</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="take3">
+      <div class="tk"><span class="tno">1</span><p><b>비교에 시간 쓰지 않기.</b> 이미 유료로 쓰는 게 있으면 그걸로 충분합니다.</p></div>
+      <div class="tk"><span class="tno">2</span><p><b>내 일을 잘 시키는 AI</b>가 내겐 1등입니다. 취향의 차이일 뿐입니다.</p></div>
+      <div class="tk"><span class="tno">3</span><p><b>차이는 ‘연결’에서 납니다.</b> 메일·일정·할 일을 붙이는 쪽이 이깁니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. 1교시 — AI 3사 장단점 비교표 ============ -->
+<section class="slide" data-notes="2026년 12월 10일 기준으로 정리한 비교표입니다. 모델 이름과 요금제는 각 사 공식 페이지에서 확인했습니다. 12월 11일 GPT-6.3 Astra가 추가됐다는 점도 아래에 적어 두었습니다. 외울 필요 없고, ‘내가 쓰는 것’의 강점과 주의점만 보면 됩니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">1교시 · 개념 ② AI 3사 장단점 비교</div>
+    <h2 class="s-title">AI 3사 장단점 비교표 — 2026년 12월 10일 기준</h2>
+  </div>
+  <div class="s-body">
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <colgroup><col style="width:15%"><col style="width:28.3%"><col style="width:28.3%"><col style="width:28.4%"></colgroup>
+        <thead>
+          <tr>
+            <th class="rowh" scope="col">구분</th>
+            <th scope="col"><span class="co"><i></i>ChatGPT</span><small>OpenAI</small></th>
+            <th scope="col" class="c2"><span class="co"><i></i>Claude</span><small>Anthropic</small></th>
+            <th scope="col" class="c3"><span class="co"><i></i>Gemini</span><small>Google</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">주력 모델<br>(12/10 기준)</th>
+            <td data-col="ChatGPT"><span class="li"><b>GPT-6.2</b> (채팅 기본, 11/23)</span><span class="li"><b>GPT-6.2 Astra</b> (업무·Codex)</span><span class="li">무료·Go는 GPT-6 Luna</span></td>
+            <td data-col="Claude"><span class="li"><b>Opus 5.5</b> · <b>Sonnet 5.5</b></span><span class="li"><b>Haiku 5.5</b> · <b>Fable 5.2</b> (11/9)</span><span class="li">전 모델 1M 문맥</span></td>
+            <td data-col="Gemini"><span class="li"><b>Gemini 4 Hydrogen</b> (기본·Auto)</span><span class="li"><b>Neon</b> (AI Pro·Ultra) · <b>Carbon</b> (Ultra)</span><span class="li">3.1 Pro는 API 제공</span></td>
+          </tr>
+          <tr>
+            <th scope="row">개인 요금제<br>(월, USD)</th>
+            <td data-col="ChatGPT"><span class="li">Free · <b>Go $8</b></span><span class="li"><b>Plus $20</b> · Pro $100~$500</span><span class="li">Plus부터 고급 모델·에이전트</span></td>
+            <td data-col="Claude"><span class="li">Free (Sonnet·Haiku)</span><span class="li"><b>Pro $20</b> · <b>Max $100</b> · <b>Ultra $200</b></span><span class="li">Pro부터 Opus·Claude Code·Cowork</span></td>
+            <td data-col="Gemini"><span class="li">Free · <b>AI Plus $4.99</b></span><span class="li"><b>AI Pro $19.99</b> · <b>Ultra $99.99~</b></span><span class="li">Pro부터 Neon·Antigravity 포함</span></td>
+          </tr>
+          <tr>
+            <th scope="row">강점</th>
+            <td data-col="ChatGPT"><span class="li">기능 폭 최대 — Projects·Canvas·음성·이미지·플러그인</span><span class="li"><b>닷츠(dots)</b> 상시 에이전트, 4,000+ 앱 연동</span></td>
+            <td data-col="Claude"><span class="li"><b>문서·코딩 품질</b> — 긴 보고서·자료 요약에 강함</span><span class="li">Projects·Artifacts(문서·슬라이드)·<b>Cowork</b> 예약 작업</span></td>
+            <td data-col="Gemini"><span class="li"><b>구글 계정 연동</b> — Gmail·드라이브·캘린더·Tasks 기본</span><span class="li">검색·유튜브 강점, 무료 기능 넉넉, <b>Gemini 에이전트</b></span></td>
+          </tr>
+          <tr>
+            <th scope="row">약점·주의</th>
+            <td data-col="ChatGPT"><span class="li">모델·메뉴 변경 잦음 (12/14 Chat·Work 통합)</span><span class="li">요금제 종류가 많아 헷갈림</span></td>
+            <td data-col="Claude"><span class="li">사용량 제한(5시간·주간), 새 UI 전환 중</span><span class="li">무료는 Opus·Cowork·Claude Code 없음</span></td>
+            <td data-col="Gemini"><span class="li">모델 이름이 자주 바뀜 · 기능 중복</span><span class="li">연동 앱은 미국·영어 우선, 무료는 모델 선택 제한</span></td>
+          </tr>
+          <tr>
+            <th scope="row">이런 분께</th>
+            <td data-col="ChatGPT"><span class="li"><b>이미 Plus 결제 중</b> — 앱 생태계·에이전트까지 쓰고 싶은 분</span></td>
+            <td data-col="Claude"><span class="li"><b>보고서·긴 자료·코딩</b>이 업무 중심인 분</span></td>
+            <td data-col="Gemini"><span class="li"><b>구글 메일·일정·드라이브</b>를 이미 매일 쓰는 분</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cmp-note"><b>수업 직전 업데이트</b> · 12/11 <b>GPT-6.3 Astra</b> 출시(Plus·Pro·Business 순차 배포) · 출처: 각 사 공식 도움말·가격 페이지(12/10~18 확인)</p>
+  </div>
+</section>
+
+<!-- ============ 8. 1교시 — 화면 구조 & 메뉴 차이 ============ -->
+<section class="slide" data-notes="세 앱의 화면은 이름과 위치만 다를 뿐 구조가 닮았습니다. 왼쪽 사이드바, 입력창 근처의 모델 전환, 작업 공간(Projects/Gems→Skills), 결과물 옆 패널(Canvas/Artifacts), 앱 연동 메뉴. 위 모형과 아래 표를 번갈아 보며 내가 쓰는 앱에서 어디인지 찾게 합니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">1교시 · 개념 ③ 최신 화면 구조 &amp; 메뉴 차이</div>
+    <h2 class="s-title">세 곳 다 있어요 — 이름과 위치만 다릅니다</h2>
+  </div>
+  <div class="s-body">
+    <div class="ui-grid">
+      <div class="ui-win">
+        <div class="ui-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="ttl">ChatGPT (chatgpt.com)</span></div>
+        <div class="ui-body">
+          <div class="ui-side">
+            <div class="si">＋ 새 채팅</div>
+            <div class="si">검색 (Ctrl+K)</div>
+            <div class="si on">📁 Projects</div>
+            <div class="si">🔌 Plugins</div>
+            <div class="si">📚 라이브러리</div>
+          </div>
+          <div class="ui-main">
+            <span class="ui-pill">GPT-6.2 Sol ▾ · 추론 슬라이더</span>
+            <div class="ui-bubble">보고서 초안 써 줘</div>
+            <div class="ui-art">Canvas — 옆 패널 편집<br>입력창 ＋ → 앱 연결</div>
+          </div>
+        </div>
+        <div class="ui-cap"><span>① 사이드바</span><span>② 입력창 모델명</span><span>③ Projects</span><span>④ Canvas</span><span>⑤ ＋/Plugins</span></div>
+      </div>
+      <div class="ui-win">
+        <div class="ui-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="ttl">Claude (claude.ai)</span></div>
+        <div class="ui-body">
+          <div class="ui-side">
+            <div class="si">＋ 새 채팅</div>
+            <div class="si">최근</div>
+            <div class="si on">📁 Projects</div>
+            <div class="si">📚 Your library</div>
+            <div class="si">🧭 Explore</div>
+          </div>
+          <div class="ui-main">
+            <span class="ui-pill">Claude Opus 5.5 ▾</span>
+            <div class="ui-bubble">슬라이드로 정리해 줘</div>
+            <div class="ui-art">Artifacts — 문서·슬라이드·디자인<br>Explore → Connectors</div>
+          </div>
+        </div>
+        <div class="ui-cap"><span>① 사이드바</span><span>② 채팅 상단 모델</span><span>③ Projects</span><span>④ Your library=Artifacts</span><span>⑤ Explore→Connectors</span></div>
+      </div>
+      <div class="ui-win">
+        <div class="ui-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="ttl">Gemini (gemini.google.com)</span></div>
+        <div class="ui-body">
+          <div class="ui-side">
+            <div class="si">＋ 새 대화</div>
+            <div class="si on">✦ 에이전트</div>
+            <div class="si">📓 Notebooks</div>
+            <div class="si">⚙ Customize</div>
+            <div class="si">최근</div>
+          </div>
+          <div class="ui-main">
+            <span class="ui-pill">Auto · Hydrogen ▾</span>
+            <div class="ui-bubble">이번 주 일정 정리해 줘</div>
+            <div class="ui-art">Canvas — ＋ → Canvas<br>Customize → Connectors</div>
+          </div>
+        </div>
+        <div class="ui-cap"><span>① 사이드바</span><span>② 입력창 모델</span><span>③ 에이전트</span><span>④ Canvas</span><span>⑤ Customize→Connectors</span></div>
+      </div>
+    </div>
+    <div class="mt-wrap">
+      <table class="mt">
+        <colgroup><col style="width:14%"><col style="width:28.6%"><col style="width:28.7%"><col style="width:28.7%"></colgroup>
+        <thead>
+          <tr><th scope="col">어디에 있나</th><th scope="col">ChatGPT</th><th scope="col">Claude</th><th scope="col">Gemini</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">좌측 사이드바</th>
+            <td data-col="ChatGPT">새 채팅 · 검색 · <b>Projects</b> · <b>Plugins</b> · 라이브러리</td>
+            <td data-col="Claude">새 채팅 · 최근 · <b>Projects</b> · <b>Your library(Artifacts)</b> · <b>Explore</b></td>
+            <td data-col="Gemini">새 대화 · <b>에이전트</b> · Notebooks · <b>Customize</b> · 최근</td></tr>
+          <tr><th scope="row">모델 전환</th>
+            <td data-col="ChatGPT">입력창의 <b>모델명</b>을 눌러 <b>추론 슬라이더</b>(Instant~Pro)</td>
+            <td data-col="Claude">채팅 상단의 <b>모델 선택</b> (Opus·Sonnet 등)</td>
+            <td data-col="Gemini">입력창의 <b>모델 선택</b> (Auto·Hydrogen·Neon·Carbon)</td></tr>
+          <tr><th scope="row">작업 공간</th>
+            <td data-col="ChatGPT"><b>Projects</b> — 프로젝트별 파일·지시·대화 묶음</td>
+            <td data-col="Claude"><b>Projects</b> — 프로젝트 지식·지시·대화 묶음</td>
+            <td data-col="Gemini"><b>에이전트</b> · <b>Skills</b>(구 Gems → 12/17 전환) · Notebooks</td></tr>
+          <tr><th scope="row">결과물 편집창</th>
+            <td data-col="ChatGPT"><b>Canvas</b> — 옆 패널 문서·코드 편집</td>
+            <td data-col="Claude"><b>Artifacts</b> — 옆 패널 문서·슬라이드·디자인</td>
+            <td data-col="Gemini"><b>Canvas</b> — ＋ → Canvas, 옆 패널 문서·앱·인포그래픽</td></tr>
+          <tr><th scope="row">앱·드라이브 연동</th>
+            <td data-col="ChatGPT">사이드바 <b>Plugins</b> · 입력창 <b>＋</b>에서 앱 연결</td>
+            <td data-col="Claude">사이드바 <b>Explore → Connectors</b> (플러그인·스킬)</td>
+            <td data-col="Gemini">사이드바 <b>Customize → Connectors</b> (Workspace 기본 연동)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. 1교시 — 질문하는 AI vs 일하는 개인비서 ============ -->
+<section class="slide" data-notes="질문하는 AI와 일하는 개인비서의 차이를 짚습니다. 핵심은 내 계정에 연결되어 있는지, 내가 시키지 않아도 먼저 챙겨 주는지, 그리고 되돌리기 힘든 일은 승인을 받는지입니다. 아래 4단계는 오늘 실습 순서와 같습니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">1교시 · 개념 ④ 질문하는 AI vs 일하는 개인비서</div>
+    <h2 class="s-title">‘질문하는 AI’ vs ‘일하는 개인비서’ — 뭐가 다른가</h2>
+  </div>
+  <div class="s-body">
+    <div class="vs-grid">
+      <div class="vs-card q">
+        <h3>질문하는 AI <span class="vs-tag">챗봇</span></h3>
+        <ul>
+          <li>내가 <b>앱을 열어</b> 묻고, 답을 받는다</li>
+          <li>메일·일정은 내가 찾아서 <b>복사·붙여넣기</b></li>
+          <li>결과를 내가 다시 <b>옮겨 적는다</b></li>
+          <li>기억은 그 대화 안에서만</li>
+        </ul>
+      </div>
+      <div class="vs-mid">VS</div>
+      <div class="vs-card a">
+        <h3>일하는 개인비서 <span class="vs-tag">에이전트</span></h3>
+        <ul>
+          <li>내 <b>계정(메일·일정·할 일)을 연결</b>해 직접 정리한다</li>
+          <li>시키지 않아도 <b>먼저 찾아서 알려 준다</b> (아침 브리핑)</li>
+          <li><b>전화로 말로</b> 지시한다 — 이동 중에도</li>
+          <li><b>되돌리기 힘든 일은 승인 후 실행</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="flow4" aria-label="개인비서 동작 4단계">
+      <div class="fstep"><span class="fn">STEP 1</span><b>연결</b><span>메일·일정·할 일·휴대폰을 계정에 붙인다</span></div>
+      <span class="f-arrow" aria-hidden="true">→</span>
+      <div class="fstep"><span class="fn">STEP 2</span><b>말로 지시</b><span>채팅이나 전화로 “이거 해 줘”</span></div>
+      <span class="f-arrow" aria-hidden="true">→</span>
+      <div class="fstep"><span class="fn">STEP 3</span><b>비서가 실행</b><span>정리·등록·요약·전화까지 대신</span></div>
+      <span class="f-arrow" aria-hidden="true">→</span>
+      <div class="fstep"><span class="fn">STEP 4</span><b>승인·보고</b><span>되돌리기 힘든 일만 확인 후 실행</span></div>
+    </div>
+    <div class="msg-banner slim"><span>질문하는 AI는 <span class="hl">‘검색창’</span>, 일하는 개인비서는 <span class="hl">‘직원’</span>입니다. — 오늘은 ‘직원’을 붙이는 날</span></div>
+  </div>
+</section>
+
+<!-- ============ 10. 2교시 — 개인비서 AI 생태계 ============ -->
+<section class="slide" data-notes="개인비서 AI 일곱 곳을 한눈에 봅니다. 피클·뮤즈·큐·부이·클릭·닷츠·제미나이 에이전트입니다. 옥영희 님은 셋톡 방에 뮤즈·큐·부이·닷츠를 초대해 함께 쓰고 있습니다. 전부 쓸 필요 없고, 오늘은 이미 폰에 있는 피클 하나를 제대로 붙입니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">2교시 · 개념 ① 개인비서 AI 생태계</div>
+    <h2 class="s-title">개인비서 AI 생태계 — 한눈에 보기 (2026.12 기준)</h2>
+  </div>
+  <div class="s-body">
+    <div class="eco-grid">
+      <div class="eco-card me">
+        <div class="eco-name"><b>피클</b><small>Pickle</small></div>
+        <p class="eco-desc">내 폰에 사는 개인비서. 전화 통화·아침 브리핑·일정·할 일·메일·미니앱까지 한곳에서.</p>
+        <span class="eco-tag">오늘 실습 · 이 강의</span>
+      </div>
+      <div class="eco-card">
+        <div class="eco-name"><b>뮤즈</b><small>Muse · Meta</small></div>
+        <p class="eco-desc">내 전용 클라우드 컴퓨터로 메일·예약·가계부·건강까지. 앱·WhatsApp에서 대화, 승인 후 실행.</p>
+        <span class="eco-tag">생활 전반 에이전트</span>
+      </div>
+      <div class="eco-card">
+        <div class="eco-name"><b>큐</b><small>Cue · Manus</small></div>
+        <p class="eco-desc">자기 전화번호·이메일·지갑·컴퓨터를 가진 에이전트. 전화를 받아 요약도 남깁니다.</p>
+        <span class="eco-tag">초대 코드 · 얼리 액세스</span>
+      </div>
+      <div class="eco-card">
+        <div class="eco-name"><b>부이</b><small>Vooy</small></div>
+        <p class="eco-desc">메신저 한마디로, 내 취향과 일정을 반영. 단톡방에서 AI끼리 만나 일정을 조율합니다.</p>
+        <span class="eco-tag">소셜 에이전트</span>
+      </div>
+      <div class="eco-card">
+        <div class="eco-name"><b>클릭</b><small>Click · 메멘토AI</small></div>
+        <p class="eco-desc">내 폰에 깔린 앱을 직접 눌러 조작(모바일 유즈). 카톡 답장·택시·배달·쇼핑까지.</p>
+        <span class="eco-tag">12/14 정식 출시 · 안드로이드 초대제</span>
+      </div>
+      <div class="eco-card">
+        <div class="eco-name"><b>닷츠</b><small>dots · OpenAI</small></div>
+        <p class="eco-desc">ChatGPT 안의 상시 에이전트. 내 클라우드 컴퓨터로 맡은 일을 계속 진행합니다.</p>
+        <span class="eco-tag">12/3부터 국내 Plus 확대</span>
+      </div>
+      <div class="eco-card">
+        <div class="eco-name"><b>제미나이 에이전트</b><small>Gemini · Google</small></div>
+        <p class="eco-desc">12/14 공개 — 한국 무료. 아침 브리핑·일정 충돌·미납 청구서 알림. Gmail·캘린더·드라이브 기본 연동.</p>
+        <span class="eco-tag">한국 무료 · 12/14</span>
+      </div>
+      <div class="eco-card tip">
+        <div class="eco-name"><b>오늘의 1순위</b><small>하나만 제대로</small></div>
+        <p class="eco-desc">이미 폰에 있는 <b>피클</b>에 계정만 연결하면 바로 시작. 나머지는 궁금할 때 하나씩.</p>
+        <span class="eco-tag">전부 쓸 필요 없음</span>
+      </div>
+    </div>
+    <p class="make-note">옥영희 님은 셋톡 방에 뮤즈·큐·부이·닷츠를 초대해 한 방에서 함께 쓰고 있습니다 (2026.12.13).</p>
+  </div>
+</section>
+
+<!-- ============ 11. 2교시 — 실사용 사례 ① 전화 지시 ============ -->
+<section class="slide" data-notes="피클 실사용 사례 첫 번째, 출퇴근길 전화입니다. 실제로 12월 17일 통화로 편입 일정을 정리하고 하은정 님께 안부 전화를 부탁했습니다. 비서가 대신 전화할 때는 첫 줄에 옥영희 님의 AI 비서임을 밝혔고, 되돌리기 힘든 일은 승인을 받았습니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">2교시 · 피클 실사용 사례 ①</div>
+    <h2 class="s-title">출퇴근길 전화로 업무 지시 — 핸들 잡고도 일이 됩니다</h2>
+  </div>
+  <div class="s-body">
+    <div class="case-grid">
+      <div style="display:flex;flex-direction:column;gap:.45em">
+        <div class="call-card">
+          <div class="call-head"><span class="ph">📞</span>12/18 07:53 · 상동동 → 일운면 출근길 통화</div>
+          <p class="call-say">수요집회 설교 3부작 ‘예수 그리스도는 누구인가’ 구상과 이력서 형태 PPT 아이디어를 통화로 들려줌</p>
+          <div class="call-res"><span class="ar">→</span><span>통화를 마치면 <b>메모로 정리</b>돼 다음 대화와 다음 회차 준비에 이어집니다</span></div>
+        </div>
+        <div class="call-card">
+          <div class="call-head"><span class="ph">📞</span>12/17 18:57 · 일운면 → 아주동 이동 중 통화</div>
+          <p class="call-say">인제대하고 경남대 이거는 안 할 거니까. 스케줄도 안 알려줘도 되고, 캘린더에 등록돼 있는 건 삭제해도 된다.</p>
+          <div class="call-res"><span class="ar">→</span><span>경남대 편입 일정 <b>4건 삭제</b> + 매일 아침 편입 감시 목록에서 제외</span></div>
+        </div>
+        <div class="call-card">
+          <div class="call-head"><span class="ph">📞</span>12/09 19:13 · 이동 중 통화</div>
+          <p class="call-say">영어를 한국어로 자연스럽게 번역하는 모바일 브라우저 추천해 줘</p>
+          <div class="call-res"><span class="ar">→</span><span>네이버 웨일·삼성 인터넷·엣지 <b>3종과 링크를 채팅으로</b> 보내고 통화로 안내</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.45em">
+        <div class="call-card" style="background:#F5FCF8;border-color:var(--green-line);flex:1">
+          <div class="call-head"><span class="ph">📞</span>동료에게 대신 안부 전화 · 12/17 19:04</div>
+          <p class="call-say">하은정 님한테 전화해서 ‘옥영희 피클’이라고 이야기해 주고, 피클 설치한 거 축하한다. 내일 연차니까 잘 쉬시라고, 월요일 날 보자고 전화해 줘.</p>
+          <div class="call-qa"><span class="who">비서</span><b>“안녕하세요, 옥영희 님의 AI 비서 다조르입니다…”</b> 피클 설치 축하 · 내일 연차 · 월요일 인사 전달</div>
+          <div class="call-qa"><span class="who her">하은정 님</span>“네, 감사합니다.” — <b>34초 통화 완료</b></div>
+          <div class="call-res"><span class="ar">→</span><span>1차 55초 미응답 → <b>“한 번만 더”</b> 한 마디에 바로 재시도해 연결</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="safe-box">
+      <div class="safe-item"><span class="no">1</span><p><b>대외 발신은 비서 명의로</b> — 전화·메시지 첫 줄에 “옥영희 님의 AI 비서”임을 밝힙니다.</p></div>
+      <div class="safe-item"><span class="no">2</span><p><b>되돌리기 힘든 일은 승인 후 실행</b> — 전화·결제·발송·삭제는 내가 확인한 뒤에만 움직입니다.</p></div>
+      <div class="safe-item"><span class="no">3</span><p><b>통화로 지시해도 바로 나가지 않음</b> — 내용을 확인하고 어디까지 할지 정한 뒤 실행합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12. 2교시 — 실사용 사례 ② 아침 브리핑 ============ -->
+<section class="slide" data-notes="두 번째 사례는 아침 브리핑입니다. 매일 아침 7시 19분, 개인·업무 메일과 네이버 메일, 캘린더, 할 일, 날씨를 한 번에 스캔해 한 장 카드로 받습니다. 12월 18일 실제 브리핑 내용을 예로 보여 주고, 카드 버튼으로 등록까지 끝나는 것도 짚습니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">2교시 · 피클 실사용 사례 ②</div>
+    <h2 class="s-title">매일 아침 7시 19분 — 메일·일정·할 일·날씨를 한 번에</h2>
+  </div>
+  <div class="s-body">
+    <div class="brief-wrap">
+      <div class="brief-card">
+        <div class="brief-head"><span>☀️ 아침 브리핑 · 매일 07:19</span><span>2026.12.18 (금)</span></div>
+        <div class="brief-list">
+          <div class="bri"><span class="cat">마감</span><p><b>오늘 마감</b> — 초광역 e나라도움 사업등록 / 제38차 부서장회의 자료 접수 <b>12:00</b></p></div>
+          <div class="bri"><span class="cat c2">메일</span><p>어젯밤 새 업무 메일 — <b>한 줄 요약과 함께</b> 확인할 것만 추림</p></div>
+          <div class="bri"><span class="cat">일정</span><p>오늘 일정 + <b>겹치는 일정</b> 표로 한눈에</p></div>
+          <div class="bri"><span class="cat c4">할 일</span><p>구글 태스크 <b>‘거제대’ 목록</b> 오늘 마감 건</p></div>
+          <div class="bri"><span class="cat c3">날씨</span><p>고현동 7°C · 일운면 8°C · 바람 27km/h · 낮 이슬비 62%</p></div>
+          <div class="bri"><span class="cat c4">생활</span><p>서영 기기 11번가 앱 설치 알림 · 카페 잠언 크리스마스 영업시간</p></div>
+        </div>
+        <div class="brief-btns">
+          <span class="bbtn">[부서장회의 마감 캘린더 추가]</span>
+          <span class="bbtn ghost">[초광역 공문 받기 완료]</span>
+          <span class="bbtn ghost">[오늘 일정표 열기]</span>
+        </div>
+      </div>
+      <div class="src-flow">
+        <span class="sf-cap">어디서 모아 오나</span>
+        <div class="sf-row">
+          <div class="sf-chip">개인 Gmail <span>업무·청구·알림</span></div>
+          <div class="sf-chip">업무 Gmail · 네이버 메일 <span>학교·청구</span></div>
+          <div class="sf-chip">구글 캘린더 <span>내 일정·부서 일정</span></div>
+          <div class="sf-chip">할 일 · 날씨 <span>태스크 · 기상</span></div>
+        </div>
+        <span class="sf-core">매일 07:19 자동 스캔 → 한 장 카드</span>
+        <div class="sf-out">어젯밤 22시 점검에서 <b>급한 메일을 미리 잡아</b> 두고, 아침에 한 번에 정리해 전합니다.<br>카드의 <b>버튼 한 번</b>으로 일정 등록·태스크 완료까지 끝.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13. 2교시 — 실사용 사례 ③ 일정·할 일 ============ -->
+<section class="slide" data-notes="세 번째 사례는 일정과 할 일 관리입니다. 아침 브리핑에서 겹치는 일정을 먼저 짚어 주고, 할 일은 말 한마디로 거제대 목록에 들어갑니다. 캘린더는 거제대(옥영희)는 내 일정, 거제대는 부서 일정으로 나눠 씁니다. 하루 15분이면 한 달 5시간을 돌려받는다고 계산해 보여 줍니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">2교시 · 피클 실사용 사례 ③</div>
+    <h2 class="s-title">일정 겹침은 먼저 잡아주고, 할 일은 말 한마디로</h2>
+  </div>
+  <div class="s-body">
+    <div class="sk-grid">
+      <div class="sk-card">
+        <h4><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>일정 겹침 사전 감지 — 아침에 미리 짚어 줍니다</h4>
+        <div class="cf"><span class="when">12/14 10:00</span><p><b>부서장회의</b> <span class="x">↔</span> <b>카페베이커리창업과정 수료식</b> — 정면으로 겹침</p></div>
+        <div class="cf"><span class="when">12/15 10:00</span><p><b>소부장 특화단지 Zoom 회의</b> <span class="x">↔</span> <b>10:30 유학생 면접 C313</b> (같은 날 16:00 ↔ 19:00도)</p></div>
+        <div class="cf"><span class="when">12/16 18:30</span><p><b>홍보자문위원회</b> <span class="x">↔</span> <b>20:00 수요집회</b></p></div>
+        <p class="note">겹친 날은 “어느 쪽에 갈까요?”로 물어보고, 다른 쪽에 보낼 안내 초안까지 준비합니다.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.5em">
+        <div class="sk-card">
+          <h4><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>말 한마디로 할 일 등록</h4>
+          <div class="task-flow">
+            <span class="say-pill">“금요일까지 예산 정리 — 거제대 할 일 목록에 넣어 줘”</span>
+            <span class="f-arrow" aria-hidden="true">→</span>
+            <span class="task-pill">☐ 예산 정리 <i>거제대</i></span>
+          </div>
+          <p class="note">옥영희 님 기준: <b>“내가 말하는 태스크는 거제대 목록이 기본”</b> (2026.12.11) — 말하면 알맞은 목록에 들어갑니다.</p>
+        </div>
+        <div class="sk-card">
+          <h4><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>캘린더는 둘로 나눠서</h4>
+          <div class="cal2">
+            <div class="cal-box"><span class="tagx">내 일정</span><b>거제대(옥영희)</b><span>내 마감 · 개인 일정 · 내가 직접 챙길 일</span></div>
+            <div class="cal-box c2"><span class="tagx">부서 일정</span><b>거제대</b><span>부서장회의 · 부서 행사 · 공동 마감</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="msg-banner slim"><span>겹침 확인 5분 + 메일 훑기 10분 + 할 일 옮겨 적기 5분 → <span class="hl">하루 15분이면 한 달 5시간</span>을 비서에게 돌려받습니다.</span></div>
+  </div>
+</section>
+
+<!-- ============ 14. 3교시 — 실습 ① ============ -->
+<section class="slide" data-notes="3교시 첫 실습입니다. 지금 10분을 드립니다. 이미 피클을 쓰는 분은 계정 연결 상태를 확인하고, 안 쓰는 분은 설치·로그인부터 합니다. 구글 계정을 연결해 오늘·내일 일정을 보여 달라고 하고, 할 일 1건을 거제대 목록에 넣어 보게 합니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">3교시 · 실습 ①</div>
+    <h2 class="s-title">실습 ① 내 휴대폰·계정에 비서 연결하고, 오늘·내일 일정·할 일 1건 정리</h2>
+  </div>
+  <div class="s-body">
+    <div class="pr-grid">
+      <div class="pr-steps">
+        <div class="pr-step"><span class="pr-no">1</span><p><b>폰에 비서 앱 설치·로그인</b> — 이미 쓰는 분은 그대로. 새로 깔면 초대·로그인 후 채팅방이 열립니다.</p></div>
+        <div class="pr-step"><span class="pr-no">2</span><p><b>마이 피클 → 연결(Connections)</b>에서 Google 계정 연결 — Gmail · 캘린더 · 할 일(Tasks) 허용. 네이버 메일도 연결할 수 있습니다.</p></div>
+        <div class="pr-step"><span class="pr-no">3</span><p><b>채팅방에 말로 지시</b> — <code>“오늘과 내일 일정 알려 주고, 내일 마감 할 일 하나를 거제대 목록에 넣어 줘.”</code></p></div>
+        <div class="pr-step"><span class="pr-no">4</span><p><b>결과 카드 확인 → 버튼 승인</b> — 캘린더·할 일에 실제로 들어갔는지 한 번 더 확인합니다.</p></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.5em">
+        <h3 class="col-h">연결 확인 체크</h3>
+        <div class="check-grid" style="grid-template-columns:1fr">
+          <div class="check-item"><span class="box"></span><p><b>Google 계정</b> 연결됨 (메일·캘린더·할 일)<small>마이 피클 → 연결 → Connections</small></p></div>
+          <div class="check-item"><span class="box"></span><p><b>캘린더 2개</b> 확인 — 거제대(옥영희) / 거제대</p></div>
+          <div class="check-item"><span class="box"></span><p>오늘·내일 일정 <b>1건 정리</b> 시켜 봄</p></div>
+          <div class="check-item"><span class="box"></span><p><b>할 일 1건</b>을 거제대 목록에 넣어 봄</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="warn-line"><span class="warn-ic">!</span><span>1회차 보안 3원칙 그대로 — 주민등록번호·계좌번호·비밀번호·급여·인사·대외비 원문은 AI에 올리지 않습니다.</span></div>
+  </div>
+</section>
+
+<!-- ============ 15. 3교시 — 실습 ② ============ -->
+<section class="slide" data-notes="두 번째 실습입니다. 1회차에 적은 불편함 Top 3 중 한 가지를 골라, 비서에게 말로 지시해 보게 합니다. 잘 되면 좋고, 안 되면 그 문장을 그대로 적어 오게 합니다. 그 실패 문장이 4회차 ‘명령 잘하는 법’의 재료가 됩니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">3교시 · 실습 ②</div>
+    <h2 class="s-title">실습 ② 1회차 불편함 Top 3 중 하나를, 비서에게 말로 지시해 보기</h2>
+  </div>
+  <div class="s-body">
+    <p class="lead">지금 <b>10분</b> — 1회차에 적은 불편함 하나를 골라, 채팅이나 전화로 <b>말하듯 지시</b>해 봅시다.</p>
+    <div class="ws">
+      <div class="ws-row">
+        <span class="ws-no">1</span>
+        <div class="ws-a"><span class="ws-label">불편함 (1회차 Top 3 중)</span><div class="ws-blank"></div></div>
+        <div class="ws-b"><span class="ws-label">내가 말로 지시한 문장</span><div class="ws-blank"></div></div>
+        <div class="ws-c"><span class="ws-label">비서가 한 일 · 결과</span><div class="ws-blank"></div></div>
+      </div>
+      <div class="ws-row">
+        <span class="ws-no">2</span>
+        <div class="ws-a"><span class="ws-label">불편함</span><div class="ws-blank"></div></div>
+        <div class="ws-b"><span class="ws-label">내가 말로 지시한 문장</span><div class="ws-blank"></div></div>
+        <div class="ws-c"><span class="ws-label">비서가 한 일 · 결과</span><div class="ws-blank"></div></div>
+      </div>
+      <div class="ws-row">
+        <span class="ws-no">3</span>
+        <div class="ws-a"><span class="ws-label">불편함</span><div class="ws-blank"></div></div>
+        <div class="ws-b"><span class="ws-label">내가 말로 지시한 문장</span><div class="ws-blank"></div></div>
+        <div class="ws-c"><span class="ws-label">비서가 한 일 · 결과</span><div class="ws-blank"></div></div>
+      </div>
+    </div>
+    <div class="say-chips">
+      <span class="sc">“매주 월요일 오전 9시에 이거 해 줘”</span>
+      <span class="sc">“어제 온 업무 메일 3줄로 요약해 줘”</span>
+      <span class="sc">“금요일까지 예산 정리 — 거제대 할 일에 넣어 줘”</span>
+      <span class="sc">“내일 일정 겹치는 거 있어?”</span>
+    </div>
+    <div class="ws-tip"><span>잘 되면 좋고, <b>안 되면 그 문장을 그대로 적어 둡니다.</b></span><span>·</span><span>실패 문장은 4회차 ‘명령 잘하는 법’의 재료가 됩니다.</span></div>
+  </div>
+</section>
+
+<!-- ============ 16. 3교시 — 정리 & 3회차 예고 ============ -->
+<section class="slide" data-notes="오늘 한 일을 체크하고 3회차를 예고합니다. 3회차는 바이브코딩 입문, 초등학생도 만든 게임 사례(따님 제작), 그리고 내 불편함을 푸는 스킬 만들기입니다. 아무것도 몰라도 만들 수 있는지부터 시작합니다. 준비물은 오늘 해 본 지시 하나입니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">3교시 · 정리</div>
+    <h2 class="s-title">오늘의 완료 체크 &amp; 다음 회차 예고</h2>
+  </div>
+  <div class="s-body">
+    <div class="next-wrap">
+      <div class="done-col">
+        <h3 class="col-h">오늘의 완료 체크</h3>
+        <div class="check-grid" style="grid-template-columns:1fr">
+          <div class="check-item"><span class="box"></span><p>내 비서에 <b>계정 연결</b> (메일·캘린더·할 일)</p></div>
+          <div class="check-item"><span class="box"></span><p><b>오늘·내일 일정·할 일</b> 1건 정리 시켜 봄</p></div>
+          <div class="check-item"><span class="box"></span><p>1회차 <b>불편함 Top 3 중 1가지</b>를 말로 지시해 봄</p></div>
+          <div class="check-item"><span class="box"></span><p><b>안전 원칙</b> 확인 — 비서 명의 · 되돌리기 힘든 일은 승인 후 실행</p></div>
+        </div>
+      </div>
+      <div class="next-card">
+        <span class="next-badge">3회차 미리보기</span>
+        <h3>바이브코딩 입문 · 따님 제작 게임 사례 · 내 불편함 푸는 스킬 만들기</h3>
+        <ul>
+          <li>바이브코딩 입문 — “아무것도 모르는데 만들 수 있나요?”</li>
+          <li>초등학생도 만든 게임 사례 (따님 제작)</li>
+          <li>스킬 · 에이전트 · 바이브코딩은 뭐가 다른가</li>
+          <li>내 불편함을 푸는 스킬 직접 만들기</li>
+        </ul>
+        <div class="next-prep"><b>준비물</b> 오늘 비서에게 해 본 지시 하나 (성공·실패 모두)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 17. 마무리 ============ -->
+<section class="slide s-end" data-notes="한 문장으로 닫습니다. AI는 내가 찾아가는 검색창이 아니라, 내 일을 먼저 챙기는 비서입니다. 다음 회차 검색어는 ‘3회차, 바이브코딩 입문’입니다. 오늘 지시해 본 것 하나를 꼭 가져오시라고 말합니다. 수고하셨습니다.">
+  <div class="s-top light">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="end-grid">
+    <div class="end-left">
+      <span class="kicker light">정리</span>
+      <p class="end-quote">AI는 내가 찾아가는 검색창이 아니라,<br><em>내 일을 먼저 챙기는 비서</em>입니다.</p>
+      <div class="end-points">
+        <span>① 어떤 AI든 취향의 차이</span>
+        <span>② 연결하면 ‘일하는 비서’</span>
+        <span>③ 비서 명의 · 승인 후 실행</span>
+        <span>④ 오늘 한 가지를 말로 지시</span>
+      </div>
+      <div class="end-by"><b>수고하셨습니다.</b><span>거제대학교 앵커사업단 · 옥영희</span></div>
+    </div>
+    <div class="end-right">
+      <div class="end-card">
+        <div class="end-card-cap">NEXT SEARCH · 다음 검색어</div>
+        <div class="end-search">
+          <svg class="es-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span class="es-text">3회차 · 바이브코딩 입문</span>
+          <span class="es-btn">검색</span>
+        </div>
+        <div class="end-card-foot"><b>따님 제작 게임 사례</b> · <b>내 불편함 푸는 스킬 만들기</b><br>준비물: 오늘 해 본 지시 하나</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="notes" id="notesPanel" hidden role="note" aria-live="polite">
+  <div class="n-head"><span>발표자 노트</span><span id="notesNum"></span></div>
+  <p class="n-body" id="notesText"></p>
+</div>
+
+<nav class="hud" id="hud" aria-label="슬라이드 조작">
+  <button type="button" id="btnPrev" aria-label="이전 슬라이드">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="lbl">이전</span>
+  </button>
+  <span class="count" id="count">1 / 17</span>
+  <button type="button" id="btnNext" aria-label="다음 슬라이드">
+    <span class="lbl">다음</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <button type="button" id="btnNotes" aria-label="발표자 노트 토글" aria-pressed="false" title="발표자 노트 (N)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12H8l-3 3z"/><path d="M8 8h8M8 11h5"/></svg><span class="lbl lbl-long">노트</span>
+  </button>
+  <button type="button" id="btnFs" aria-label="전체 화면 토글" aria-pressed="false" title="전체 화면 (F)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl lbl-long">전체화면</span>
+  </button>
+</nav>
+
+<script>
+(function(){
+  'use strict';
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var stage = document.getElementById('stage');
+  var count = document.getElementById('count');
+  var progress = document.getElementById('progress');
+  var notesPanel = document.getElementById('notesPanel');
+  var notesText = document.getElementById('notesText');
+  var notesNum = document.getElementById('notesNum');
+  var btnPrev = document.getElementById('btnPrev');
+  var btnNext = document.getElementById('btnNext');
+  var btnNotes = document.getElementById('btnNotes');
+  var btnFs = document.getElementById('btnFs');
+  var current = 0;
+  var notesOn = false;
+
+  slides.forEach(function(s, i){
+    var pg = s.querySelector('.s-pg');
+    if (pg) pg.textContent = (i + 1) + ' / ' + total;
+  });
+
+  function isReflow(){ return document.body.classList.contains('reflow'); }
+
+  function layout(){
+    var reflow = window.matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
+    if (reflow && !document.body.classList.contains('reflow')) {
+      document.body.classList.add('reflow');
+    } else if (!reflow && document.body.classList.contains('reflow')) {
+      document.body.classList.remove('reflow');
+    }
+    if (document.body.classList.contains('reflow')) {
+      stage.style.transform = 'none';
+    } else {
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var availH = vh - 62;
+      var s = Math.min(vw / 1280, availH / 720) * 0.975;
+      if (s > 1.6) s = 1.6;
+      stage.style.transform = 'scale(' + s.toFixed(4) + ')';
+    }
+  }
+
+  function render(){
+    slides.forEach(function(s, i){
+      s.classList.toggle('active', i === current);
+      s.setAttribute('aria-hidden', i === current ? 'false' : 'true');
+    });
+    count.textContent = (current + 1) + ' / ' + total;
+    progress.style.width = ((current + 1) / total * 100) + '%';
+    var note = slides[current].getAttribute('data-notes') || '';
+    notesText.textContent = note;
+    notesNum.textContent = (current + 1) + ' / ' + total;
+    if (isReflow()) window.scrollTo(0, 0);
+    if (history.replaceState) history.replaceState(null, '', '#' + (current + 1));
+  }
+
+  function go(n){
+    if (n < 0) n = 0;
+    if (n > total - 1) n = total - 1;
+    if (n === current) return;
+    current = n;
+    render();
+  }
+  function next(){ go(current + 1); }
+  function prev(){ go(current - 1); }
+
+  function toggleNotes(force){
+    notesOn = (typeof force === 'boolean') ? force : !notesOn;
+    notesPanel.hidden = !notesOn;
+    btnNotes.setAttribute('aria-pressed', notesOn ? 'true' : 'false');
+  }
+
+  function toggleFullscreen(){
+    var el = document.documentElement;
+    if (!document.fullscreenElement) {
+      if (el.requestFullscreen) el.requestFullscreen().catch(function(){});
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen().catch(function(){});
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+  }
+  function onFsChange(){
+    var on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    btnFs.setAttribute('aria-pressed', on ? 'true' : 'false');
+    layout();
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if (e.target && /^(BUTTON|INPUT|TEXTAREA|SELECT|A)$/.test(e.target.tagName) && (k === ' ' || k === 'Enter')) return;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') {
+      e.preventDefault(); next();
+    } else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') {
+      e.preventDefault(); prev();
+    } else if (k === 'Home') {
+      e.preventDefault(); go(0);
+    } else if (k === 'End') {
+      e.preventDefault(); go(total - 1);
+    } else if (k === 'f' || k === 'F') {
+      e.preventDefault(); toggleFullscreen();
+    } else if (k === 'n' || k === 'N') {
+      e.preventDefault(); toggleNotes();
+    } else if (k === 'Escape') {
+      if (notesOn) toggleNotes(false);
+    }
+  });
+
+  btnPrev.addEventListener('click', prev);
+  btnNext.addEventListener('click', next);
+  btnNotes.addEventListener('click', function(){ toggleNotes(); });
+  btnFs.addEventListener('click', toggleFullscreen);
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+
+  var tx = 0, ty = 0, tt = 0, tracking = false;
+  document.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) return;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now(); tracking = true;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (!tracking) return; tracking = false;
+    if (!e.changedTouches || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    var dy = e.changedTouches[0].clientY - ty;
+    var dt = Date.now() - tt;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3 && dt < 800) {
+      if (dx < 0) next(); else prev();
+    }
+  }, {passive:true});
+
+  window.addEventListener('resize', layout);
+  window.addEventListener('hashchange', function(){
+    var n = parseInt((location.hash || '').replace('#', ''), 10);
+    if (n >= 1 && n <= total && n - 1 !== current) { current = n - 1; render(); }
+  });
+  window.addEventListener('orientationchange', function(){ setTimeout(layout, 120); });
+  window.addEventListener('beforeprint', function(){ document.body.classList.remove('reflow'); stage.style.transform = 'none'; });
+  window.addEventListener('afterprint', function(){ layout(); });
+
+  var h = parseInt((location.hash || '').replace('#', ''), 10);
+  if (h >= 1 && h <= total) current = h - 1;
+  layout();
+  render();
+})();
+</script>
+</body>
+</html>
