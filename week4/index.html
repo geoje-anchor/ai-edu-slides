@@ -1,0 +1,1446 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 실무 적용 워크숍 — 4회차 | 거제대학교 앵커사업단</title>
+<meta name="description" content="AI 실무 적용 6회차 워크숍 — 4회차: 실전 업무 적용과 오류 고치기·명령의 기술 (3시간 180분 과정). 거제대학교 앵커사업단 옥영희.">
+<link rel="icon" href="assets/pini-favicon.png" type="image/png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --blue:#0064FF;
+  --blue-d:#0046B8;
+  --blue-deep:#003687;
+  --blue-soft:#E8F3FF;
+  --blue-line:#C4DCFF;
+  --bg:#F2F4F6;
+  --card:#FFFFFF;
+  --ink:#191F28;
+  --sub:#4E5968;
+  --muted:#8B95A1;
+  --line:#E5E8EB;
+  --line-2:#D8DDE3;
+  --red:#F04452;
+  --red-d:#C62836;
+  --red-soft:#FFF0F1;
+  --red-line:#FFC9CF;
+  --green:#00B86B;
+  --green-d:#067A4A;
+  --green-soft:#E9F9F1;
+  --green-line:#B4E9D0;
+  --radius:1.08em;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:#DEE7F2;
+  color:var(--ink);
+  font-family:'Pretendard Variable',Pretendard,'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow:hidden;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+button{font-family:inherit}
+
+/* ---------- viewer ---------- */
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;flex:none;position:relative;transform-origin:center center}
+.slide{
+  position:absolute;inset:0;width:1280px;height:720px;
+  background:var(--bg);border-radius:26px;overflow:hidden;
+  display:none;flex-direction:column;
+  font-size:22px;line-height:1.45;
+  padding:1.42em 2.25em 1.08em;
+  box-shadow:0 30px 90px rgba(25,31,40,.20);
+}
+.slide.active{display:flex}
+.slide::before{
+  content:"";position:absolute;left:0;top:0;height:.28em;width:100%;
+  background:linear-gradient(90deg,var(--blue) 0%,#3B8CFF 58%,#86B9FF 100%);
+}
+
+/* top bar */
+.s-top{display:flex;align-items:center;justify-content:space-between;gap:1em;margin-bottom:.28em;font-size:.6em;line-height:1.2}
+.s-brand{display:flex;align-items:center;gap:.5em;font-weight:700;color:var(--sub);letter-spacing:.01em}
+.s-brand img{height:2em;width:auto;display:block}
+.s-pg{font-weight:800;color:#fff;background:var(--blue);border-radius:999px;padding:.24em .75em;font-variant-numeric:tabular-nums;letter-spacing:.04em;white-space:nowrap}
+.light .s-brand{color:rgba(255,255,255,.84)}
+.light .s-pg{background:rgba(255,255,255,.18);color:#fff}
+
+/* head */
+.s-head{margin-bottom:.38em}
+.kicker{
+  display:inline-block;font-size:.6em;font-weight:800;color:#fff;
+  background:var(--blue);border-radius:999px;padding:.4em .95em;letter-spacing:.01em;
+}
+.kicker.light{background:rgba(255,255,255,.18);color:#fff}
+.s-title{margin:.26em 0 0;font-size:1.6em;line-height:1.2;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.s-sub{margin:.22em 0 0;font-size:.74em;color:var(--sub);font-weight:500}
+
+/* body */
+.s-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.5em}
+
+/* common */
+.hl{background:linear-gradient(transparent 54%,#B9D6FF 54%);font-weight:800;padding:0 .06em}
+.blue-banner{
+  display:flex;align-items:center;gap:.62em;
+  background:var(--blue);color:#fff;border-radius:.9em;padding:.62em .9em;
+  font-size:.76em;font-weight:700;line-height:1.42;
+  box-shadow:0 .3em .9em rgba(0,100,255,.18);
+}
+.blue-banner img{height:2.05em;width:auto;flex:none}
+.blue-banner .hl{background:rgba(255,255,255,.24);color:#fff;border-radius:.32em;padding:.02em .28em}
+.blue-banner.dark{background:var(--ink);box-shadow:0 .3em .9em rgba(25,31,40,.16)}
+.blue-banner.green{background:var(--green-d);box-shadow:0 .3em .9em rgba(0,184,107,.16)}
+.blue-banner .arrow{font-weight:900;color:#9CC2FF;flex:none}
+.blue-banner.slim{font-size:.7em;padding:.5em .84em}
+.chip{display:inline-block;font-size:.58em;font-weight:800;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:.3em .72em;white-space:nowrap}
+.chip.dark{color:#fff;background:var(--ink)}
+.chip.red{color:var(--red-d);background:var(--red-soft)}
+.chip.green{color:var(--green-d);background:var(--green-soft)}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:0 .22em .8em rgba(25,31,40,.055)}
+.mini-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:.57em;background:#fff;border:1px solid var(--line);border-radius:.55em;overflow:hidden;table-layout:fixed}
+.mini-tbl th{background:var(--ink);color:#fff;font-weight:800;text-align:left;padding:.34em .5em}
+.mini-tbl td{padding:.34em .5em;border-top:1px solid var(--line);color:var(--ink);font-weight:600;vertical-align:top}
+.mini-tbl tr:first-child td{border-top:0}
+.warn-line{display:flex;align-items:center;gap:.5em;background:var(--red-soft);border:1px solid var(--red-line);border-radius:.78em;padding:.44em .76em;font-size:.62em;color:#A82230;font-weight:600;line-height:1.4}
+.warn-ic{flex:none;width:1.3em;height:1.3em;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:.76em;display:flex;align-items:center;justify-content:center}
+
+/* ---------- slide 1 cover ---------- */
+.s-cover{
+  background:
+    radial-gradient(44em 27em at 96% -4%, rgba(255,255,255,.26) 0%, rgba(255,255,255,.06) 42%, rgba(255,255,255,0) 68%),
+    radial-gradient(30em 22em at 8% 108%, rgba(67,154,255,.48) 0%, rgba(0,100,255,0) 65%),
+    linear-gradient(145deg,#0064FF 0%,#0054D9 55%,#003B99 100%);
+  color:#fff;
+}
+.s-cover::before{background:linear-gradient(90deg,rgba(255,255,255,.92),rgba(255,255,255,.22))}
+.cover-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:.85em}
+.cover-left{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.cover-badge{
+  font-size:.58em;font-weight:700;letter-spacing:.01em;color:#EAF3FF;
+  border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.12);
+  border-radius:999px;padding:.46em 1em;margin-bottom:.68em;
+}
+.cover-title{margin:0;font-size:2.04em;line-height:1.13;font-weight:900;letter-spacing:-.045em;color:#fff}
+.cover-title span{display:block;margin-top:.16em;font-size:.74em;font-weight:800;letter-spacing:-.02em;color:#D6E8FF}
+.cover-title span em{font-style:normal;color:#fff;background:rgba(255,255,255,.18);border-radius:.3em;padding:0 .22em}
+.cover-sub{margin:.52em 0 .62em;font-size:.9em;font-weight:700;color:#EAF3FF;letter-spacing:-.012em;line-height:1.4}
+.cover-chips{display:flex;flex-wrap:wrap;gap:.28em;margin-bottom:.7em}
+.cover-chips span{font-size:.54em;font-weight:700;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:.3em .72em}
+.cover-meta{display:flex;gap:1.05em;flex-wrap:wrap}
+.cm{padding-left:.8em;border-left:.18em solid rgba(255,255,255,.74)}
+.cm small{display:block;font-size:.48em;letter-spacing:.1em;color:#CBE2FF;font-weight:800;margin-bottom:.16em}
+.cm b{display:block;font-size:.74em;font-weight:800;letter-spacing:-.01em;color:#fff}
+.cm span{display:block;font-size:.53em;color:#D8E9FF;margin-top:.16em;font-weight:500}
+.cover-right{display:flex;align-items:center;justify-content:center;min-width:0}
+.phone{
+  width:100%;max-width:19.2em;background:#fff;border-radius:1.5em;padding:.68em;
+  box-shadow:0 1em 2.8em rgba(0,32,96,.36),0 .3em .7em rgba(0,32,96,.18);
+  display:flex;flex-direction:column;gap:.42em;color:var(--ink);
+}
+.phone-top{display:flex;align-items:center;gap:.45em;background:var(--blue-soft);border-radius:1.05em;padding:.42em .68em;font-size:.58em;color:var(--sub);font-weight:700}
+.phone-top .pt-back{font-size:1.45em;line-height:1;color:var(--ink)}
+.phone-top .pt-title{flex:1;text-align:center;font-weight:800;color:var(--ink)}
+.phone-top .pt-dots{letter-spacing:.08em;font-weight:900}
+.phone-body{padding:.28em .42em .36em;display:flex;flex-direction:column;gap:.28em}
+.p-kicker{font-size:.52em;font-weight:800;color:var(--blue);letter-spacing:.02em}
+.p-big{font-size:2.02em;line-height:1.08;font-weight:900;letter-spacing:-.05em;color:var(--ink);display:flex;align-items:baseline;gap:.24em}
+.p-big span{font-size:.38em;font-weight:800;color:var(--muted);letter-spacing:0}
+.p-rule{height:1px;background:var(--line);margin:.15em 0 .05em}
+.p-row{display:flex;align-items:center;gap:.55em;padding:.27em 0;border-bottom:1px dashed var(--line)}
+.p-row:last-of-type{border-bottom:0}
+.p-ico{flex:none;width:1.65em;height:1.65em;border-radius:.56em;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.66em;font-weight:900}
+.p-row div{flex:1;min-width:0}
+.p-row b{display:block;font-size:.66em;font-weight:800;color:var(--ink);line-height:1.28}
+.p-row small{display:block;font-size:.51em;color:var(--sub);line-height:1.3;margin-top:.06em}
+.p-row em{font-style:normal;font-size:.58em;font-weight:800;color:var(--blue);white-space:nowrap}
+.p-cta{margin-top:.12em;background:var(--blue);color:#fff;text-align:center;border-radius:.72em;padding:.52em .6em;font-size:.66em;font-weight:800;letter-spacing:-.01em;box-shadow:0 .28em .7em rgba(0,100,255,.24)}
+
+/* ---------- slide 2 timetable ---------- */
+.target-strip{display:flex;align-items:center;gap:.55em;background:#fff;border-radius:.82em;padding:.48em .75em;font-size:.66em;color:var(--sub);font-weight:600;box-shadow:0 .18em .6em rgba(25,31,40,.045)}
+.target-strip .tg{flex:none;font-size:.82em;font-weight:800;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:.24em .7em}
+.timeline{display:flex;gap:.4em;align-items:stretch}
+.tl{border-radius:.78em;padding:.4em .5em;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-width:0;background:#fff;border:1px solid var(--line)}
+.tl.lesson{background:var(--blue);color:#fff;border:none;box-shadow:0 .24em .7em rgba(0,100,255,.18)}
+.tl.break{flex:0 0 4.2em;background:#E9EDF2;border:1px dashed #C3CCD6;color:var(--sub);padding:.28em .2em}
+.tl b{font-size:.78em;line-height:1.2;font-weight:800}
+.tl span{font-size:.58em;opacity:.94;font-weight:700}
+.tl em{font-style:normal;font-size:.5em;opacity:.9;margin-top:.14em;font-weight:500}
+.tt-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em}
+.tt-card{background:#fff;border-radius:.95em;padding:.55em .72em;box-shadow:0 .18em .65em rgba(25,31,40,.05)}
+.tt-head{display:flex;align-items:center;gap:.4em;margin-bottom:.3em}
+.tt-badge{font-size:.52em;font-weight:800;color:#fff;background:var(--blue);border-radius:.4em;padding:.3em .55em;letter-spacing:.02em}
+.tt-card h3{margin:0;font-size:.8em;font-weight:800;color:var(--ink);letter-spacing:-.015em}
+.tt-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.16em}
+.tt-card li{font-size:.62em;color:var(--sub);line-height:1.4;display:flex;gap:.36em;align-items:baseline}
+.tt-card li::before{content:"›";color:var(--blue);font-weight:900;flex:none}
+.roadmap{display:flex;align-items:center;flex-wrap:wrap;gap:.26em;font-size:.56em}
+.roadmap .rm-cap{font-weight:800;color:var(--sub);margin-right:.2em}
+.roadmap .rm{background:#fff;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:.3em .68em;font-weight:700;white-space:nowrap}
+.roadmap .rm.now{background:var(--ink);color:#fff;border-color:var(--ink)}
+.roadmap .rm-arrow{color:#B3BCC7;font-weight:800}
+
+/* ---------- slide 3 making of ---------- */
+.steps{display:flex;flex-direction:column;gap:.42em}
+.step{
+  display:grid;grid-template-columns:1.85em minmax(0,1.38fr) 1.15em minmax(0,1fr);
+  grid-template-areas:"no quote arrow result";align-items:center;gap:.5em;
+  background:#fff;border-radius:.95em;padding:.54em .76em;
+  box-shadow:0 .18em .65em rgba(25,31,40,.05);
+}
+.step-no{grid-area:no;width:1.7em;height:1.7em;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9em}
+.step-quote{grid-area:quote;min-width:0}
+.say{display:flex;align-items:center;gap:.32em;font-size:.48em;font-weight:800;color:var(--blue);letter-spacing:.04em;margin-bottom:.18em}
+.say::before{content:"";width:.42em;height:.42em;border-radius:50%;background:var(--blue);flex:none}
+.step-quote p{margin:0;font-size:.72em;line-height:1.4;font-weight:800;color:var(--ink);letter-spacing:-.015em}
+.step-quote p::before{content:"“";color:var(--blue);font-weight:900}
+.step-quote p::after{content:"”";color:var(--blue);font-weight:900}
+.step-arrow{grid-area:arrow;display:flex;align-items:center;justify-content:center}
+.step-arrow .arr{font-size:1.35em;font-weight:900;color:#A9B6C6;line-height:1}
+.step-result{grid-area:result;min-width:0;border-left:.18em solid var(--blue);padding:.1em 0 .1em .62em}
+.step-result b{display:block;font-size:.78em;line-height:1.3;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.step-result span{display:block;font-size:.56em;color:var(--sub);line-height:1.38;margin-top:.14em;font-weight:500}
+.make-note{margin:0;font-size:.55em;color:var(--muted);text-align:right;font-weight:500}
+
+/* ---------- slide 4 change ---------- */
+.mof-grid{display:grid;grid-template-columns:.98fr 1.02fr;gap:.55em;align-items:stretch}
+.change-card{background:#fff;border-radius:1.05em;padding:.66em .78em;display:flex;flex-direction:column;gap:.38em;box-shadow:0 .18em .65em rgba(25,31,40,.05)}
+.change-block{border-radius:.78em;padding:.52em .68em}
+.change-block.before{background:#F7F8FA;border:1px solid var(--line)}
+.change-block.after{background:var(--blue-soft);border:1px solid var(--blue-line)}
+.cb-label{font-size:.48em;font-weight:800;letter-spacing:.06em;color:var(--muted);margin-bottom:.18em}
+.change-block.after .cb-label{color:var(--blue)}
+.change-block b{display:block;font-size:.78em;font-weight:800;color:var(--ink);line-height:1.32}
+.change-block span{display:block;font-size:.59em;color:var(--sub);line-height:1.42;margin-top:.14em}
+.change-arrow{text-align:center;font-size:1em;font-weight:900;color:var(--blue);line-height:1}
+.formula-line{margin-top:auto;background:var(--ink);color:#fff;border-radius:.72em;padding:.5em .64em;text-align:center;font-size:.74em;font-weight:800;letter-spacing:-.01em}
+.formula-line span{color:#8FC0FF}
+.lesson-card{background:#fff;border-radius:1.05em;padding:.66em .78em;display:flex;flex-direction:column;gap:.4em;box-shadow:0 .18em .65em rgba(25,31,40,.05)}
+.lesson-card h4{margin:0;font-size:.68em;color:var(--blue);font-weight:800;letter-spacing:.01em}
+.lesson-row{display:grid;grid-template-columns:1.8em 1fr;gap:.5em;align-items:start;background:#F7F8FA;border-radius:.75em;padding:.48em .58em}
+.lesson-no{width:1.7em;height:1.7em;border-radius:.55em;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.72em;font-weight:900}
+.lesson-row p{margin:0;font-size:.67em;line-height:1.42;color:var(--ink);font-weight:600}
+.lesson-row p b{font-weight:800;color:var(--ink)}
+.lesson-row p span{display:block;color:var(--sub);font-size:.9em;margin-top:.08em}
+
+/* ---------- slide 5 roles ---------- */
+.role-strip{display:grid;grid-template-columns:1fr 1fr;gap:.52em}
+.role-card{border-radius:1.05em;padding:.62em .8em;display:flex;flex-direction:column;gap:.18em;box-shadow:0 .18em .65em rgba(25,31,40,.05)}
+.role-card.ai{background:var(--blue);color:#fff;box-shadow:0 .3em .9em rgba(0,100,255,.18)}
+.role-card.me{background:#fff;border:1.5px solid var(--ink)}
+.role-tag{font-size:.5em;font-weight:800;letter-spacing:.05em;opacity:.86}
+.role-card.ai .role-tag{color:#D5E7FF}
+.role-card.me .role-tag{color:var(--sub)}
+.role-big{font-size:.92em;font-weight:900;letter-spacing:-.025em}
+.role-card p{margin:.08em 0 0;font-size:.64em;line-height:1.42;font-weight:600}
+.role-card.ai p{color:#E6F1FF}
+.role-card.me p{color:var(--sub)}
+.flow4{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:.25em}
+.fstep{background:#fff;border-radius:.82em;padding:.46em .58em;min-width:0;box-shadow:0 .14em .5em rgba(25,31,40,.045)}
+.fstep .fn{font-size:.48em;font-weight:900;color:var(--blue);letter-spacing:.07em}
+.fstep b{display:block;font-size:.72em;font-weight:800;color:var(--ink);margin-top:.06em;line-height:1.25}
+.fstep span{display:block;font-size:.54em;color:var(--sub);line-height:1.36;margin-top:.12em}
+.flow4 .arr{font-size:.95em;font-weight:900;color:#A9B6C6}
+.guard-line{display:flex;align-items:center;justify-content:center;gap:.55em;background:#fff;border-radius:.78em;padding:.42em .78em;font-size:.62em;color:var(--sub);font-weight:600;box-shadow:0 .14em .5em rgba(25,31,40,.04)}
+.guard-line b{color:var(--ink);font-weight:800}
+
+/* ---------- slide 6 docs ---------- */
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:.52em;align-items:stretch}
+.ex-panel{background:#fff;border-radius:1.05em;padding:.62em .74em;display:flex;flex-direction:column;gap:.36em;box-shadow:0 .18em .65em rgba(25,31,40,.05);min-width:0}
+.ex-head{display:flex;align-items:center;gap:.42em}
+.ex-badge{flex:none;font-size:.48em;font-weight:800;color:#fff;background:var(--blue);border-radius:.42em;padding:.28em .52em;letter-spacing:.03em}
+.ex-head h3{margin:0;font-size:.76em;font-weight:800;color:var(--ink);letter-spacing:-.015em}
+.prompt-box{background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:.72em;padding:.44em .58em;font-size:.6em;line-height:1.42;font-weight:600;color:var(--ink)}
+.prompt-box .ptag{display:inline-block;font-size:.82em;font-weight:800;color:#fff;background:var(--blue);border-radius:.35em;padding:.04em .42em;margin-right:.32em;vertical-align:.04em}
+.doc-mock,.mail-mock{background:#F7F8FA;border:1px solid var(--line);border-radius:.74em;padding:.52em .62em;display:flex;flex-direction:column;gap:.22em}
+.doc-title{font-size:.67em;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:.38em}
+.doc-title .dot{width:.42em;height:.42em;border-radius:50%;background:var(--blue);flex:none}
+.doc-line{font-size:.56em;color:var(--sub);line-height:1.45;font-weight:500}
+.doc-line b{color:var(--ink);font-weight:800}
+.mail-subj{font-size:.61em;font-weight:800;color:var(--ink);padding-bottom:.26em;border-bottom:1px solid var(--line)}
+.mail-body{font-size:.56em;color:var(--sub);line-height:1.5;font-weight:500}
+.mail-body b{color:var(--ink);font-weight:700}
+
+/* ---------- slide 7 tables ---------- */
+.table-grid{display:grid;grid-template-columns:1fr 1fr;gap:.52em;align-items:stretch}
+.data-panel{background:#fff;border-radius:1.05em;padding:.62em .74em;display:flex;flex-direction:column;gap:.36em;box-shadow:0 .18em .65em rgba(25,31,40,.05);min-width:0}
+.data-head{display:flex;align-items:center;justify-content:space-between;gap:.5em}
+.data-head h3{margin:0;font-size:.76em;font-weight:800;color:var(--ink);letter-spacing:-.015em}
+.example-tag{font-size:.48em;font-weight:700;color:var(--muted);background:#F2F4F6;border-radius:999px;padding:.24em .6em;white-space:nowrap}
+.data-prompt{background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:.72em;padding:.42em .58em;font-size:.58em;line-height:1.42;font-weight:600;color:var(--ink)}
+.data-prompt .ptag{display:inline-block;font-size:.84em;font-weight:800;color:#fff;background:var(--blue);border-radius:.35em;padding:.04em .42em;margin-right:.32em}
+.quote-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:.56em;background:#fff;border:1px solid var(--line);border-radius:.55em;overflow:hidden;table-layout:fixed}
+.quote-tbl th{background:var(--ink);color:#fff;font-weight:800;text-align:left;padding:.34em .42em}
+.quote-tbl td{padding:.34em .42em;border-top:1px solid var(--line);color:var(--ink);font-weight:600}
+.quote-tbl .best{background:var(--green-soft);color:var(--green-d);font-weight:800}
+.quote-tbl .best::after{content:" ✓";font-weight:900}
+.bar-list{display:flex;flex-direction:column;gap:.4em;background:#F7F8FA;border:1px solid var(--line);border-radius:.72em;padding:.52em .62em}
+.bar-row{display:flex;flex-direction:column;gap:.14em}
+.bar-top{display:flex;justify-content:space-between;align-items:baseline;gap:.5em;font-size:.57em;font-weight:700;color:var(--ink)}
+.bar-top span{color:var(--sub);font-weight:600}
+.bar-top b{color:var(--blue)}
+.bar-track{height:.36em;border-radius:999px;background:#E4E9EF;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),#58A0FF)}
+.bar-total{display:flex;justify-content:space-between;font-size:.55em;font-weight:700;color:var(--sub);border-top:1px dashed var(--line);padding-top:.32em;margin-top:.04em}
+.bar-total b{color:var(--ink)}
+
+/* ---------- slide 8 errors ---------- */
+.err-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.45em}
+.err-card{background:#fff;border-radius:1.02em;padding:.62em .66em;display:flex;flex-direction:column;gap:.24em;box-shadow:0 .18em .65em rgba(25,31,40,.05);min-width:0}
+.err-top{display:flex;align-items:center;gap:.38em}
+.err-ic{flex:none;width:1.35em;height:1.35em;border-radius:50%;background:var(--red-soft);color:var(--red);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.72em}
+.err-k{font-size:.5em;font-weight:800;color:var(--red);letter-spacing:.04em}
+.err-title{font-size:.8em;font-weight:900;color:var(--ink);letter-spacing:-.02em;margin-top:.05em}
+.err-desc{margin:0;font-size:.59em;line-height:1.42;color:var(--sub);font-weight:500}
+.err-fix{margin-top:auto;background:var(--green-soft);border:1px solid var(--green-line);border-radius:.58em;padding:.4em .5em;font-size:.57em;line-height:1.4;color:var(--green-d);font-weight:600}
+.err-fix b{display:block;font-size:.86em;font-weight:800;margin-bottom:.08em}
+
+/* ---------- slide 9 cases ---------- */
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.48em}
+.case-card{background:#fff;border-radius:1.05em;padding:.58em .66em;display:flex;flex-direction:column;gap:.34em;box-shadow:0 .18em .65em rgba(25,31,40,.055);min-width:0}
+.case-tag{align-self:flex-start;font-size:.5em;font-weight:800;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:.3em .68em;letter-spacing:.02em}
+.case-quote{background:#F7F8FA;border:1px solid var(--line);border-radius:.72em;border-top-left-radius:.2em;padding:.46em .56em;font-size:.64em;line-height:1.46;font-weight:800;color:var(--ink);letter-spacing:-.015em;min-height:4.6em}
+.case-quote::before{content:"“";color:var(--blue);font-weight:900}
+.case-quote::after{content:"”";color:var(--blue);font-weight:900}
+.ba{display:flex;flex-direction:column;gap:.26em}
+.ba-row{border-radius:.58em;padding:.4em .52em;font-size:.56em;line-height:1.42;font-weight:600}
+.ba-row.before{background:var(--red-soft);border:1px solid var(--red-line);color:#A82230}
+.ba-row.after{background:var(--green-soft);border:1px solid var(--green-line);color:var(--green-d)}
+.ba-label{display:inline-block;font-size:.82em;font-weight:900;letter-spacing:.05em;margin-right:.32em;padding:.02em .38em;border-radius:.3em;background:rgba(240,68,82,.12);color:var(--red-d)}
+.ba-row.after .ba-label{background:rgba(0,184,107,.14);color:var(--green-d)}
+.ba-row b{font-weight:800}
+
+/* ---------- slide 10 feedback ---------- */
+.fb-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:.52em;align-items:stretch}
+.fb-steps{display:flex;flex-direction:column;gap:.34em}
+.fb-step{display:grid;grid-template-columns:1.75em 1fr;gap:.5em;align-items:start;background:#fff;border-radius:.88em;padding:.46em .6em;box-shadow:0 .14em .52em rgba(25,31,40,.045)}
+.fb-no{width:1.68em;height:1.68em;border-radius:.55em;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.72em}
+.fb-body b{display:block;font-size:.74em;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.fb-body span{display:block;font-size:.6em;color:var(--sub);line-height:1.4;margin-top:.08em}
+.fb-body span em{font-style:normal;color:var(--blue);font-weight:700}
+.say-card{background:#fff;border-radius:1.05em;padding:.66em .76em;display:flex;flex-direction:column;gap:.38em;box-shadow:0 .18em .65em rgba(25,31,40,.05)}
+.say-label{align-self:flex-start;font-size:.52em;font-weight:800;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:.3em .72em}
+.say-bubble{background:var(--blue);color:#fff;border-radius:.95em;border-top-right-radius:.2em;padding:.62em .76em;font-size:.72em;line-height:1.48;font-weight:700;letter-spacing:-.01em;box-shadow:0 .22em .7em rgba(0,100,255,.18)}
+.say-bubble b{font-weight:900;color:#FFE27A}
+.vs-mini{display:flex;flex-direction:column;gap:.28em}
+.vs-row{display:flex;align-items:center;gap:.42em;background:#F7F8FA;border-radius:.58em;padding:.38em .52em;font-size:.58em;color:var(--sub);font-weight:600}
+.vs-row .mark{flex:none;width:1.35em;height:1.35em;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78em;font-weight:900}
+.vs-row.bad .mark{background:var(--red-soft);color:var(--red)}
+.vs-row.good .mark{background:var(--green-soft);color:var(--green-d)}
+.vs-row.good{color:var(--ink);font-weight:700}
+
+/* ---------- slide 11 formulas ---------- */
+.fm-grid{display:grid;grid-template-columns:1fr 1fr;gap:.48em}
+.fm-card{background:#fff;border-radius:1.02em;padding:.56em .7em;display:flex;flex-direction:column;gap:.32em;box-shadow:0 .18em .65em rgba(25,31,40,.05);min-width:0}
+.fm-top{display:flex;align-items:center;gap:.55em}
+.fm-no{flex:none;width:2.2em;height:2.2em;border-radius:.68em;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.86em;font-weight:900;font-variant-numeric:tabular-nums}
+.fm-top h3{margin:0;font-size:.82em;font-weight:900;color:var(--ink);letter-spacing:-.02em}
+.fm-top p{margin:.06em 0 0;font-size:.56em;color:var(--sub);font-weight:500}
+.fm-eg{background:#F7F8FA;border-left:.18em solid var(--blue);border-radius:.5em;padding:.36em .52em;font-size:.6em;line-height:1.42;color:var(--ink);font-weight:600}
+.fm-eg b{color:var(--blue);font-weight:800}
+
+/* ---------- slide 12 beforeafter ---------- */
+.ba-grid2{display:grid;grid-template-columns:.86fr 1.14fr;gap:.52em;align-items:stretch}
+.ba-panel{background:#fff;border-radius:1.05em;padding:.64em .76em;display:flex;flex-direction:column;gap:.38em;box-shadow:0 .18em .65em rgba(25,31,40,.05);min-width:0}
+.ba-panel.bad{border:1.5px solid var(--red-line)}
+.ba-panel.good{border:1.5px solid var(--blue-line)}
+.ba-head{display:flex;align-items:center;gap:.42em}
+.ba-head .b-badge{flex:none;font-size:.48em;font-weight:800;letter-spacing:.04em;border-radius:.42em;padding:.3em .52em;white-space:nowrap}
+.ba-panel.bad .b-badge{background:var(--red-soft);color:var(--red-d)}
+.ba-panel.good .b-badge{background:var(--blue);color:#fff}
+.ba-head h3{margin:0;font-size:.76em;font-weight:800;color:var(--ink);letter-spacing:-.015em}
+.ba-quote{background:var(--red-soft);border-radius:.75em;border-top-left-radius:.2em;padding:.6em .72em;font-size:1em;font-weight:900;color:var(--red-d);letter-spacing:-.02em}
+.ba-note{margin:0;font-size:.66em;line-height:1.45;color:var(--sub);font-weight:500}
+.ba-note b{color:var(--ink);font-weight:800}
+.bubble-ai{align-self:flex-start;background:#F2F4F6;border-radius:.8em;border-top-left-radius:.2em;padding:.48em .64em;font-size:.65em;line-height:1.42;color:var(--sub);font-weight:600}
+.ba-prompt{background:#F7F8FA;border:1px solid var(--line);border-radius:.78em;padding:.56em .66em;display:flex;flex-direction:column;gap:.3em}
+.pa-line{display:grid;grid-template-columns:3.05em 1fr;gap:.45em;align-items:start;font-size:.63em;line-height:1.44;color:var(--ink);font-weight:600}
+.pa-tag{font-size:.86em;font-weight:800;color:var(--blue);background:var(--blue-soft);border-radius:.35em;padding:.06em .3em;text-align:center;white-space:nowrap}
+.ba-result{display:flex;align-items:center;gap:.45em;background:var(--green-soft);border:1px solid var(--green-line);border-radius:.62em;padding:.42em .58em;font-size:.63em;color:var(--green-d);font-weight:700}
+.ba-result .ok{flex:none;width:1.3em;height:1.3em;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.78em}
+
+/* ---------- slide 13 demo ---------- */
+.demo-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:.52em;align-items:stretch}
+.thread{background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:1.05em;padding:.54em .62em;display:flex;flex-direction:column;gap:.36em}
+.date-pill{align-self:center;font-size:.46em;font-weight:700;color:var(--sub);background:rgba(255,255,255,.78);border-radius:999px;padding:.24em .8em}
+.chat-row{display:flex;align-items:flex-end;gap:.4em;min-width:0}
+.chat-row.me{flex-direction:row-reverse}
+.avatar{flex:none;width:2.05em;height:2.05em;border-radius:.68em;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.54em;font-weight:800;overflow:hidden;letter-spacing:-.02em}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.chat-col{display:flex;flex-direction:column;max-width:84%;min-width:0}
+.chat-row.me .chat-col{align-items:flex-end}
+.chat-name{font-size:.46em;font-weight:800;color:var(--sub);margin:0 0 .16em .2em}
+.thread .bubble{font-size:.6em;line-height:1.44;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:.82em;border-top-left-radius:.18em;padding:.46em .64em;font-weight:600}
+.chat-row.me .bubble{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;border-radius:.82em;border-top-right-radius:.18em}
+.chat-row.me .bubble b{color:#FFE27A;font-weight:800}
+.thread .bubble b{font-weight:800}
+.bmeta{font-size:.43em;color:var(--muted);font-weight:600;white-space:nowrap;flex:none;padding-bottom:.12em}
+.demo-right{display:flex;flex-direction:column;gap:.36em;min-width:0}
+.demo-step{display:grid;grid-template-columns:1.55em 1fr auto;gap:.48em;align-items:start;background:#fff;border-radius:.86em;padding:.46em .58em;box-shadow:0 .14em .52em rgba(25,31,40,.045)}
+.ds-no{width:1.48em;height:1.48em;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.76em;font-weight:900}
+.demo-step p{margin:0;font-size:.64em;line-height:1.42;color:var(--ink);font-weight:600}
+.demo-step p b{font-weight:800;color:var(--ink)}
+.ds-time{font-size:.5em;font-weight:800;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:.26em .55em;white-space:nowrap;margin-top:.1em}
+.demo-note{display:flex;align-items:center;gap:.4em;background:#fff;border-radius:.66em;padding:.38em .55em;font-size:.57em;color:var(--sub);font-weight:600}
+.demo-note .dot{width:.42em;height:.42em;border-radius:50%;background:var(--green);flex:none}
+
+/* ---------- slide 14 practice ---------- */
+.pr-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:.52em;align-items:stretch}
+.ws-card{background:#fff;border:1.5px solid var(--blue-line);border-radius:1.05em;padding:.6em .72em;display:flex;flex-direction:column;gap:.34em}
+.ws-card h4{margin:0;font-size:.72em;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:.38em}
+.ws-card h4 .dot{width:.48em;height:.48em;border-radius:50%;background:var(--blue);flex:none}
+.ws-field{background:#F7F8FA;border:1px solid var(--line);border-radius:.62em;padding:.32em .52em}
+.ws-field .lbl{display:block;font-size:.53em;font-weight:800;color:var(--blue);letter-spacing:.01em;margin-bottom:.08em}
+.ws-field .blank{border-bottom:.12em dashed #C4CCD6;height:1.02em}
+.pr-steps{display:flex;flex-direction:column;gap:.32em}
+.pr-step{display:grid;grid-template-columns:1.5em 1fr auto;gap:.48em;align-items:start;background:#fff;border-radius:.78em;padding:.42em .56em;box-shadow:0 .14em .5em rgba(25,31,40,.045)}
+.pr-no{width:1.45em;height:1.45em;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.76em;font-weight:900}
+.pr-step p{margin:0;font-size:.64em;line-height:1.4;color:var(--ink);font-weight:600}
+.pr-step p b{font-weight:800;color:var(--ink)}
+.pr-time{font-size:.5em;font-weight:800;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:.26em .55em;white-space:nowrap;margin-top:.1em}
+
+/* ---------- slide 15 share ---------- */
+.share-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.48em}
+.sp-card{background:#fff;border-radius:1.02em;padding:.58em .68em;display:flex;flex-direction:column;gap:.24em;box-shadow:0 .18em .65em rgba(25,31,40,.05);min-width:0}
+.sp-top{display:flex;align-items:center;gap:.42em}
+.sp-no{width:1.5em;height:1.5em;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.74em;font-weight:900}
+.sp-card h3{margin:0;font-size:.78em;font-weight:800;color:var(--ink);letter-spacing:-.015em}
+.sp-card p{margin:0;font-size:.62em;line-height:1.44;color:var(--sub);font-weight:500}
+.sp-card p b{color:var(--ink);font-weight:800}
+.sp-time{margin-top:auto;align-self:flex-start;font-size:.5em;font-weight:800;background:var(--blue-soft);color:var(--blue);border-radius:999px;padding:.26em .62em}
+.fb-eg{display:grid;grid-template-columns:1fr auto;gap:.6em;align-items:center;background:#fff;border-radius:.95em;padding:.55em .72em;box-shadow:0 .18em .65em rgba(25,31,40,.05)}
+.fb-eg .eg-label{font-size:.5em;font-weight:800;color:var(--green-d);letter-spacing:.04em;margin-bottom:.18em}
+.fb-eg .eg-quote{font-size:.68em;line-height:1.45;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.fb-rule{display:flex;flex-direction:column;gap:.24em}
+.fb-rule span{font-size:.55em;font-weight:700;color:var(--sub);background:#F7F8FA;border-radius:999px;padding:.3em .68em;white-space:nowrap}
+.fb-rule span b{color:var(--blue);font-weight:800}
+
+/* ---------- slide 16 next ---------- */
+.next-wrap{display:grid;grid-template-columns:1fr 1fr;gap:.62em;align-items:stretch}
+.col-h{margin:0 0 .34em;font-size:.82em;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.done-col{display:flex;flex-direction:column}
+.check-grid{display:grid;grid-template-columns:1fr;gap:.34em}
+.check-item{display:flex;align-items:flex-start;gap:.5em;background:#fff;border-radius:.78em;padding:.44em .6em;box-shadow:0 .14em .5em rgba(25,31,40,.045)}
+.check-item .box{flex:none;width:1.15em;height:1.15em;border-radius:.3em;border:.14em solid var(--blue);background:#fff;margin-top:.1em}
+.check-item p{margin:0;font-size:.66em;line-height:1.4;color:var(--ink);font-weight:600}
+.check-item b{color:var(--ink);font-weight:800}
+.next-card{
+  background:linear-gradient(155deg,#191F28 0%,#0B1220 110%);
+  color:#fff;border-radius:1.02em;padding:.7em .86em;display:flex;flex-direction:column;gap:.28em;
+  box-shadow:0 .35em .9em rgba(25,31,40,.22);
+}
+.next-badge{align-self:flex-start;font-size:.52em;font-weight:800;letter-spacing:.04em;background:var(--blue);color:#fff;border-radius:999px;padding:.3em .76em}
+.next-card h3{margin:.06em 0;font-size:.86em;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:#fff}
+.next-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.18em}
+.next-card li{font-size:.64em;line-height:1.42;display:flex;gap:.4em;align-items:baseline;color:#E5EBF3}
+.next-card li::before{content:"›";color:#79B2FF;font-weight:900}
+.next-prep{margin-top:auto;font-size:.58em;background:rgba(0,100,255,.16);border:1px solid rgba(121,178,255,.3);border-radius:.6em;padding:.38em .58em;color:#D9E9FF}
+.next-prep b{color:#8FC0FF;margin-right:.35em}
+
+/* ---------- slide 17 end ---------- */
+.s-end{
+  background:
+    radial-gradient(48em 30em at 88% 12%, rgba(0,100,255,.46) 0%, rgba(0,100,255,.08) 44%, rgba(25,31,40,0) 72%),
+    linear-gradient(150deg,#191F28 0%,#10151D 58%,#0A0F16 100%);
+  color:#fff;
+}
+.s-end::before{background:linear-gradient(90deg,var(--blue),#70ADFF 60%,var(--blue))}
+.s-end .s-brand{color:rgba(255,255,255,.8)}
+.end-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:.6em}
+.end-left{display:flex;flex-direction:column;align-items:flex-start}
+.end-quote{margin:.42em 0 .62em;font-size:1.52em;line-height:1.34;font-weight:900;letter-spacing:-.035em;color:#fff}
+.end-quote em{font-style:normal;color:#78B4FF}
+.end-points{display:flex;flex-wrap:wrap;gap:.36em;margin-bottom:.76em}
+.end-points span{font-size:.6em;font-weight:700;color:#E5EBF3;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:.36em .8em}
+.end-by{display:flex;align-items:baseline;gap:.7em;flex-wrap:wrap}
+.end-by b{font-size:.92em;font-weight:800;color:#fff}
+.end-by span{font-size:.64em;color:#9EAAB9;font-weight:600}
+.end-right{display:flex;justify-content:center;align-items:center}
+.end-card{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:1.1em;padding:.8em .84em}
+.end-card-cap{font-size:.52em;font-weight:800;letter-spacing:.1em;color:#79B2FF;margin-bottom:.42em}
+.end-chat{display:flex;align-items:center;gap:.38em;background:#fff;border-radius:999px;padding:.32em .32em .32em .78em;font-size:.68em}
+.ec-ic{width:1.12em;height:1.12em;flex:none;border-radius:.36em;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.72em;font-weight:900}
+.end-chat .ec-text{flex:1;font-weight:800;color:var(--ink);font-size:.78em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.end-chat .ec-btn{background:var(--blue);color:#fff;border-radius:999px;padding:.36em .78em;font-weight:800;font-size:.78em;white-space:nowrap}
+.end-card-foot{margin-top:.46em;font-size:.56em;color:#C2CCD8;line-height:1.48}
+.end-card-foot b{color:#8FC0FF;font-weight:800}
+
+/* ---------- HUD ---------- */
+.progress{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),#79B2FF);z-index:70;transition:width .25s ease}
+.hud{
+  position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;
+  display:flex;align-items:center;gap:5px;
+  background:rgba(25,31,40,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:999px;padding:6px 8px;color:#fff;font-size:13px;
+  box-shadow:0 10px 30px rgba(0,0,0,.28);
+  white-space:nowrap;
+}
+.hud button{
+  border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;
+  padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;
+  display:inline-flex;align-items:center;gap:5px;line-height:1;
+  transition:background .15s ease;
+}
+.hud button:hover{background:rgba(255,255,255,.22)}
+.hud button:focus-visible{outline:2px solid #79B2FF;outline-offset:2px}
+.hud button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.hud .count{min-width:54px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.03em;opacity:.95}
+.hud svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* notes */
+.notes{
+  position:fixed;left:50%;bottom:66px;transform:translateX(-50%);z-index:65;
+  width:min(860px,calc(100vw - 24px));
+  background:rgba(15,21,30,.96);color:#E8F1FF;border:1px solid rgba(121,178,255,.28);
+  border-radius:16px;padding:12px 16px 13px;font-size:14px;line-height:1.5;
+  box-shadow:0 14px 40px rgba(0,0,0,.42);
+}
+.notes[hidden]{display:none}
+.notes .n-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;letter-spacing:.08em;color:#79B2FF;margin-bottom:4px}
+.notes p{margin:0}
+.notes .n-body{white-space:pre-line}
+
+/* ---------- reflow (mobile portrait) ---------- */
+body.reflow{background:#E7EDF5;overflow-y:auto;-webkit-overflow-scrolling:touch}
+body.reflow #viewport{position:static;display:block;padding:0 0 66px}
+body.reflow #stage{width:100%;height:auto;transform:none!important}
+body.reflow .slide{
+  position:relative;width:100%;height:auto;min-height:calc(100vh - 66px);
+  border-radius:0;box-shadow:none;overflow:visible;
+  font-size:clamp(15px,4.25vw,20px);
+  padding:1.42em 1.05em 1.4em;
+}
+body.reflow .s-title{font-size:1.4em}
+body.reflow .s-sub{font-size:.74em}
+body.reflow .s-body{justify-content:flex-start}
+body.reflow .cover-grid,body.reflow .mof-grid,body.reflow .role-strip,body.reflow .doc-grid,
+body.reflow .table-grid,body.reflow .err-grid,body.reflow .case-grid,body.reflow .fb-grid,
+body.reflow .fm-grid,body.reflow .ba-grid2,body.reflow .demo-grid,body.reflow .pr-grid,
+body.reflow .share-grid,body.reflow .next-wrap,body.reflow .tt-row3,body.reflow .s-end .end-grid{
+  grid-template-columns:1fr;
+}
+body.reflow .cover-right{order:-1;margin:.2em 0 .9em}
+body.reflow .phone{max-width:100%}
+body.reflow .cover-title{font-size:1.86em}
+body.reflow .cover-meta{gap:.75em;flex-direction:column}
+body.reflow .timeline{flex-direction:column}
+body.reflow .tl,body.reflow .tl.break{flex:auto!important;padding:.5em .6em}
+body.reflow .step{grid-template-columns:1.75em minmax(0,1fr);grid-template-areas:"no quote" ". result";align-items:start;gap:.4em .5em}
+body.reflow .step-arrow{display:none}
+body.reflow .flow4{grid-template-columns:1fr}
+body.reflow .flow4 .arr{transform:rotate(90deg);justify-self:center}
+body.reflow .fb-eg{grid-template-columns:1fr}
+body.reflow .fb-rule{flex-direction:row;flex-wrap:wrap}
+body.reflow .bar-track{height:.42em}
+body.reflow .chat-col{max-width:86%}
+body.reflow .case-quote{min-height:0}
+body.reflow .end-quote{font-size:1.36em}
+body.reflow .notes{bottom:58px;font-size:13px}
+body.reflow .hud{bottom:8px;font-size:12px;padding:5px 6px;gap:3px;max-width:calc(100vw - 12px)}
+body.reflow .hud button{padding:7px 9px;font-size:12px}
+
+@media (max-width:760px){
+  .hud .lbl-long{display:none}
+  .hud .count{min-width:44px}
+}
+@media (max-width:400px){
+  .hud button{padding:7px 8px;font-size:11.5px}
+  .hud button .lbl{display:none}
+  .hud .lbl-long{display:none}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  html,body{overflow:visible!important;height:auto!important;background:#fff!important}
+  .hud,.notes,.progress{display:none!important}
+  #viewport{position:static!important;display:block!important;padding:0!important}
+  #stage{width:auto!important;height:auto!important;transform:none!important}
+  .slide,body.reflow .slide{
+    display:flex!important;position:relative!important;
+    width:1280px!important;height:720px!important;min-height:0!important;
+    border-radius:0!important;box-shadow:none!important;overflow:hidden!important;
+    font-size:22px!important;padding:1.42em 2.25em 1.08em!important;
+    break-after:page;page-break-after:always;zoom:.8;
+  }
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+</style>
+</head>
+<body>
+
+<main id="viewport" aria-label="AI 실무 적용 워크숍 4회차 슬라이드">
+<div id="stage">
+
+<!-- ============ 1. 표지 ============ -->
+<section class="slide s-cover active" data-notes="4회차를 엽니다. 오늘은 내 업무 한 건을 AI에 넣어 보고, 틀린 부분을 말로 고치는 연습, 그리고 명령을 네 칸으로 쓰는 공식을 다룹니다.">
+  <div class="s-top light">
+    <div class="s-brand">
+      <img src="assets/pini.webp" alt="" aria-hidden="true">
+      <span>거제대학교 앵커사업단 · GEOJE UNIVERSITY</span>
+    </div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="cover-grid">
+    <div class="cover-left">
+      <div class="cover-badge">AI 실무 적용 6회차 워크숍 · 4회차</div>
+      <h1 class="cover-title">실전 업무 적용과<br><span><em>오류 고치기</em> · 명령의 기술</span></h1>
+      <p class="cover-sub">AI는 초안을 만들고, 내 업무는 내가 끝냅니다.<br>틀린 답은 창을 닫지 말고, 한 줄로 고칩니다.</p>
+      <div class="cover-chips" aria-hidden="true">
+        <span>#실전업무</span>
+        <span>#이렇게_고쳐졌으면</span>
+        <span>#명령_4공식</span>
+        <span>#제작_과정_공개</span>
+      </div>
+      <div class="cover-meta">
+        <div class="cm"><small>과정</small><b>3시간 · 180분</b><span>1교시 50 · 휴식 10 · 2교시 60 · 휴식 10 · 3교시 50</span></div>
+        <div class="cm"><small>강사</small><b>앵커사업단 옥영희</b><span>대상 · 직장 동료</span></div>
+      </div>
+    </div>
+    <div class="cover-right">
+      <div class="phone" aria-hidden="true">
+        <div class="phone-top">
+          <span class="pt-back">‹</span>
+          <span class="pt-title">오늘의 수업</span>
+          <span class="pt-dots">···</span>
+        </div>
+        <div class="phone-body">
+          <div class="p-kicker">4회차 · 실전 업무 적용</div>
+          <div class="p-big">3시간 <span>180분</span></div>
+          <div class="p-rule"></div>
+          <div class="p-row"><span class="p-ico">1</span><div><b>개념 · 사례</b><small>내 업무 1건에 AI 투입 · 오류는 당연</small></div><em>50분</em></div>
+          <div class="p-row"><span class="p-ico">2</span><div><b>시연 · 따라하기</b><small>피드백 실습 · 명령 4단계 공식</small></div><em>60분</em></div>
+          <div class="p-row"><span class="p-ico">3</span><div><b>실전 적용 · 피드백</b><small>명령 → 오류 수정 → 완성본 1개</small></div><em>50분</em></div>
+          <div class="p-cta">오늘 남는 것 · 고친 명령문 1개</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. 오늘의 3시간 ============ -->
+<section class="slide" data-notes="오늘의 대상은 직장 동료입니다. 유료 구독 중이어도 기능을 다 몰라도 괜찮다고 말하고, 3시간 흐름을 짧게 안내합니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">오늘의 길잡이</div>
+    <h2 class="s-title">AI를 어렵게 쓰지 않습니다. <span class="hl">내 업무 1건</span>으로 시작합니다</h2>
+    <p class="s-sub">유료 구독 중이어도 괜찮습니다. 오늘은 기능을 외우지 않고, 한 가지 일을 끝까지 해 봅니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="target-strip"><span class="tg">대상 · 직장 동료</span><span>유료 구독을 무료처럼 단순하게 쓰는 분도 함께 — 오늘 내 업무 1건에 AI를 붙이고, 고쳐서 완성본을 만듭니다.</span></div>
+    <div class="timeline">
+      <div class="tl lesson" style="flex:50"><b>1교시 · 50분</b><span>개념 · 사례</span><em>내 업무 1건 &amp; 오류는 당연</em></div>
+      <div class="tl break"><b>휴식</b><span>10분</span></div>
+      <div class="tl lesson" style="flex:60"><b>2교시 · 60분</b><span>시연 · 따라하기</span><em>피드백 실습 &amp; 명령 4단계 공식</em></div>
+      <div class="tl break"><b>휴식</b><span>10분</span></div>
+      <div class="tl lesson" style="flex:50"><b>3교시 · 50분</b><span>실전 적용 · 피드백</span><em>명령 → 오류 수정 → 완성본</em></div>
+    </div>
+    <div class="tt-row3">
+      <div class="tt-card">
+        <div class="tt-head"><span class="tt-badge">1교시</span><h3>개념 · 사례 — 어디에 쓰고, 왜 틀리는가</h3></div>
+        <ul>
+          <li>제작 과정 공개 — 이 슬라이드도 AI로 만들었습니다</li>
+          <li>공문 요약 · 메일 초안 · 표 비교 · 데이터 정리</li>
+          <li>오류는 당연합니다. 문제는 그다음 행동</li>
+        </ul>
+      </div>
+      <div class="tt-card">
+        <div class="tt-head"><span class="tt-badge">2교시</span><h3>시연 · 따라하기 — 말로 고치는 연습</h3></div>
+        <ul>
+          <li>실제 사례 3가지 — 기준값 · 분류 규칙 · 입장</li>
+          <li>“이건 이렇게 고쳐졌으면 좋겠어요” 4단계</li>
+          <li>명령 4공식 &amp; Before / After 비교</li>
+        </ul>
+      </div>
+      <div class="tt-card">
+        <div class="tt-head"><span class="tt-badge">3교시</span><h3>실전 적용 · 피드백 — 내 업무로</h3></div>
+        <ul>
+          <li>각자 업무 1건: 첫 명령 → 오류 확인</li>
+          <li>구체적으로 짚어 고치기 2번 → 완성본</li>
+          <li>1분 공유 &amp; 다음 회차 예고</li>
+        </ul>
+      </div>
+    </div>
+    <div class="roadmap">
+      <span class="rm-cap">6회차 로드맵</span>
+      <span class="rm">01 불편함 찾기</span><span class="rm-arrow">›</span>
+      <span class="rm">02 개인비서</span><span class="rm-arrow">›</span>
+      <span class="rm">03 스킬 만들기</span><span class="rm-arrow">›</span>
+      <span class="rm now">04 실무 적용 &amp; 명령법</span><span class="rm-arrow">›</span>
+      <span class="rm">05 자동화 · 연결</span><span class="rm-arrow">›</span>
+      <span class="rm">06 AI 규칙서</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. 제작 과정 공개 1/2 ============ -->
+<section class="slide" data-notes="이 슬라이드도 AI가 만들었다는 점을 먼저 밝힙니다. 제가 실제로 입력한 네 마디를 그대로 보여 주고, 결과가 어떻게 이어졌는지 짚어 줍니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">제작 과정 공개 · 실제 입력 그대로</div>
+    <h2 class="s-title">이 슬라이드도 AI로 만들었습니다 — <span class="hl">네 마디</span>에서 시작했습니다</h2>
+    <p class="s-sub">긴 명령이 아니었습니다. 짧게 던지고, 결과를 보고, 기준을 한 줄씩 고쳤습니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="steps">
+      <div class="step">
+        <span class="step-no">1</span>
+        <div class="step-quote"><div class="say">옥영희 님이 실제로 입력</div><p>이거로 강의 계획안 생성새 pdf</p></div>
+        <div class="step-arrow"><span class="arr">→</span></div>
+        <div class="step-result"><b>6회차 강의계획안 PDF</b><span>표지 · 과정 개요 · 1~6회차 상세 · 부록 시간표</span></div>
+      </div>
+      <div class="step">
+        <span class="step-no">2</span>
+        <div class="step-quote"><div class="say">기준값을 한 줄로 정정</div><p>수업시간 각 회차별로 3시간으로</p></div>
+        <div class="step-arrow"><span class="arr">→</span></div>
+        <div class="step-result"><b>회차별 3시간 · 총 18시간</b><span>시간표 전체를 다시 계산</span></div>
+      </div>
+      <div class="step">
+        <span class="step-no">3</span>
+        <div class="step-quote"><div class="say">발표용으로 다시 요청</div><p>이거 ppt로 간략하게</p></div>
+        <div class="step-arrow"><span class="arr">→</span></div>
+        <div class="step-result"><b>16:9 요약 PPT 10장</b><span>강의안을 발표용으로 압축</span></div>
+      </div>
+      <div class="step">
+        <span class="step-no">4</span>
+        <div class="step-quote"><div class="say">다음 회차로 확장</div><p>4회차 만들어줘</p></div>
+        <div class="step-arrow"><span class="arr">→</span></div>
+        <div class="step-result"><b>이 웹 슬라이드 17장</b><span>토스 스타일 · GitHub Pages 배포</span></div>
+      </div>
+    </div>
+    <p class="make-note">* 화면에 보이는 문장은 옥영희 님이 실제로 입력한 말을 다듬지 않고 그대로 옮겼습니다.</p>
+  </div>
+</section>
+
+<!-- ============ 4. 제작 과정 2/2 ============ -->
+<section class="slide" data-notes="두 번째 명령이 핵심입니다. '3시간으로'라는 기준 한 줄을 주니 시간표가 통째로 다시 계산됐습니다. 첫 결과를 탓하지 말고 기준을 말하는 것이 요령이라고 짚어 줍니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">제작 과정에서 배운 것</div>
+    <h2 class="s-title">기준 한 줄을 바꾸니, <span class="hl">시간표 전체</span>가 다시 계산됐습니다</h2>
+    <p class="s-sub">“다시 해줘”보다 강한 말은 “어떤 기준으로 바꿔 줘”였습니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="mof-grid">
+      <div class="change-card">
+        <div class="change-block before">
+          <div class="cb-label">명령 전 · 기준이 따로 계산된 초안</div>
+          <b>회차마다 시간표가 제각각</b>
+          <span>한 기준으로 묶여 있지 않아, 회차를 고칠 때마다 전체를 다시 손봐야 했습니다.</span>
+        </div>
+        <div class="change-arrow">↓</div>
+        <div class="change-block after">
+          <div class="cb-label">명령 후 · “수업시간 각 회차별로 3시간으로”</div>
+          <b>전 회차 3시간(180분)으로 통일</b>
+          <span>1교시 50분 · 휴식 10분 · 2교시 60분 · 휴식 10분 · 3교시 50분</span>
+        </div>
+        <div class="formula-line">50 + 10 + 60 + 10 + 50 = <span>180분</span></div>
+      </div>
+      <div class="lesson-card">
+        <h4>여기서 배울 세 가지</h4>
+        <div class="lesson-row">
+          <span class="lesson-no">1</span>
+          <p><b>첫 결과는 초안입니다.</b><span>처음부터 완벽한 명령은 없습니다. 일단 결과를 받아야 고칠 곳이 보입니다.</span></p>
+        </div>
+        <div class="lesson-row">
+          <span class="lesson-no">2</span>
+          <p><b>기준을 한 줄로 말합니다.</b><span>“3시간으로”, “표로”, “200자로”처럼 숫자와 형식을 분명히 줍니다.</span></p>
+        </div>
+        <div class="lesson-row">
+          <span class="lesson-no">3</span>
+          <p><b>고친 기준은 다음 요청에도 씁니다.</b><span>한 번 맞춘 규칙은 PPT·웹 슬라이드·다음 회차까지 그대로 이어집니다.</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="blue-banner"><span>명령을 잘하는 법 = 처음부터 잘 쓰는 법이 아니라, <span class="hl">어디를 어떻게 고칠지 말하는 법</span>입니다.</span></div>
+  </div>
+</section>
+
+<!-- ============ 5. AI와 내 역할 ============ -->
+<section class="slide" data-notes="1교시 개념으로 들어갑니다. AI는 초안 담당, 나는 판단 담당이라고 역할을 나눕니다. 자료 준비부터 최종 발송까지 네 단계로 설명합니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">1교시 · 개념</div>
+    <h2 class="s-title">AI는 <span class="hl">초안 담당</span>, 나는 <span class="hl">판단 담당</span>입니다</h2>
+    <p class="s-sub">내 업무 1건에 AI를 투입한다는 건, 일을 통째로 넘기는 게 아니라 초안을 빠르게 받는 것입니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="role-strip">
+      <div class="role-card ai">
+        <span class="role-tag">AI · 초안 담당</span>
+        <div class="role-big">읽고, 요약하고, 표로 만들고, 초안을 씁니다</div>
+        <p>속도가 빠릅니다. 대신 기준을 모르면 엉뚱하게 채우거나, 자신 있게 틀릴 수 있습니다.</p>
+      </div>
+      <div class="role-card me">
+        <span class="role-tag">나 · 판단 담당</span>
+        <div class="role-big">확인하고, 기준을 정하고, 내 이름으로 보냅니다</div>
+        <p>사실·금액·일정은 내가 대조합니다. 개인정보를 가리고, 최종 발송은 내가 누릅니다.</p>
+      </div>
+    </div>
+    <div class="flow4">
+      <div class="fstep"><span class="fn">STEP 1</span><b>자료 준비</b><span>파일·표·메모 중 하나. 개인정보는 가림</span></div>
+      <div class="arr">→</div>
+      <div class="fstep"><span class="fn">STEP 2</span><b>첫 요청</b><span>누구·재료·형태·선을 짧게 적음</span></div>
+      <div class="arr">→</div>
+      <div class="fstep"><span class="fn">STEP 3</span><b>검토 · 피드백</b><span>틀린 곳을 짚어 한 번에 하나씩 고침</span></div>
+      <div class="arr">→</div>
+      <div class="fstep"><span class="fn">STEP 4</span><b>확정 · 발송</b><span>사실 확인 후 내가 최종 확정</span></div>
+    </div>
+    <div class="guard-line"><span>내 업무의 책임은 AI에게 넘어가지 않습니다.</span><b>최종 확인은 언제나 나.</b></div>
+  </div>
+</section>
+
+<!-- ============ 6. 실제 업무 예시 1 ============ -->
+<section class="slide" data-notes="공문 요약과 회신 메일 초안을 예로 듭니다. 첨부 파일을 5줄로 요약하고 제출자료·기한·제출처를 표로 뽑은 뒤, 그 내용으로 회신 메일 초안까지 받는 흐름입니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">1교시 · 실제 업무 적용 ①</div>
+    <h2 class="s-title">공문·첨부파일 — <span class="hl">읽고 요약</span>하고 <span class="hl">답장 초안</span>까지</h2>
+    <p class="s-sub">직장에서 가장 자주 하는 일부터 맡깁니다. 예시 데이터로 보여 드립니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="doc-grid">
+      <div class="ex-panel">
+        <div class="ex-head"><span class="ex-badge">예시 A</span><h3>첨부 보고서 → 5줄 요약 + 제출표</h3></div>
+        <div class="prompt-box"><span class="ptag">이렇게 말합니다</span>첨부한 공문 3장을 5줄로 요약하고, 제출자료·기한·제출처를 표로 정리해 줘. 원문에 없는 내용은 ‘확인 필요’로 적어 줘.</div>
+        <div class="doc-mock">
+          <div class="doc-title"><span class="dot"></span>OO사업비 사용실적 제출요청 (예시)</div>
+          <div class="doc-line"><b>요약</b> · 2026년 사업비 집행 실적을 증빙과 함께 제출하는 공문입니다. 제출 기한을 지켜야 다음 분기 배정이 확정됩니다. 양식은 붙임 서식을 그대로 써야 합니다. 제출처와 담당자는 아래 표와 같습니다. 문의는 공문 하단 연락처로 하면 됩니다.</div>
+          <table class="mini-tbl">
+            <tr><th style="width:31%">구분</th><th>내용</th></tr>
+            <tr><td>제출자료</td><td>실적보고서 1부 · 증빙 1부</td></tr>
+            <tr><td>제출기한</td><td>2026. 12. 26. 18:00</td></tr>
+            <tr><td>제출처</td><td>앵커사업단 담당자</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="ex-panel">
+        <div class="ex-head"><span class="ex-badge">예시 B</span><h3>그 내용으로 회신 메일 초안</h3></div>
+        <div class="prompt-box"><span class="ptag">이렇게 말합니다</span>담당자에게 기한 연기 요청 메일을 정중하게 200자 이내로 써 줘. 제목·본문·맺음말로 나눠 주고, 날짜는 12월 26일까지만 가능하다고 적어 줘.</div>
+        <div class="mail-mock">
+          <div class="mail-subj">제목 · OO사업비 실적 제출기한 연기 요청의 건</div>
+          <div class="mail-body"><b>담당자님, 안녕하세요. 거제대학교 앵커사업단 담당자입니다.</b><br>안내해 주신 사업비 실적 제출 자료를 준비하고 있습니다. 증빙 일부를 확인 중이어서, 제출기한을 <b>12월 26일까지</b> 연기해 주실 수 있을까요? 기한 내 제출하겠습니다.<br>확인 부탁드립니다. 감사합니다.</div>
+        </div>
+        <div class="blue-banner slim"><span>요약본과 표가 있으면, <span class="hl">메일 초안</span>은 그 위에서 바로 나옵니다.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. 실제 업무 예시 2 ============ -->
+<section class="slide" data-notes="표 비교와 데이터 정리입니다. 견적은 배송비 포함 장당 단가로 비교하고, 예산은 잔액이 남은 항목만 추려 순서대로 보게 합니다. 숫자는 예시임을 밝힙니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">1교시 · 실제 업무 적용 ②</div>
+    <h2 class="s-title">표 비교·데이터 정리 — <span class="hl">같은 기준</span>으로 나란히 보기</h2>
+    <p class="s-sub">“비슷한 것 비교” “잔액 남은 것만”처럼, 내가 보고 싶은 모양을 그대로 말합니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="table-grid">
+      <div class="data-panel">
+        <div class="data-head"><h3>견적 3곳 — 배송비 포함 장당 단가</h3><span class="example-tag">예시 데이터</span></div>
+        <div class="data-prompt"><span class="ptag">이렇게 말합니다</span>세 업체 견적을 배송비 포함 장당 단가로 비교표로 정리해 줘. 장당 단가 × 수량 + 배송비 ÷ 수량으로 계산하고, 가장 싼 곳을 표시해 줘.</div>
+        <table class="quote-tbl">
+          <tr><th style="width:24%">업체</th><th>장당</th><th>배송비</th><th>총단가</th></tr>
+          <tr><td>A</td><td>1,200원</td><td>3,000원</td><td class="best">1,230원</td></tr>
+          <tr><td>B</td><td>1,180원</td><td>5,000원</td><td>1,230원</td></tr>
+          <tr><td>C</td><td>1,250원</td><td>무료</td><td>1,250원</td></tr>
+        </table>
+        <div class="blue-banner slim"><span>단가만 보면 B가 싸 보이지만, <span class="hl">배송비를 넣으면 A·B가 같습니다.</span></span></div>
+      </div>
+      <div class="data-panel">
+        <div class="data-head"><h3>예산 집행내역 — 잔액 남은 항목만</h3><span class="example-tag">예시 데이터</span></div>
+        <div class="data-prompt"><span class="ptag">이렇게 말합니다</span>아래 집행내역에서 잔액이 남은 항목만 추려 잔액 큰 순으로 보여 줘. 합계와 비율도 같이 계산해 줘.</div>
+        <div class="bar-list">
+          <div class="bar-row">
+            <div class="bar-top"><b>시설비 <span>잔액 320만 원</span></b><b>27%</b></div>
+            <div class="bar-track"><div class="bar-fill" style="width:74%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-top"><b>홍보비 <span>잔액 96만 원</span></b><b>24%</b></div>
+            <div class="bar-track"><div class="bar-fill" style="width:58%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-top"><b>재료비 <span>잔액 42만 원</span></b><b>5%</b></div>
+            <div class="bar-track"><div class="bar-fill" style="width:18%"></div></div>
+          </div>
+          <div class="bar-total"><span>잔액 합계</span><b>458만 원 · 3개 항목</b></div>
+        </div>
+        <div class="blue-banner slim"><span>금액은 <span class="hl">원문에서 계산</span>하게 하고, 모르는 값은 ‘확인 필요’로 남깁니다.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. 오류는 당연 ============ -->
+<section class="slide" data-notes="AI가 틀리는 건 당연합니다. 흔한 네 가지 오류를 보여 주고, 창을 닫지 말고 틀린 부분을 짚으면 된다고 말해 줍니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">1교시 · 오류는 당연합니다</div>
+    <h2 class="s-title">틀리는 건 당연합니다. <span class="hl">문제는 그다음 행동</span>입니다</h2>
+    <p class="s-sub">창을 닫거나 처음부터 다시 묻지 않습니다. 어디가 어떻게 틀렸는지 짚어 주면 됩니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="err-grid">
+      <div class="err-card">
+        <div class="err-top"><span class="err-ic">!</span><span class="err-k">흔한 오류 01</span></div>
+        <div class="err-title">기준 누락</div>
+        <p class="err-desc">내가 아는 기준을 말하지 않아, AI가 알아서 다른 기준으로 채웁니다.</p>
+        <div class="err-fix"><b>이렇게 고칩니다</b>“3시간으로” “배송비 포함 단가로”처럼 기준값을 한 줄로 적습니다.</div>
+      </div>
+      <div class="err-card">
+        <div class="err-top"><span class="err-ic">!</span><span class="err-k">흔한 오류 02</span></div>
+        <div class="err-title">자료 오독</div>
+        <p class="err-desc">표의 행과 열을 바꿔 읽거나, 어느 셀의 숫자인지 헷갈립니다.</p>
+        <div class="err-fix"><b>이렇게 고칩니다</b>원문과 대조해 “2번 표 B열이 다릅니다”처럼 틀린 셀을 짚습니다.</div>
+      </div>
+      <div class="err-card">
+        <div class="err-top"><span class="err-ic">!</span><span class="err-k">흔한 오류 03</span></div>
+        <div class="err-title">계산 실수</div>
+        <p class="err-desc">합계·단위·반올림이 어긋납니다. 그럴듯해 보여서 그냥 지나치기 쉽습니다.</p>
+        <div class="err-fix"><b>이렇게 고칩니다</b>“계산식을 보여 주고 다시 계산해 줘”라고 요구합니다.</div>
+      </div>
+      <div class="err-card">
+        <div class="err-top"><span class="err-ic">!</span><span class="err-k">흔한 오류 04</span></div>
+        <div class="err-title">과한 확신</div>
+        <p class="err-desc">원문에 없는 내용도 자신 있게 씁니다. 모르는 것을 모른다고 잘 안 합니다.</p>
+        <div class="err-fix"><b>이렇게 고칩니다</b>“원문에 없으면 ‘확인 필요’로 적어 줘”라고 선을 긋습니다.</div>
+      </div>
+    </div>
+    <div class="blue-banner"><span>창을 닫는 순간 <span class="hl">고칠 기회</span>도 닫힙니다. 틀린 부분을 짚으면, AI는 그 자리에서 고칩니다.</span></div>
+  </div>
+</section>
+
+<!-- ============ 9. 실제 교정 사례 3 ============ -->
+<section class="slide" data-notes="실제로 있었던 세 가지 교정 사례입니다. 기준값, 분류 규칙, 입장과 어조를 한 문장으로 바로잡은 말을 그대로 보여 줍니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">1교시 · 실제로 이렇게 고쳤습니다</div>
+    <h2 class="s-title">“다시 해 줘” 대신, <span class="hl">무엇을 어떻게</span> 바꿀지 말했습니다</h2>
+    <p class="s-sub">세 가지 모두 실제 대화에서 나온 한 문장입니다. 그대로 써도 됩니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="case-grid">
+      <div class="case-card">
+        <span class="case-tag">CASE 01 · 기준값</span>
+        <div class="case-quote">수업시간 각 회차별로 3시간으로</div>
+        <div class="ba">
+          <div class="ba-row before"><span class="ba-label">전</span>회차별 시간표가 따로 계산됨</div>
+          <div class="ba-row after"><span class="ba-label">후</span><b>50 + 10 + 60 + 10 + 50 = 180분</b>으로 전체 재계산</div>
+        </div>
+      </div>
+      <div class="case-card">
+        <span class="case-tag">CASE 02 · 분류 규칙</span>
+        <div class="case-quote">오늘 나 연차 아닌데, 거제대(옥영희)는 내 일정이고 거제대는 부서 일정이야</div>
+        <div class="ba">
+          <div class="ba-row before"><span class="ba-label">전</span>동료의 연차가 내 일정으로 표시됨</div>
+          <div class="ba-row after"><span class="ba-label">후</span><b>거제대(옥영희)</b>=내 일정, <b>거제대</b>=부서 일정으로 구분</div>
+        </div>
+      </div>
+      <div class="case-card">
+        <span class="case-tag">CASE 03 · 입장 · 어조</span>
+        <div class="case-quote">넌 내가 아니잖아, AI 비서라고 밝히고 보내</div>
+        <div class="ba">
+          <div class="ba-row before"><span class="ba-label">전</span>내가 쓴 것처럼 외부에 전달됨</div>
+          <div class="ba-row after"><span class="ba-label">후</span>“<b>옥영희 님의 AI 비서 다조르입니다</b>”로 발신</div>
+        </div>
+      </div>
+    </div>
+    <div class="blue-banner"><span>공통점 — <span class="hl">“다시 해 줘”가 아니라, 무엇을 어떻게 바꿀지</span> 한 문장으로 말했습니다.</span></div>
+  </div>
+</section>
+
+<!-- ============ 10. 피드백의 기술 ============ -->
+<section class="slide" data-notes="피드백의 기술입니다. 어디가 문제인지, 어떻게 바꿀지, 어떤 기준인지, 무엇을 유지할지 네 조각으로 말합니다. 오류 메시지는 요약하지 말고 그대로 붙여넣으라고 짚어 줍니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">2교시 · 피드백의 기술</div>
+    <h2 class="s-title">“이건 이렇게 고쳐졌으면 좋겠어요” — <span class="hl">네 조각</span>으로 말합니다</h2>
+    <p class="s-sub">한 번에 하나만 고치고, 고쳐진 것을 확인한 뒤 다음으로 넘어갑니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="fb-grid">
+      <div class="fb-steps">
+        <div class="fb-step"><span class="fb-no">01</span><div class="fb-body"><b>어디가 문제인가요?</b><span>“3번 표의 <em>단가 열</em>이 달라요.” 위치를 짚습니다.</span></div></div>
+        <div class="fb-step"><span class="fb-no">02</span><div class="fb-body"><b>어떻게 바꿀까요?</b><span>“<em>배송비를 포함한 장당 단가</em>로 바꿔 주세요.”</span></div></div>
+        <div class="fb-step"><span class="fb-no">03</span><div class="fb-body"><b>어떤 기준인가요?</b><span>“<em>예산 10만 원 이하</em>여야 해요.” 이유와 숫자를 줍니다.</span></div></div>
+        <div class="fb-step"><span class="fb-no">04</span><div class="fb-body"><b>무엇을 유지할까요?</b><span>“<em>나머지 두 표와 요약은 그대로</em> 두세요.” 범위를 정합니다.</span></div></div>
+      </div>
+      <div class="say-card">
+        <span class="say-label">이 문장 하나면 충분합니다</span>
+        <div class="say-bubble">3번 표가 다릅니다. <b>배송비를 포함한 장당 단가</b>로 바꿔 주세요. 예산은 <b>10만 원 이하</b>입니다. 나머지 두 표는 그대로 두세요.</div>
+        <div class="vs-mini">
+          <div class="vs-row bad"><span class="mark">×</span><span>“다시 해 줘” · “이상해요”</span></div>
+          <div class="vs-row good"><span class="mark">✓</span><span><b>어디를 · 어떻게 · 어떤 기준으로 · 유지할 것</b></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="blue-banner slim"><span>오류 메시지가 보이면 요약하지 말고 <span class="hl">그대로 복사해 붙여넣습니다.</span> “했던 것 / 기대한 것 / 실제로 나온 것” 세 줄이면 충분합니다.</span></div>
+  </div>
+</section>
+
+<!-- ============ 11. 명령 4공식 ============ -->
+<section class="slide" data-notes="명령 4공식입니다. 누구의 입장으로, 어떤 재료로, 어떤 형태로, 하지 말아야 할 선. 네 칸만 채우면 명령이 훨씬 또렷해집니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">2교시 · 명령 4단계 공식</div>
+    <h2 class="s-title">명령은 <span class="hl">네 칸</span>으로 쓰면 달라집니다</h2>
+    <p class="s-sub">① 누구의 입장으로 ② 어떤 재료로 ③ 어떤 형태로 ④ 하지 말아야 할 선</p>
+  </div>
+  <div class="s-body">
+    <div class="fm-grid">
+      <div class="fm-card">
+        <div class="fm-top"><span class="fm-no">01</span><div><h3>누구의 입장으로</h3><p>역할 · 대상 — 누가, 누구에게, 무엇을 위해</p></div></div>
+        <div class="fm-eg"><b>예</b> 앵커사업단 예산 담당자인 내가 부서장 보고용으로 쓴다.</div>
+      </div>
+      <div class="fm-card">
+        <div class="fm-top"><span class="fm-no">02</span><div><h3>어떤 재료로</h3><p>맥락 · 파일 — 어떤 자료를 근거로 하는가</p></div></div>
+        <div class="fm-eg"><b>예</b> 첨부 공문 3장과 12월 집행 내역을 근거로 한다.</div>
+      </div>
+      <div class="fm-card">
+        <div class="fm-top"><span class="fm-no">03</span><div><h3>어떤 형태로</h3><p>표 · 카드 · 파일, 분량과 순서, 빈칸 없이 실제 값</p></div></div>
+        <div class="fm-eg"><b>예</b> 두괄식 3줄 요약 + 4열 표. 빈칸 없이 실제 값으로.</div>
+      </div>
+      <div class="fm-card">
+        <div class="fm-top"><span class="fm-no">04</span><div><h3>하지 말아야 할 선</h3><p>제약 · 금지사항 — 추정 금지, 개인정보, 말투</p></div></div>
+        <div class="fm-eg"><b>예</b> 추정하지 말고, 숫자가 없으면 ‘확인 필요’로 적어 줘.</div>
+      </div>
+    </div>
+    <div class="blue-banner"><span>인공지능이 다 해 줍니다. 그런데 <span class="hl">잘 시켜야</span> 됩니다.</span></div>
+  </div>
+</section>
+
+<!-- ============ 12. Before / After ============ -->
+<section class="slide" data-notes="나쁜 명령과 좋은 명령을 비교합니다. “이거 정리해 줘”가 왜 어려운지 보여 주고, 같은 일을 네 칸으로 채운 문장을 보여 줍니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">2교시 · Before / After</div>
+    <h2 class="s-title">같은 일, 다른 결과 — <span class="hl">나쁜 명령</span> vs <span class="hl">좋은 명령</span></h2>
+    <p class="s-sub">어떤 일인지, 어떤 모양으로 돌려받을지까지 정해 주면 결과가 달라집니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="ba-grid2">
+      <div class="ba-panel bad">
+        <div class="ba-head"><span class="b-badge">BEFORE</span><h3>나쁜 명령</h3></div>
+        <div class="ba-quote">“이거 정리해 줘”</div>
+        <p class="ba-note">무엇을, 어떤 형식으로, 어느 범위까지 원하는지 알 수 없습니다.</p>
+        <div class="bubble-ai">AI · 어떤 표로 정리할까요? 기준과 형식을 알려 주세요.</div>
+        <p class="ba-note"><b>결과</b> — 되묻거나, 내가 원하지 않은 긴 줄글·엉뚱한 표가 나옵니다.</p>
+      </div>
+      <div class="ba-panel good">
+        <div class="ba-head"><span class="b-badge">AFTER</span><h3>좋은 명령 — 네 칸을 채웠습니다</h3></div>
+        <div class="ba-prompt">
+          <div class="pa-line"><span class="pa-tag">입장</span><span>앵커사업단 예산 담당자인 내가 부서장 보고용으로 쓴다.</span></div>
+          <div class="pa-line"><span class="pa-tag">재료</span><span>아래 12월 집행 내역을 근거로 한다. [표 붙여넣기]</span></div>
+          <div class="pa-line"><span class="pa-tag">형태</span><span>과목별로 합산해 두괄식 3줄 요약 + 표(과목·예산·집행·잔액). 빈칸 없이 실제 값으로.</span></div>
+          <div class="pa-line"><span class="pa-tag">선</span><span>추정하지 말고, 숫자가 없으면 ‘확인 필요’로 적어 줘.</span></div>
+        </div>
+        <div class="ba-result"><span class="ok">✓</span><span>결과 — 3줄 요약 + 4열 표 + ‘확인 필요’ 1건. 바로 보고에 붙일 수 있습니다.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13. 2교시 시연·따라하기 ============ -->
+<section class="slide" data-notes="2교시 시연입니다. 공문 하나로 요약, 제출표, 회신 메일 초안을 한 번에 받고, 표와 글자 수를 피드백으로 고치는 흐름을 같이 따라 합니다. 메일 발송은 내가 확인 후 누릅니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">2교시 · 시연 &amp; 따라하기</div>
+    <h2 class="s-title">공문 하나로 — <span class="hl">요약 → 표 → 회신 메일</span>까지 같이 해 봅니다</h2>
+    <p class="s-sub">제가 먼저 보여 드리고, 같은 순서로 여러분 자료에서 따라 해 봅니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="demo-grid">
+      <div class="thread">
+        <span class="date-pill">시연 · 공문 1장 → 회신 메일</span>
+        <div class="chat-row me">
+          <span class="avatar"><img src="assets/pini.webp" alt=""></span>
+          <div class="chat-col"><div class="bubble">첨부 공문을 요약하고, 제출할 것·기한·회신 메일 초안까지 한 번에 줘. <b>메일은 300자 이내.</b></div></div>
+          <span class="bmeta">나</span>
+        </div>
+        <div class="chat-row">
+          <span class="avatar">AI</span>
+          <div class="chat-col"><div class="bubble">요약 5줄과 제출표를 만들었습니다. 메일 초안은 300자로 작성했습니다. 공문에 기한이 없어 <b>‘확인 필요’</b>로 표시했습니다.</div></div>
+          <span class="bmeta">AI</span>
+        </div>
+        <div class="chat-row me">
+          <span class="avatar"><img src="assets/pini.webp" alt=""></span>
+          <div class="chat-col"><div class="bubble">기한은 표에서 빼고 본문에 <b>12월 26일</b>로 넣어. 메일은 <b>200자</b>로 줄이고 제목은 따로 써 줘.</div></div>
+          <span class="bmeta">나</span>
+        </div>
+        <div class="chat-row">
+          <span class="avatar">AI</span>
+          <div class="chat-col"><div class="bubble">수정했습니다. 제목은 <b>‘사업비 실적 제출 안내 회신’</b>, 본문은 198자입니다. <b>✓</b></div></div>
+          <span class="bmeta">AI</span>
+        </div>
+      </div>
+      <div class="demo-right">
+        <div class="demo-step"><span class="ds-no">1</span><p><b>자료 올리기</b> — 공문 PDF 2~3장. 이름·연락처·계좌번호는 가림</p><span class="ds-time">5분</span></div>
+        <div class="demo-step"><span class="ds-no">2</span><p><b>첫 요청</b> — “요약 5줄 + 제출표 + 회신 메일 초안, 메일 300자”</p><span class="ds-time">10분</span></div>
+        <div class="demo-step"><span class="ds-no">3</span><p><b>결과 보고 고치기</b> — 표에서 기한 빼기, 메일 200자로 줄이기</p><span class="ds-time">10분</span></div>
+        <div class="demo-step"><span class="ds-no">4</span><p><b>완성·복사</b> — 제목·본문 확인 후 내 메일함에 붙여넣기</p><span class="ds-time">5분</span></div>
+        <div class="demo-note"><span class="dot"></span><span>메일 <b>발송 버튼은 내가 누릅니다.</b> AI는 초안까지입니다.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 14. 3교시 실습 ============ -->
+<section class="slide" data-notes="3교시 실습입니다. 각자 업무 1건과 자료 1개를 고르고, 첫 명령을 넣은 뒤 틀린 곳을 두 번 고쳐 완성본을 만듭니다. 개인정보는 가려서 연습하라고 꼭 짚어 줍니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">3교시 · 실전 적용 실습</div>
+    <h2 class="s-title">각자 업무 1건으로 — <span class="hl">명령 → 오류 수정 → 완성본</span></h2>
+    <p class="s-sub">오늘 배운 네 공식과 피드백 문장을 내 업무에 직접 써 봅니다. 50분.</p>
+  </div>
+  <div class="s-body">
+    <div class="pr-grid">
+      <div class="ws-card">
+        <h4><span class="dot"></span>내 업무 1건 실습 메모</h4>
+        <div class="ws-field"><span class="lbl">① 내가 고른 업무 1건 · 준비한 자료 1개</span><div class="blank"></div></div>
+        <div class="ws-field"><span class="lbl">② 첫 명령 4공식 — 입장 · 재료 · 형태 · 선</span><div class="blank"></div><div class="blank"></div></div>
+        <div class="ws-field"><span class="lbl">③ 첫 결과에서 고칠 점 — “이건 이렇게 고쳐졌으면 좋겠어요”</span><div class="blank"></div><div class="blank"></div></div>
+        <div class="ws-field"><span class="lbl">④ 완성본 확인 — 사실 · 금액 · 개인정보 · 내 이름</span><div class="blank"></div></div>
+      </div>
+      <div class="pr-steps">
+        <div class="pr-step"><span class="pr-no">1</span><p><b>업무·자료 1개 고르기</b> — 공문, 표, 메일, 회의록 중 하나</p><span class="pr-time">5분</span></div>
+        <div class="pr-step"><span class="pr-no">2</span><p><b>첫 명령 → 결과 확인</b> — 네 칸을 채워 한 번에 요청</p><span class="pr-time">15분</span></div>
+        <div class="pr-step"><span class="pr-no">3</span><p><b>“이건 이렇게…”로 고치기</b> — 한 번에 하나씩, 2번</p><span class="pr-time">15분</span></div>
+        <div class="pr-step"><span class="pr-no">4</span><p><b>완성본 만들기</b> — 표·메일·요약 중 눈에 보이는 결과물 1개</p><span class="pr-time">10분</span></div>
+        <div class="pr-step"><span class="pr-no">5</span><p><b>제출·공유 준비</b> — 무엇을 어떻게 고쳤는지 세 문장으로</p><span class="pr-time">5분</span></div>
+        <div class="warn-line"><span class="warn-ic">!</span><span>개인정보·민감 정보는 빼고, <b>이름·연락처·계좌번호는 가려서</b> 연습합니다.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 15. 공유 ============ -->
+<section class="slide" data-notes="1분씩 공유합니다. 무엇을 맡겼는지, 어디서 틀렸는지, 어떻게 고쳤는지 세 문장이면 됩니다. 피드백은 칭찬 한 줄과 제안 한 문장으로 합니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">3교시 · 서로 구경하고 공유</div>
+    <h2 class="s-title">완성본 1개, <span class="hl">1분 공유</span> — 세 문장이면 충분합니다</h2>
+    <p class="s-sub">잘 만든 결과보다, “어디서 틀렸고 어떻게 고쳤는지”가 오늘의 진짜 결과물입니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="share-grid">
+      <div class="sp-card">
+        <div class="sp-top"><span class="sp-no">1</span><h3>무엇을 맡겼나요?</h3></div>
+        <p>내 업무 1건과 AI에 준 자료를 한 문장으로 말합니다.</p>
+        <span class="sp-time">20초</span>
+      </div>
+      <div class="sp-card">
+        <div class="sp-top"><span class="sp-no">2</span><h3>어디서 틀렸나요?</h3></div>
+        <p>첫 결과에서 <b>기준 누락·오독·계산·과한 확신</b> 중 하나를 짚습니다.</p>
+        <span class="sp-time">20초</span>
+      </div>
+      <div class="sp-card">
+        <div class="sp-top"><span class="sp-no">3</span><h3>어떻게 고쳤나요?</h3></div>
+        <p>실제로 쓴 <b>피드백 문장</b>을 그대로 읽어 줍니다.</p>
+        <span class="sp-time">20초</span>
+      </div>
+    </div>
+    <div class="fb-eg">
+      <div>
+        <div class="eg-label">좋은 피드백 예시</div>
+        <div class="eg-quote">“2번 표의 합계가 틀렸어요. 배송비를 빼고 다시 계산해 주세요. 나머지는 그대로 두세요.”</div>
+      </div>
+      <div class="fb-rule"><span><b>칭찬</b> 한 줄</span><span><b>제안</b> 한 문장</span></div>
+    </div>
+    <div class="blue-banner slim"><span>오늘 남는 것 — <span class="hl">내 업무에 적용해 고친 명령문 1개.</span></span></div>
+  </div>
+</section>
+
+<!-- ============ 16. 정리 & 5회차 예고 ============ -->
+<section class="slide" data-notes="오늘 한 것을 체크하고 5회차를 예고합니다. 5회차는 애플 스타일로, 반복 업무 자동화와 구글 드라이브·노션 연결을 다룹니다. 준비물은 반복 업무 하나와 계정입니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">3교시 · 정리와 다음 회차</div>
+    <h2 class="s-title">오늘의 완료 체크 &amp; <span class="hl">5회차 예고</span></h2>
+    <p class="s-sub">도구는 바뀌어도 남는 것은 “고쳐서 끝내는 순서”입니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="next-wrap">
+      <div class="done-col">
+        <h3 class="col-h">오늘의 완료 체크</h3>
+        <div class="check-grid">
+          <div class="check-item"><span class="box"></span><p>AI가 아니라 <b>내 기준을 먼저 확인</b>해야 한다는 걸 압니다</p></div>
+          <div class="check-item"><span class="box"></span><p>내 업무 1건에 <b>첫 명령을 넣어 봄</b></p></div>
+          <div class="check-item"><span class="box"></span><p>틀린 결과를 <b>“이건 이렇게 고쳐졌으면 좋겠어요”</b>로 고쳐 봄</p></div>
+          <div class="check-item"><span class="box"></span><p>완성본을 <b>내 눈으로 확인</b>하고 최종 확정함</p></div>
+        </div>
+      </div>
+      <div class="next-card">
+        <span class="next-badge">5회차 미리보기 · Apple 스타일</span>
+        <h3>반복 업무 자동화와 드라이브·노션 연결</h3>
+        <ul>
+          <li>매주 반복하는 일을 자동화 후보로 고르기</li>
+          <li>구글 드라이브·노션 자료를 AI 작업 공간에 연결하기</li>
+          <li>자동화 전에 지켜야 할 권한·개인정보 선</li>
+          <li>“내가 먼저 시키지 않아도 돌아가는” 루틴 1개</li>
+        </ul>
+        <div class="next-prep"><b>준비물</b> 반복 업무 1개 · 내 드라이브·노션 계정</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 17. 마무리 ============ -->
+<section class="slide s-end" data-notes="한 문장으로 닫습니다. AI가 다 해 주지만 잘 시키는 건 내 몫입니다. 오류는 창을 닫지 말고 말로 고치고, 최종 확인은 내가 한다고 정리합니다.">
+  <div class="s-top light">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="end-grid">
+    <div class="end-left">
+      <span class="kicker light">정리</span>
+      <p class="end-quote">AI가 다 해 줍니다.<br><em>잘 시키는 건, 내 몫입니다.</em></p>
+      <div class="end-points">
+        <span>① 오류는 창 닫지 말고 한 줄 피드백</span>
+        <span>② 입장 · 재료 · 형태 · 선, 네 칸</span>
+        <span>③ 최종 확인과 발송은 내가</span>
+      </div>
+      <div class="end-by"><b>수고하셨습니다.</b><span>거제대학교 앵커사업단 · 옥영희</span></div>
+    </div>
+    <div class="end-right">
+      <div class="end-card">
+        <div class="end-card-cap">NEXT · 5회차</div>
+        <div class="end-chat">
+          <span class="ec-ic">5</span>
+          <span class="ec-text">반복 업무 자동화와 드라이브·노션 연결</span>
+          <span class="ec-btn">Apple 스타일</span>
+        </div>
+        <div class="end-card-foot"><b>준비물</b> 반복 업무 1개 · 내 드라이브·노션 계정<br><b>오늘 남는 것</b> 내 업무에 적용해 고친 명령문 1개</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="notes" id="notesPanel" hidden role="note" aria-live="polite">
+  <div class="n-head"><span>발표자 노트</span><span id="notesNum"></span></div>
+  <p class="n-body" id="notesText"></p>
+</div>
+
+<nav class="hud" id="hud" aria-label="슬라이드 조작">
+  <button type="button" id="btnPrev" aria-label="이전 슬라이드">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="lbl">이전</span>
+  </button>
+  <span class="count" id="count">1 / 17</span>
+  <button type="button" id="btnNext" aria-label="다음 슬라이드">
+    <span class="lbl">다음</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <button type="button" id="btnNotes" aria-label="발표자 노트 토글" aria-pressed="false" title="발표자 노트 (N)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12H8l-3 3z"/><path d="M8 8h8M8 11h5"/></svg><span class="lbl lbl-long">노트</span>
+  </button>
+  <button type="button" id="btnFs" aria-label="전체 화면 토글" aria-pressed="false" title="전체 화면 (F)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl lbl-long">전체화면</span>
+  </button>
+</nav>
+
+<script>
+(function(){
+  'use strict';
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var stage = document.getElementById('stage');
+  var count = document.getElementById('count');
+  var progress = document.getElementById('progress');
+  var notesPanel = document.getElementById('notesPanel');
+  var notesText = document.getElementById('notesText');
+  var notesNum = document.getElementById('notesNum');
+  var btnPrev = document.getElementById('btnPrev');
+  var btnNext = document.getElementById('btnNext');
+  var btnNotes = document.getElementById('btnNotes');
+  var btnFs = document.getElementById('btnFs');
+  var current = 0;
+  var notesOn = false;
+
+  slides.forEach(function(s, i){
+    var pg = s.querySelector('.s-pg');
+    if (pg) pg.textContent = (i + 1) + ' / ' + total;
+  });
+
+  function isReflow(){ return document.body.classList.contains('reflow'); }
+
+  function layout(){
+    var reflow = window.matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
+    if (reflow && !document.body.classList.contains('reflow')) {
+      document.body.classList.add('reflow');
+    } else if (!reflow && document.body.classList.contains('reflow')) {
+      document.body.classList.remove('reflow');
+    }
+    if (document.body.classList.contains('reflow')) {
+      stage.style.transform = 'none';
+    } else {
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var availH = vh - 62;
+      var s = Math.min(vw / 1280, availH / 720) * 0.975;
+      if (s > 1.6) s = 1.6;
+      stage.style.transform = 'scale(' + s.toFixed(4) + ')';
+    }
+  }
+
+  function render(){
+    slides.forEach(function(s, i){
+      s.classList.toggle('active', i === current);
+      s.setAttribute('aria-hidden', i === current ? 'false' : 'true');
+    });
+    count.textContent = (current + 1) + ' / ' + total;
+    progress.style.width = ((current + 1) / total * 100) + '%';
+    var note = slides[current].getAttribute('data-notes') || '';
+    notesText.textContent = note;
+    notesNum.textContent = (current + 1) + ' / ' + total;
+    if (isReflow()) window.scrollTo(0, 0);
+    if (history.replaceState) history.replaceState(null, '', '#' + (current + 1));
+  }
+
+  function go(n){
+    if (n < 0) n = 0;
+    if (n > total - 1) n = total - 1;
+    if (n === current) return;
+    current = n;
+    render();
+  }
+  function next(){ go(current + 1); }
+  function prev(){ go(current - 1); }
+
+  function toggleNotes(force){
+    notesOn = (typeof force === 'boolean') ? force : !notesOn;
+    notesPanel.hidden = !notesOn;
+    btnNotes.setAttribute('aria-pressed', notesOn ? 'true' : 'false');
+  }
+
+  function toggleFullscreen(){
+    var el = document.documentElement;
+    if (!document.fullscreenElement) {
+      if (el.requestFullscreen) el.requestFullscreen().catch(function(){});
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen().catch(function(){});
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+  }
+  function onFsChange(){
+    var on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    btnFs.setAttribute('aria-pressed', on ? 'true' : 'false');
+    layout();
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if (e.target && /^(BUTTON|INPUT|TEXTAREA|SELECT|A)$/.test(e.target.tagName) && (k === ' ' || k === 'Enter')) return;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') {
+      e.preventDefault(); next();
+    } else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') {
+      e.preventDefault(); prev();
+    } else if (k === 'Home') {
+      e.preventDefault(); go(0);
+    } else if (k === 'End') {
+      e.preventDefault(); go(total - 1);
+    } else if (k === 'f' || k === 'F') {
+      e.preventDefault(); toggleFullscreen();
+    } else if (k === 'n' || k === 'N') {
+      e.preventDefault(); toggleNotes();
+    } else if (k === 'Escape') {
+      if (notesOn) toggleNotes(false);
+    }
+  });
+
+  btnPrev.addEventListener('click', prev);
+  btnNext.addEventListener('click', next);
+  btnNotes.addEventListener('click', function(){ toggleNotes(); });
+  btnFs.addEventListener('click', toggleFullscreen);
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+
+  var tx = 0, ty = 0, tt = 0, tracking = false;
+  document.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) return;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now(); tracking = true;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (!tracking) return; tracking = false;
+    if (!e.changedTouches || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    var dy = e.changedTouches[0].clientY - ty;
+    var dt = Date.now() - tt;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3 && dt < 800) {
+      if (dx < 0) next(); else prev();
+    }
+  }, {passive:true});
+
+  window.addEventListener('resize', layout);
+  window.addEventListener('hashchange', function(){
+    var n = parseInt((location.hash || '').replace('#', ''), 10);
+    if (n >= 1 && n <= total && n - 1 !== current) { current = n - 1; render(); }
+  });
+  window.addEventListener('orientationchange', function(){ setTimeout(layout, 120); });
+  window.addEventListener('beforeprint', function(){ document.body.classList.remove('reflow'); stage.style.transform = 'none'; });
+  window.addEventListener('afterprint', function(){ layout(); });
+
+  var h = parseInt((location.hash || '').replace('#', ''), 10);
+  if (h >= 1 && h <= total) current = h - 1;
+  layout();
+  render();
+})();
+</script>
+</body>
+</html>
