@@ -309,6 +309,31 @@ button{font-family:inherit}
 .cex{margin:0;font-size:.64em;color:var(--muted);line-height:1.44}
 .cex b{color:var(--brown)}
 .ctag{margin-top:auto;align-self:flex-start;font-size:.52em;font-weight:800;background:var(--brown);color:var(--kakao);border-radius:.4em;padding:.25em .55em;letter-spacing:.02em}
+.c-eq{color:var(--kakao-deep);font-weight:900;margin:0 .04em}
+
+/* ---------- slide 9 real screens (코덱스 · 클로드코드 · 안티그래비티) ---------- */
+.screen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.52em}
+.screen-card{background:var(--bg);border:1px solid var(--line);border-radius:.95em;padding:.55em .58em .6em;display:flex;flex-direction:column;gap:.34em;min-width:0}
+.scr-head{display:flex;align-items:center;gap:.4em;min-width:0}
+.scr-badge{flex:none;font-size:.5em;font-weight:800;color:var(--brown);background:var(--kakao);border-radius:.4em;padding:.28em .5em}
+.scr-name{font-size:.88em;font-weight:900;color:var(--brown);letter-spacing:-.02em;white-space:nowrap}
+.scr-en{font-size:.5em;font-weight:700;color:var(--muted);margin-left:auto;white-space:nowrap}
+.scr-shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:.5em;border:1px solid #2B2B2B;background:#111;box-shadow:0 .25em .6em rgba(60,30,30,.2)}
+.scr-cap{margin:0;font-size:.61em;color:var(--ink);line-height:1.42;font-weight:600}
+.scr-cap b{color:var(--brown);font-weight:800}
+.scr-tags{display:flex;gap:.25em;flex-wrap:wrap;margin-top:auto}
+.scr-tags span{font-size:.5em;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.22em .52em;color:var(--muted);white-space:nowrap}
+
+/* ---------- slide 14 skill-create screen ---------- */
+.skill-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:.55em;align-items:stretch}
+.skill-shot-wrap{display:flex;flex-direction:column;gap:.36em;min-width:0;justify-content:center}
+.skill-shot{display:block;width:100%;height:auto;border-radius:.7em;border:1px solid #C9D3DC;box-shadow:0 .4em .95em rgba(60,30,30,.2);background:#DCE4EC}
+.skill-shot-cap{margin:0;font-size:.56em;color:var(--muted);font-weight:600;text-align:center}
+.skill-shot-cap b{color:var(--brown);font-weight:800}
+.skill-steps{display:flex;flex-direction:column;gap:.4em;min-width:0}
+.skill-steps .cstep{background:var(--bg)}
+.skill-steps .cstep span{display:block;font-size:.6em;color:var(--muted);line-height:1.42;margin-top:.12em}
+.skill-steps .msg-banner{margin-top:auto}
 
 /* ---------- slide 9 principle ---------- */
 .how-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:.55em;align-items:stretch}
@@ -525,7 +550,7 @@ body.reflow .s-title{font-size:1.42em}
 body.reflow .s-sub{font-size:.76em}
 body.reflow .s-body{justify-content:flex-start}
 body.reflow .review-grid,body.reflow .mk-grid,body.reflow .tt-row3,body.reflow .concept-grid,
-body.reflow .how-grid,body.reflow .ex-grid,body.reflow .io-grid,body.reflow .refine-grid,
+body.reflow .screen-grid,body.reflow .skill-grid,body.reflow .how-grid,body.reflow .ex-grid,body.reflow .io-grid,body.reflow .refine-grid,
 body.reflow .call-grid,body.reflow .pr-grid,body.reflow .share-grid,body.reflow .next-wrap,
 body.reflow .check-grid,body.reflow .case-grid,body.reflow .rule-row,
 body.reflow .cover-grid,body.reflow .s-end .end-grid{grid-template-columns:1fr}
@@ -943,51 +968,86 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
 </section>
 
 <!-- ============ 8. 스킬? 에이전트? 바이브코딩? ============ -->
-<section class="slide" data-notes="세 단어를 카톡 대화에 비유해 정리합니다. 바이브코딩은 말로 시켜 만드는 방법, 스킬은 자주 쓰는 내 작업 절차를 적어 둔 설명서, 에이전트는 그 설명서를 보고 움직이는 비서입니다.">
+<section class="slide" data-notes="세 단어를 매뉴얼·직원·팀 꾸리기로 정리합니다. 스킬은 AI가 매번 같은 기준으로 일하게 적어 둔 업무 매뉴얼, 에이전트는 그 매뉴얼을 읽고 실제로 움직여 결과를 가져오는 직원, 바이브코딩은 코딩을 몰라도 말로 설명해 내 도구·매뉴얼·직원을 직접 세팅하는 팀 꾸리기입니다. 오늘은 이 중 스킬(매뉴얼)을 직접 만듭니다.">
   <div class="s-top">
     <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
     <span class="s-pg"></span>
   </div>
   <div class="s-head">
     <div class="kicker">1교시 · 개념 ③ 스킬 · 에이전트 · 바이브코딩</div>
-    <h2 class="s-title">스킬? 에이전트? 바이브코딩? — 카톡 대화처럼 이해하면 쉽습니다</h2>
+    <h2 class="s-title">스킬? 에이전트? 바이브코딩? — 매뉴얼 · 직원 · 팀 꾸리기로 이해하면 쉽습니다</h2>
   </div>
   <div class="s-body">
     <div class="concept-grid">
       <div class="concept hot">
-        <div class="c-bubble">“이런 게 만들어 줘”</div>
-        <div class="cname">바이브코딩</div>
-        <p class="cdef"><b>말로 설명해서 만들기</b> — 코드를 쓰는 대신 말로 시켜서 실행되는 결과물을 만듭니다.</p>
-        <p class="cex">예: 초등학생이 <b>“이런 게임 만들어줘”</b>로 게임을 만들고, 오늘 우리는 스킬을 만듭니다.</p>
-        <span class="ctag">만드는 방법</span>
-      </div>
-      <div class="concept">
         <div class="c-bubble">“이 순서대로 해 줘”</div>
-        <div class="cname">스킬</div>
-        <p class="cdef"><b>자주 쓰는 내 작업 절차를 정리한 설명서</b> — 할 일·순서·규칙을 한 묶음으로 저장한 것입니다.</p>
-        <p class="cex">예: <b>“공문·회의록을 3줄 요약하고, 할 일은 담당·마감 표로 뽑아 줘”</b> 하는 설명서.</p>
-        <span class="ctag">내 작업 설명서</span>
+        <div class="cname">스킬 <span class="c-eq">=</span> 매뉴얼</div>
+        <p class="cdef"><b>AI가 매번 같은 기준으로 일하게 적어 둔 업무 매뉴얼</b></p>
+        <p class="cex">예: <b>“공문·회의록을 3줄 요약하고, 할 일은 담당·마감 표로 뽑아 줘”</b> 라고 적어 둔 매뉴얼.</p>
+        <span class="ctag">오늘 만드는 것 · 업무 매뉴얼</span>
       </div>
       <div class="concept">
-        <div class="c-bubble">“알아서 챙겨 줘”</div>
-        <div class="cname">에이전트</div>
-        <p class="cdef"><b>그 스킬을 보고 움직이는 비서</b> — 시키지 않아도 챙겨 주고, 내 계정에 연결되어 일합니다.</p>
-        <p class="cex">예: <b>피클</b> — 아침 브리핑처럼 스킬을 골라 스스로 챙기고, 되돌리기 힘든 일은 승인을 받습니다.</p>
-        <span class="ctag">움직이는 비서</span>
+        <div class="c-bubble">“맡은 일을 해 와”</div>
+        <div class="cname">에이전트 <span class="c-eq">=</span> 직원</div>
+        <p class="cdef"><b>그 매뉴얼을 읽고 실제로 움직여 결과를 가져오는 직원</b></p>
+        <p class="cex">예: <b>피클</b> — 아침 브리핑처럼 매뉴얼을 골라 스스로 챙기고, 되돌리기 힘든 일은 승인을 받습니다.</p>
+        <span class="ctag">움직이는 직원</span>
+      </div>
+      <div class="concept">
+        <div class="c-bubble">“이런 게 만들어 줘”</div>
+        <div class="cname">바이브코딩 <span class="c-eq">=</span> 팀 꾸리기</div>
+        <p class="cdef"><b>코딩을 몰라도 말로 설명해 내 도구·매뉴얼·직원을 직접 세팅하기</b></p>
+        <p class="cex">예: 초등학생이 <b>“이런 게임 만들어줘”</b>로 게임을 만들고, 오늘 우리는 매뉴얼(스킬)을 만듭니다.</p>
+        <span class="ctag">팀 꾸리기</span>
       </div>
     </div>
-    <div class="msg-banner slim"><span><span class="hl">바이브코딩 = 만드는 방법</span> · <span class="hl">스킬 = 내 작업 설명서</span> · <span class="hl">에이전트 = 설명서를 들고 움직이는 비서</span></span></div>
+    <div class="msg-banner slim"><span><span class="hl">스킬 = 매뉴얼</span> · <span class="hl">에이전트 = 직원</span> · <span class="hl">바이브코딩 = 팀 꾸리기</span></span></div>
   </div>
 </section>
 
-<!-- ============ 9. 원리 ============ -->
+<!-- ============ 9. 바이브코딩 실제 화면 (코덱스·클로드코드·안티그래비티) ============ -->
+<section class="slide" data-notes="바이브코딩을 실제로 할 때 쓰는 대표 도구 세 가지입니다. 왼쪽부터 OpenAI의 코덱스, Anthropic의 클로드 코드, Google의 안티그래비티입니다. 셋 다 터미널이나 화면에서 말로 시키면 코드를 읽고, 파일을 고치고, 결과를 가져옵니다. 화면은 editors.dev가 실제로 실행해 찍은 스크린샷입니다. 오늘은 어떤 도구든 좋으니, 말로 설명해 내 매뉴얼(스킬)을 만드는 데 집중합니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">1교시 · 개념 ④ 바이브코딩 실제 화면</div>
+    <h2 class="s-title">바이브코딩은 이 셋에게 말로 시킵니다 — 코덱스 · 클로드코드 · 안티그래비티</h2>
+  </div>
+  <div class="s-body">
+    <div class="screen-grid">
+      <div class="screen-card">
+        <div class="scr-head"><span class="scr-badge">①</span><span class="scr-name">코덱스</span><span class="scr-en">OpenAI Codex</span></div>
+        <img class="scr-shot" src="assets/screens/codex.png" alt="OpenAI Codex 터미널 화면 — 질문에 답하고 빈 목록 테스트를 제안하는 모습">
+        <p class="scr-cap">터미널에서 <b>말로 시키면</b> 코드를 읽고, 고치고, 실행까지 합니다.</p>
+        <div class="scr-tags"><span>터미널 · VS Code · ChatGPT 데스크톱</span></div>
+      </div>
+      <div class="screen-card">
+        <div class="scr-head"><span class="scr-badge">②</span><span class="scr-name">클로드 코드</span><span class="scr-en">Claude Code</span></div>
+        <img class="scr-shot" src="assets/screens/claude-code.png" alt="Claude Code 터미널 화면 — 테스트 코드를 제안하는 모습">
+        <p class="scr-cap">명령을 내리면 <b>코드를 쓰고 테스트까지</b> 해서 결과를 보여 줍니다.</p>
+        <div class="scr-tags"><span>터미널 · VS Code · 데스크톱 앱</span></div>
+      </div>
+      <div class="screen-card">
+        <div class="scr-head"><span class="scr-badge">③</span><span class="scr-name">안티그래비티</span><span class="scr-en">Google Antigravity</span></div>
+        <img class="scr-shot" src="assets/screens/antigravity.png" alt="Google Antigravity IDE 화면 — 오른쪽 AI 패널이 코드를 설명하는 모습">
+        <p class="scr-cap">IDE 오른쪽 <b>에이전트 패널</b>에 말로 시키면 코드를 짜 줍니다.</p>
+        <div class="scr-tags"><span>IDE · 데스크톱 앱 · CLI</span></div>
+      </div>
+    </div>
+    <div class="msg-banner slim"><span>화면 출처: <b>editors.dev</b> (2026. 11. 촬영 · 12. 14. 확인) — 오늘은 도구보다 <span class="hl">말로 시키는 연습</span>이 먼저입니다.</span></div>
+  </div>
+</section>
+
+<!-- ============ 10. 원리 ============ -->
 <section class="slide" data-notes="공식은 세 줄입니다. 어디서 시간이 걸리는지(불편함), 무엇이 나오면 좋겠는지(결과물), 어떤 규칙이 필요한지(조건)를 말로 적으면 됩니다. 문법을 외울 필요가 없습니다.">
   <div class="s-top">
     <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
     <span class="s-pg"></span>
   </div>
   <div class="s-head">
-    <div class="kicker">1교시 · 개념 ④ 만드는 원리</div>
+    <div class="kicker">1교시 · 개념 ⑤ 만드는 원리</div>
     <h2 class="s-title">문법 대신 ‘결과물’과 ‘내 불편함’을 설명하면 됩니다</h2>
   </div>
   <div class="s-body">
@@ -1018,8 +1078,8 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
   </div>
 </section>
 
-<!-- ============ 10. 2교시 시연 소개 ============ -->
-<section class="slide" data-notes="2교시는 시연입니다. 1회차에 적어 둔 불편함 중에서 '공문·회의록 3줄 요약 & 할 일 추출 스킬'을 골라 첫 요청부터 다듬기, 호출까지 그대로 보여 드립니다. 따라 하실 분은 예시 B나 본인 불편함으로 하시면 됩니다.">
+<!-- ============ 11. 2교시 시연 소개 ============ -->
+<section class="slide" data-notes="2교시는 시연입니다. 시작 전에 꼭 짚어 줍니다 — 코딩도 마크다운도 몰라도 됩니다. 말로만으로도 스킬을 만들 수 있습니다. 1회차에 적어 둔 불편함 중에서 '공문·회의록 3줄 요약 & 할 일 추출 스킬'을 골라 첫 요청부터 다듬기, 호출까지 그대로 보여 드립니다. 따라 하실 분은 예시 B나 본인 불편함으로 하시면 됩니다.">
   <div class="s-top">
     <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
     <span class="s-pg"></span>
@@ -1030,6 +1090,10 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
   </div>
   <div class="s-body">
     <div class="demo-wrap">
+      <div class="msg-banner">
+        <img src="assets/pini.webp" alt="" aria-hidden="true">
+        <span><span class="hl">코딩·마크다운을 몰라도</span> — <span class="hl">말로만으로도 스킬을 만들 수 있습니다</span></span>
+      </div>
       <div class="ex-grid">
         <div class="ex-card pick">
           <div class="ex-top"><span class="ex-badge">오늘 시연 예시 A</span><h3>공문·회의록 3줄 요약 &amp; 할 일 추출 스킬</h3></div>
@@ -1055,17 +1119,18 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
   </div>
 </section>
 
-<!-- ============ 11. 시연 ① 첫 요청 ============ -->
-<section class="slide" data-notes="첫 요청부터 결과물을 구체적으로 말합니다. '요약해 줘'가 아니라 '3줄 요약, 할 일은 담당·마감 표로'처럼 모양까지 말하는 것이 핵심입니다.">
+<!-- ============ 12. 시연 ① 첫 요청 ============ -->
+<section class="slide" data-notes="첫 요청부터 결과물을 구체적으로 말합니다. '요약해 줘'가 아니라 '3줄 요약, 할 일은 담당·마감 표로'처럼 모양까지 말하는 것이 핵심입니다. 코딩도 마크다운도 몰라도 됩니다 — 채팅창에 말로만 쓰면 나머지는 AI가 합니다.">
   <div class="s-top">
     <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
     <span class="s-pg"></span>
   </div>
   <div class="s-head">
     <div class="kicker">2교시 · 시연 ① 첫 요청</div>
-    <h2 class="s-title">첫 요청 — “요약해 줘”가 아니라, 결과물 모양까지 말합니다</h2>
+    <h2 class="s-title">첫 요청 — “요약해 줘”가 아니라, 결과물 모양까지 말로 말합니다</h2>
   </div>
   <div class="s-body">
+    <div class="msg-banner slim"><span><span class="hl">코딩·마크다운을 몰라도</span> — <span class="hl">말로만으로도 스킬을 만들 수 있습니다</span></span></div>
     <div class="io-grid">
       <div class="io-chat">
         <span class="date-pill">시연 ① — 첫 요청</span>
@@ -1120,7 +1185,7 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
   </div>
 </section>
 
-<!-- ============ 12. 시연 ② 다듬기 ============ -->
+<!-- ============ 13. 시연 ② 다듬기 ============ -->
 <section class="slide" data-notes="첫 결과는 대개 70점입니다. 새로 질문하지 말고, 잘된 부분은 두고 바꿀 것만 한 번에 하나씩 말합니다. 두세 번 주고받으면 내 업무 모양으로 맞춰집니다.">
   <div class="s-top">
     <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
@@ -1172,14 +1237,40 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
   </div>
 </section>
 
-<!-- ============ 13. 시연 ③ 호출해 사용 ============ -->
+<!-- ============ 14. 시연 ③ 말로 시키면 SKILL.md가 만들어집니다 ============ -->
+<section class="slide" data-notes="말로 시켰더니 실제로 SKILL.md 파일이 만들어지는 화면입니다. 왼쪽 대화창에서 코딩이나 마크다운은 모른다고 하고, 하고 싶은 일을 말로 설명했더니 SKILL.md 파일이 생겼습니다. 파일 이름도, 마크다운 형식도 AI가 썼습니다. 이제 다음부터는 '회의록 3줄 요약 스킬로 정리해 줘'라고 한 마디면 됩니다. 코딩·마크다운을 몰라도 말로만으로도 스킬을 만들 수 있습니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">2교시 · 시연 ③ 말로 시키면 SKILL.md가 만들어집니다</div>
+    <h2 class="s-title">“매뉴얼 만들어 줘” 한마디 — SKILL.md 파일이 만들어졌습니다</h2>
+  </div>
+  <div class="s-body">
+    <div class="skill-grid">
+      <div class="skill-shot-wrap">
+        <img class="skill-shot" src="assets/screens/skill-create.png" alt="대화창에서 말로 스킬을 요청하자 AI가 SKILL.md 파일을 만들어 보여 주는 실제 시연 화면">
+        <p class="skill-shot-cap">▲ 실제 시연 화면 — 말로 요청 → AI가 <b>SKILL.md</b> 생성 → 한 마디로 호출</p>
+      </div>
+      <div class="skill-steps">
+        <div class="cstep"><span class="cno">1</span><div><b>말로 시킵니다</b><span>“공문·회의록을 3줄로 요약하고, 할 일은 담당·마감 표로 뽑아 주는 매뉴얼 만들어 줘.” — 코딩·마크다운은 몰라도 됩니다.</span></div></div>
+        <div class="cstep"><span class="cno">2</span><div><b>AI가 SKILL.md를 만듭니다</b><span>이름·설명·순서·규칙을 적은 매뉴얼 파일을 AI가 직접 씁니다.</span></div></div>
+        <div class="cstep"><span class="cno">3</span><div><b>다음부터는 한 마디로 호출</b><span>“회의록 3줄 요약 스킬로 정리해 줘” — 매번 같은 형식으로 결과가 나옵니다.</span></div></div>
+        <div class="msg-banner slim"><span><span class="hl">코딩·마크다운을 몰라도</span> — <span class="hl">말로만으로도 스킬을 만들 수 있습니다</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 15. 시연 ④ 호출해 사용 ============ -->
 <section class="slide" data-notes="만든 스킬을 한 번 저장해 두고, 실제 업무에 불러 써 봅니다. '아까 그 스킬로 이 회의록 정리해 줘'처럼 한 마디면 같은 형식으로 결과가 나옵니다.">
   <div class="s-top">
     <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
     <span class="s-pg"></span>
   </div>
   <div class="s-head">
-    <div class="kicker">2교시 · 시연 ③ 만든 스킬 호출해 사용하기</div>
+    <div class="kicker">2교시 · 시연 ④ 만든 스킬 호출해 사용하기</div>
     <h2 class="s-title">만든 스킬을 저장해 두고, 다음에는 한 마디로 불러 씁니다</h2>
   </div>
   <div class="s-body">
@@ -1188,11 +1279,11 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
         <div class="cstep"><span class="cno">1</span><div><b>스킬(설명서)로 저장</b><span>다듬은 절차·형식·규칙을 한 묶음으로 저장합니다.</span></div></div>
         <div class="cstep"><span class="cno">2</span><div><b>한 마디로 호출</b><span>“아까 만든 ‘회의록 3줄 요약’ 스킬로 해 줘” + 자료 붙여 넣기.</span></div></div>
         <div class="cstep"><span class="cno">3</span><div><b>결과 확인 후 사용</b><span>매주 반복해도 처음 만든 형식 그대로 나옵니다.</span></div></div>
-        <div class="msg-banner slim"><span>한 번 만들어 두면 <span class="hl">매주 쓰는 내 도구</span>가 됩니다.</span></div>
+        <div class="msg-banner slim"><span>말로만 만든 스킬 — 한 번 만들어 두면 <span class="hl">매주 쓰는 내 도구</span>가 됩니다.</span></div>
       </div>
       <div class="call-right">
         <div class="thread">
-          <span class="date-pill">시연 ③ — 스킬 호출</span>
+          <span class="date-pill">시연 ④ — 스킬 호출</span>
           <div class="chat-row me">
             <span class="avatar"><img src="assets/pini.webp" alt=""></span>
             <div class="chat-col"><div class="bubble">아까 만든 <b>‘회의록 3줄 요약’ 스킬로</b> 이 회의록 정리해 줘.<br>[회의록 붙여넣기]</div></div>
@@ -1219,7 +1310,7 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
   </div>
 </section>
 
-<!-- ============ 14. 3교시 실습 ============ -->
+<!-- ============ 16. 3교시 실습 ============ -->
 <section class="slide" data-notes="3교시는 본인 적용 실습입니다. 1회차 불편함 Top 3 중 하나를 골라 스킬이나 작은 도구 하나를 직접 만들고 실행해 보게 합니다. 개인정보는 빼고 이름·번호는 가려서 연습하라고 꼭 짚어 줍니다.">
   <div class="s-top">
     <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
@@ -1249,7 +1340,7 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
   </div>
 </section>
 
-<!-- ============ 15. 1분 공유 ============ -->
+<!-- ============ 17. 1분 공유 ============ -->
 <section class="slide" data-notes="다 만든 결과물을 둘러보고 1분씩 공유합니다. 어떤 불편함이었는지, 무엇을 만들었는지, 어디에 쓸 건지만 말해도 충분합니다. 서로의 결과물에는 칭찬 한 줄과 제안 한 가지를 남깁니다.">
   <div class="s-top">
     <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
@@ -1285,7 +1376,7 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
   </div>
 </section>
 
-<!-- ============ 16. 정리 & 4회차 예고 ============ -->
+<!-- ============ 18. 정리 & 4회차 예고 ============ -->
 <section class="slide" data-notes="오늘 한 일을 체크하고 4회차를 예고합니다. 4회차는 내 실제 업무에 적용해 보고, 오류가 났을 때 '이건 이렇게 고쳐졌으면 좋겠어요'라고 말하는 법, 그리고 명령을 잘하는 법을 다룹니다. 준비물은 오늘 만든 스킬 하나입니다.">
   <div class="s-top">
     <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
@@ -1321,7 +1412,7 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
   </div>
 </section>
 
-<!-- ============ 17. 마무리 ============ -->
+<!-- ============ 19. 마무리 ============ -->
 <section class="slide s-end" data-notes="한 문장으로 닫습니다. 코딩을 몰라도 내 불편함을 말로 설명하면 내 도구가 됩니다. 다음 회차는 4회차, 실제 업무에 적용하고 오류를 말로 고치는 법을 다룹니다. 수고하셨습니다.">
   <div class="s-top light">
     <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
@@ -1367,7 +1458,7 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
   <button type="button" id="btnPrev" aria-label="이전 슬라이드">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="lbl">이전</span>
   </button>
-  <span class="count" id="count">1 / 17</span>
+  <span class="count" id="count">1 / 19</span>
   <button type="button" id="btnNext" aria-label="다음 슬라이드">
     <span class="lbl">다음</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
   </button>
