@@ -510,6 +510,24 @@ button{font-family:inherit}
 .notes p{margin:0}
 .notes .n-body{white-space:pre-line}
 
+/* ---------- service logos ---------- */
+.logo{width:1.5em;height:1.5em;flex:none;display:block;border-radius:.42em;object-fit:cover;background:#fff;box-shadow:0 0 0 1px rgba(30,32,34,.08)}
+.flip-card .fh .logo{width:1.55em;height:1.55em}
+.tt-logos{display:flex;align-items:center;gap:.3em;flex-wrap:wrap;margin-top:.4em;padding-top:.35em;border-top:1px dashed var(--line)}
+.tt-logos .logo{width:1.4em;height:1.4em;border-radius:.36em}
+.cmp thead th .co .logo{width:1.85em;height:1.85em;border-radius:.45em;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.ui-bar .logo{width:1.5em;height:1.5em;border-radius:.36em;margin-left:.2em}
+.mt thead th .th-co{display:inline-flex;align-items:center;gap:.4em}
+.mt thead th .th-co .logo{width:1.55em;height:1.55em;border-radius:.4em}
+.vs-card h3 .vs-logos{margin-left:auto;display:inline-flex;align-items:center;gap:.22em;flex:none}
+.vs-card h3 .vs-logos .logo{width:1.4em;height:1.4em;border-radius:.36em}
+.eco-head{display:flex;align-items:center;gap:.5em;min-width:0}
+.eco-head .logo{width:1.95em;height:1.95em;border-radius:.52em}
+.eco-card.me .eco-head .logo{box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+.eco-name{display:flex;align-items:baseline;gap:.3em .4em;flex-wrap:wrap;min-width:0}
+.kicker.with-logo{display:inline-flex;align-items:center;gap:.45em;padding-left:.55em}
+.kicker.with-logo .logo{width:1.45em;height:1.45em;border-radius:.36em;box-shadow:0 0 0 1px rgba(3,199,90,.18)}
+
 /* ---------- reflow (mobile portrait) ---------- */
 body.reflow{background:#F1F3F6;overflow-y:auto;-webkit-overflow-scrolling:touch}
 body.reflow #viewport{position:static;display:block;padding:0 0 66px}
@@ -529,6 +547,10 @@ body.reflow .ui-grid,body.reflow .eco-grid,body.reflow .case-grid,body.reflow .b
 body.reflow .sk-grid,body.reflow .pr-grid,body.reflow .next-wrap,body.reflow .check-grid,
 body.reflow .vs-grid,body.reflow .cal2,body.reflow .safe-box,body.reflow .tt-row3{grid-template-columns:1fr}
 body.reflow .eco-grid{grid-template-columns:1fr 1fr}
+body.reflow .eco-head{gap:.4em}
+body.reflow .eco-head .logo{width:1.5em;height:1.5em;border-radius:.45em}
+body.reflow .eco-head .eco-name{gap:.25em .3em}
+body.reflow .eco-card .eco-name b{font-size:.86em}
 body.reflow .cover-grid,body.reflow .s-end .end-grid{grid-template-columns:1fr}
 body.reflow .cover-right{order:-1;margin:.2em 0 .9em}
 body.reflow .cover-title{font-size:2em}
@@ -556,7 +578,10 @@ body.reflow .cmp tr{margin:0 0 .7em;border:1px solid var(--line);border-radius:.
 body.reflow .cmp tbody th{background:var(--charcoal);color:#fff;font-size:.86em;padding:.45em .6em}
 body.reflow .cmp td{border-bottom:1px dashed var(--line);padding:.45em .6em}
 body.reflow .cmp td:last-child{border-bottom:0}
-body.reflow .cmp td::before{content:attr(data-col);display:block;font-size:.82em;font-weight:800;color:var(--green-dd);margin-bottom:.15em}
+body.reflow .cmp td::before{content:attr(data-col);display:flex;align-items:center;font-size:.82em;font-weight:800;color:var(--green-dd);margin-bottom:.15em;padding-left:1.9em;min-height:1.45em;background-repeat:no-repeat;background-position:left center;background-size:1.4em 1.4em}
+body.reflow .cmp td[data-col="ChatGPT"]::before,body.reflow .mt td[data-col="ChatGPT"]::before{background-image:url("assets/logos/chatgpt.png")}
+body.reflow .cmp td[data-col="Claude"]::before,body.reflow .mt td[data-col="Claude"]::before{background-image:url("assets/logos/claude.png")}
+body.reflow .cmp td[data-col="Gemini"]::before,body.reflow .mt td[data-col="Gemini"]::before{background-image:url("assets/logos/gemini.png")}
 body.reflow .mt,body.reflow .mt tbody,body.reflow .mt tr,body.reflow .mt th,body.reflow .mt td{display:block;width:auto}
 body.reflow .mt thead{display:none}
 body.reflow .mt{font-size:.8em}
@@ -564,7 +589,7 @@ body.reflow .mt tr{margin:0 0 .6em;border:1px solid var(--line);border-radius:.7
 body.reflow .mt tbody th{width:auto;background:var(--charcoal);color:#fff}
 body.reflow .mt td{border-bottom:1px dashed var(--line);padding:.42em .6em}
 body.reflow .mt td:last-child{border-bottom:0}
-body.reflow .mt td::before{content:attr(data-col);display:block;font-size:.82em;font-weight:800;color:var(--green-dd);margin-bottom:.12em}
+body.reflow .mt td::before{content:attr(data-col);display:flex;align-items:center;font-size:.82em;font-weight:800;color:var(--green-dd);margin-bottom:.12em;padding-left:1.9em;min-height:1.45em;background-repeat:no-repeat;background-position:left center;background-size:1.4em 1.4em}
 
 @media (max-width:760px){
   .hud .lbl-long{display:none}
@@ -787,6 +812,11 @@ body.reflow .mt td::before{content:attr(data-col);display:block;font-size:.82em;
           <li>최신 화면 구조·메뉴 차이 (Projects·Artifacts·Canvas·연동)</li>
           <li>‘질문하는 AI’ vs ‘일하는 개인비서’</li>
         </ul>
+        <div class="tt-logos" aria-label="ChatGPT · Claude · Gemini">
+          <img class="logo" src="assets/logos/chatgpt.png" alt="ChatGPT">
+          <img class="logo" src="assets/logos/claude.png" alt="Claude">
+          <img class="logo" src="assets/logos/gemini.png" alt="Gemini">
+        </div>
       </div>
       <div class="tt-card">
         <div class="tt-head"><span class="tt-badge">2교시</span><h3>개인비서 AI &amp; 피클 실사용 사례</h3></div>
@@ -796,6 +826,15 @@ body.reflow .mt td::before{content:attr(data-col);display:block;font-size:.82em;
           <li>사례 ② 매일 아침 브리핑 받기</li>
           <li>사례 ③ 일정·할 일 관리로 ‘죽는 시간’ 줄이기</li>
         </ul>
+        <div class="tt-logos" aria-label="피클 · 뮤즈 · 큐 · 부이 · 클릭 · 닷츠 · 제미나이 에이전트">
+          <img class="logo" src="assets/logos/pickle.png" alt="피클">
+          <img class="logo" src="assets/logos/muse.png" alt="뮤즈">
+          <img class="logo" src="assets/logos/cue.png" alt="큐">
+          <img class="logo" src="assets/logos/vooy.svg" alt="부이">
+          <img class="logo" src="assets/logos/click.png" alt="클릭">
+          <img class="logo" src="assets/logos/dots.png" alt="닷츠">
+          <img class="logo" src="assets/logos/gemini.png" alt="제미나이 에이전트">
+        </div>
       </div>
       <div class="tt-card">
         <div class="tt-head"><span class="tt-badge">3교시</span><h3>본인 적용 실습 &amp; 3회차 예고</h3></div>
@@ -832,7 +871,7 @@ body.reflow .mt td::before{content:attr(data-col);display:block;font-size:.82em;
     <p class="statement">이번 달 1등이, <mark>다음 달 1등이 아닙니다.</mark> 12월 한 달만 봐도 세 곳 모두 새 모델을 쏟아냈습니다.</p>
     <div class="flip-grid">
       <div class="flip-card">
-        <div class="fh"><span class="dot"></span>OpenAI · ChatGPT</div>
+        <div class="fh"><img class="logo" src="assets/logos/chatgpt.png" alt="ChatGPT 로고">OpenAI · ChatGPT</div>
         <div class="flip-rows">
           <div class="flip-row"><span class="d">11/23</span><span><b>GPT-6.2</b> (채팅 기본) 배포</span></div>
           <div class="flip-row new"><span class="d">12/11</span><span><b>GPT-6.3 Astra</b> 출시 (Plus·Pro·Business)</span></div>
@@ -840,7 +879,7 @@ body.reflow .mt td::before{content:attr(data-col);display:block;font-size:.82em;
         </div>
       </div>
       <div class="flip-card c2">
-        <div class="fh"><span class="dot"></span>Anthropic · Claude</div>
+        <div class="fh"><img class="logo" src="assets/logos/claude.png" alt="Claude 로고">Anthropic · Claude</div>
         <div class="flip-rows">
           <div class="flip-row"><span class="d">9/22</span><span><b>Opus 5.5</b> · 9/28 <b>Sonnet 5.5</b></span></div>
           <div class="flip-row"><span class="d">10/07</span><span><b>Haiku 5.5</b> (빠르고 가벼운 모델)</span></div>
@@ -848,7 +887,7 @@ body.reflow .mt td::before{content:attr(data-col);display:block;font-size:.82em;
         </div>
       </div>
       <div class="flip-card c3">
-        <div class="fh"><span class="dot"></span>Google · Gemini</div>
+        <div class="fh"><img class="logo" src="assets/logos/gemini.png" alt="Gemini 로고">Google · Gemini</div>
         <div class="flip-rows">
           <div class="flip-row"><span class="d">10/13</span><span>Gemini 4 Argon (Pro·Ultra)</span></div>
           <div class="flip-row new"><span class="d">11/18</span><span><b>Gemini 4 Neon</b> (AI Pro·Ultra)</span></div>
@@ -881,9 +920,9 @@ body.reflow .mt td::before{content:attr(data-col);display:block;font-size:.82em;
         <thead>
           <tr>
             <th class="rowh" scope="col">구분</th>
-            <th scope="col"><span class="co"><i></i>ChatGPT</span><small>OpenAI</small></th>
-            <th scope="col" class="c2"><span class="co"><i></i>Claude</span><small>Anthropic</small></th>
-            <th scope="col" class="c3"><span class="co"><i></i>Gemini</span><small>Google</small></th>
+            <th scope="col"><span class="co"><img class="logo" src="assets/logos/chatgpt.png" alt="ChatGPT 로고">ChatGPT</span><small>OpenAI</small></th>
+            <th scope="col" class="c2"><span class="co"><img class="logo" src="assets/logos/claude.png" alt="Claude 로고">Claude</span><small>Anthropic</small></th>
+            <th scope="col" class="c3"><span class="co"><img class="logo" src="assets/logos/gemini.png" alt="Gemini 로고">Gemini</span><small>Google</small></th>
           </tr>
         </thead>
         <tbody>
@@ -937,7 +976,7 @@ body.reflow .mt td::before{content:attr(data-col);display:block;font-size:.82em;
   <div class="s-body">
     <div class="ui-grid">
       <div class="ui-win">
-        <div class="ui-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="ttl">ChatGPT (chatgpt.com)</span></div>
+        <div class="ui-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><img class="logo" src="assets/logos/chatgpt.png" alt=""><span class="ttl">ChatGPT (chatgpt.com)</span></div>
         <div class="ui-body">
           <div class="ui-side">
             <div class="si">＋ 새 채팅</div>
@@ -955,7 +994,7 @@ body.reflow .mt td::before{content:attr(data-col);display:block;font-size:.82em;
         <div class="ui-cap"><span>① 사이드바</span><span>② 입력창 모델명</span><span>③ Projects</span><span>④ Canvas</span><span>⑤ ＋/Plugins</span></div>
       </div>
       <div class="ui-win">
-        <div class="ui-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="ttl">Claude (claude.ai)</span></div>
+        <div class="ui-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><img class="logo" src="assets/logos/claude.png" alt=""><span class="ttl">Claude (claude.ai)</span></div>
         <div class="ui-body">
           <div class="ui-side">
             <div class="si">＋ 새 채팅</div>
@@ -973,7 +1012,7 @@ body.reflow .mt td::before{content:attr(data-col);display:block;font-size:.82em;
         <div class="ui-cap"><span>① 사이드바</span><span>② 채팅 상단 모델</span><span>③ Projects</span><span>④ Your library=Artifacts</span><span>⑤ Explore→Connectors</span></div>
       </div>
       <div class="ui-win">
-        <div class="ui-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="ttl">Gemini (gemini.google.com)</span></div>
+        <div class="ui-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><img class="logo" src="assets/logos/gemini.png" alt=""><span class="ttl">Gemini (gemini.google.com)</span></div>
         <div class="ui-body">
           <div class="ui-side">
             <div class="si">＋ 새 대화</div>
@@ -995,7 +1034,7 @@ body.reflow .mt td::before{content:attr(data-col);display:block;font-size:.82em;
       <table class="mt">
         <colgroup><col style="width:14%"><col style="width:28.6%"><col style="width:28.7%"><col style="width:28.7%"></colgroup>
         <thead>
-          <tr><th scope="col">어디에 있나</th><th scope="col">ChatGPT</th><th scope="col">Claude</th><th scope="col">Gemini</th></tr>
+          <tr><th scope="col">어디에 있나</th><th scope="col"><span class="th-co"><img class="logo" src="assets/logos/chatgpt.png" alt="">ChatGPT</span></th><th scope="col"><span class="th-co"><img class="logo" src="assets/logos/claude.png" alt="">Claude</span></th><th scope="col"><span class="th-co"><img class="logo" src="assets/logos/gemini.png" alt="">Gemini</span></th></tr>
         </thead>
         <tbody>
           <tr><th scope="row">좌측 사이드바</th>
@@ -1037,7 +1076,7 @@ body.reflow .mt td::before{content:attr(data-col);display:block;font-size:.82em;
   <div class="s-body">
     <div class="vs-grid">
       <div class="vs-card q">
-        <h3>질문하는 AI <span class="vs-tag">챗봇</span></h3>
+        <h3>질문하는 AI <span class="vs-tag">챗봇</span><span class="vs-logos" aria-label="ChatGPT · Claude · Gemini"><img class="logo" src="assets/logos/chatgpt.png" alt="ChatGPT"><img class="logo" src="assets/logos/claude.png" alt="Claude"><img class="logo" src="assets/logos/gemini.png" alt="Gemini"></span></h3>
         <ul>
           <li>내가 <b>앱을 열어</b> 묻고, 답을 받는다</li>
           <li>메일·일정은 내가 찾아서 <b>복사·붙여넣기</b></li>
@@ -1047,7 +1086,7 @@ body.reflow .mt td::before{content:attr(data-col);display:block;font-size:.82em;
       </div>
       <div class="vs-mid">VS</div>
       <div class="vs-card a">
-        <h3>일하는 개인비서 <span class="vs-tag">에이전트</span></h3>
+        <h3>일하는 개인비서 <span class="vs-tag">에이전트</span><span class="vs-logos" aria-label="피클"><img class="logo" src="assets/logos/pickle.png" alt="피클"></span></h3>
         <ul>
           <li>내 <b>계정(메일·일정·할 일)을 연결</b>해 직접 정리한다</li>
           <li>시키지 않아도 <b>먼저 찾아서 알려 준다</b> (아침 브리핑)</li>
@@ -1082,37 +1121,37 @@ body.reflow .mt td::before{content:attr(data-col);display:block;font-size:.82em;
   <div class="s-body">
     <div class="eco-grid">
       <div class="eco-card me">
-        <div class="eco-name"><b>피클</b><small>Pickle</small></div>
+        <div class="eco-head"><img class="logo" src="assets/logos/pickle.png" alt="피클 로고"><div class="eco-name"><b>피클</b><small>Pickle</small></div></div>
         <p class="eco-desc">내 폰에 사는 개인비서. 전화 통화·아침 브리핑·일정·할 일·메일·미니앱까지 한곳에서.</p>
         <span class="eco-tag">오늘 실습 · 이 강의</span>
       </div>
       <div class="eco-card">
-        <div class="eco-name"><b>뮤즈</b><small>Muse · Meta</small></div>
+        <div class="eco-head"><img class="logo" src="assets/logos/muse.png" alt="뮤즈 로고"><div class="eco-name"><b>뮤즈</b><small>Muse · Meta</small></div></div>
         <p class="eco-desc">내 전용 클라우드 컴퓨터로 메일·예약·가계부·건강까지. 앱·WhatsApp에서 대화, 승인 후 실행.</p>
         <span class="eco-tag">생활 전반 에이전트</span>
       </div>
       <div class="eco-card">
-        <div class="eco-name"><b>큐</b><small>Cue · Manus</small></div>
+        <div class="eco-head"><img class="logo" src="assets/logos/cue.png" alt="큐 로고"><div class="eco-name"><b>큐</b><small>Cue · Manus</small></div></div>
         <p class="eco-desc">자기 전화번호·이메일·지갑·컴퓨터를 가진 에이전트. 전화를 받아 요약도 남깁니다.</p>
         <span class="eco-tag">초대 코드 · 얼리 액세스</span>
       </div>
       <div class="eco-card">
-        <div class="eco-name"><b>부이</b><small>Vooy</small></div>
+        <div class="eco-head"><img class="logo" src="assets/logos/vooy.svg" alt="부이 로고"><div class="eco-name"><b>부이</b><small>Vooy</small></div></div>
         <p class="eco-desc">메신저 한마디로, 내 취향과 일정을 반영. 단톡방에서 AI끼리 만나 일정을 조율합니다.</p>
         <span class="eco-tag">소셜 에이전트</span>
       </div>
       <div class="eco-card">
-        <div class="eco-name"><b>클릭</b><small>Click · 메멘토AI</small></div>
+        <div class="eco-head"><img class="logo" src="assets/logos/click.png" alt="클릭 로고"><div class="eco-name"><b>클릭</b><small>Click · 메멘토AI</small></div></div>
         <p class="eco-desc">내 폰에 깔린 앱을 직접 눌러 조작(모바일 유즈). 카톡 답장·택시·배달·쇼핑까지.</p>
         <span class="eco-tag">12/14 정식 출시 · 안드로이드 초대제</span>
       </div>
       <div class="eco-card">
-        <div class="eco-name"><b>닷츠</b><small>dots · OpenAI</small></div>
+        <div class="eco-head"><img class="logo" src="assets/logos/dots.png" alt="닷츠 로고"><div class="eco-name"><b>닷츠</b><small>dots · OpenAI</small></div></div>
         <p class="eco-desc">ChatGPT 안의 상시 에이전트. 내 클라우드 컴퓨터로 맡은 일을 계속 진행합니다.</p>
         <span class="eco-tag">12/3부터 국내 Plus 확대</span>
       </div>
       <div class="eco-card">
-        <div class="eco-name"><b>제미나이 에이전트</b><small>Gemini · Google</small></div>
+        <div class="eco-head"><img class="logo" src="assets/logos/gemini.png" alt="제미나이 로고"><div class="eco-name"><b>제미나이 에이전트</b><small>Gemini · Google</small></div></div>
         <p class="eco-desc">12/14 공개 — 한국 무료. 아침 브리핑·일정 충돌·미납 청구서 알림. Gmail·캘린더·드라이브 기본 연동.</p>
         <span class="eco-tag">한국 무료 · 12/14</span>
       </div>
@@ -1133,7 +1172,7 @@ body.reflow .mt td::before{content:attr(data-col);display:block;font-size:.82em;
     <span class="s-pg"></span>
   </div>
   <div class="s-head">
-    <div class="kicker">2교시 · 피클 실사용 사례 ①</div>
+    <div class="kicker with-logo"><img class="logo" src="assets/logos/pickle.png" alt="피클">2교시 · 피클 실사용 사례 ①</div>
     <h2 class="s-title">출퇴근길 전화로 업무 지시 — 핸들 잡고도 일이 됩니다</h2>
   </div>
   <div class="s-body">
@@ -1180,7 +1219,7 @@ body.reflow .mt td::before{content:attr(data-col);display:block;font-size:.82em;
     <span class="s-pg"></span>
   </div>
   <div class="s-head">
-    <div class="kicker">2교시 · 피클 실사용 사례 ②</div>
+    <div class="kicker with-logo"><img class="logo" src="assets/logos/pickle.png" alt="피클">2교시 · 피클 실사용 사례 ②</div>
     <h2 class="s-title">매일 아침 7시 19분 — 메일·일정·할 일·날씨를 한 번에</h2>
   </div>
   <div class="s-body">
@@ -1223,7 +1262,7 @@ body.reflow .mt td::before{content:attr(data-col);display:block;font-size:.82em;
     <span class="s-pg"></span>
   </div>
   <div class="s-head">
-    <div class="kicker">2교시 · 피클 실사용 사례 ③</div>
+    <div class="kicker with-logo"><img class="logo" src="assets/logos/pickle.png" alt="피클">2교시 · 피클 실사용 사례 ③</div>
     <h2 class="s-title">일정 겹침은 먼저 잡아주고, 할 일은 말 한마디로</h2>
   </div>
   <div class="s-body">
@@ -1265,7 +1304,7 @@ body.reflow .mt td::before{content:attr(data-col);display:block;font-size:.82em;
     <span class="s-pg"></span>
   </div>
   <div class="s-head">
-    <div class="kicker">3교시 · 실습 ①</div>
+    <div class="kicker with-logo"><img class="logo" src="assets/logos/pickle.png" alt="피클">3교시 · 실습 ①</div>
     <h2 class="s-title">실습 ① 내 휴대폰·계정에 비서 연결하고, 오늘·내일 일정·할 일 1건 정리</h2>
   </div>
   <div class="s-body">
