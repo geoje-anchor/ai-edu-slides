@@ -1,0 +1,1572 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 실무 적용 워크숍 — 5회차 | 거제대학교 앵커사업단</title>
+<meta name="description" content="AI 실무 적용 6회차 워크숍 — 5회차: 내 불편함을 바이브코딩과 MCP로 해결하기 (3시간 180분 과정). 거제대학교 앵커사업단 옥영희.">
+<link rel="icon" href="assets/pini-favicon.png" type="image/png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#F5F5F7;
+  --card:#FFFFFF;
+  --ink:#1D1D1F;
+  --black:#000000;
+  --blue:#0071E3;
+  --blue-d:#0066CC;
+  --blue-soft:#EAF3FD;
+  --blue-line:rgba(0,113,227,.24);
+  --sub:#6E6E73;
+  --muted:#86868B;
+  --line:rgba(0,0,0,.08);
+  --line-strong:rgba(0,0,0,.14);
+  --green:#1F8A43;
+  --green-soft:#EAF6EE;
+  --green-line:rgba(31,138,67,.24);
+  --red:#D70015;
+  --red-soft:#FFF0EF;
+  --red-line:rgba(215,0,21,.2);
+  --radius:1.14em;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:#E4E4E9;
+  color:var(--ink);
+  font-family:'Pretendard Variable',Pretendard,'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow:hidden;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+button{font-family:inherit}
+
+/* ---------- viewer ---------- */
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;flex:none;position:relative;transform-origin:center center}
+.slide{
+  position:absolute;inset:0;width:1280px;height:720px;
+  background:var(--bg);border-radius:26px;overflow:hidden;
+  display:none;flex-direction:column;
+  font-size:22px;line-height:1.45;
+  padding:1.42em 2.25em 1.08em;
+  box-shadow:0 30px 90px rgba(0,0,0,.16);
+}
+.slide.active{display:flex}
+
+/* top bar */
+.s-top{display:flex;align-items:center;justify-content:space-between;gap:1em;margin-bottom:.28em;font-size:.6em;line-height:1.2}
+.s-brand{display:flex;align-items:center;gap:.5em;font-weight:700;color:var(--sub);letter-spacing:.01em}
+.s-brand img{height:2em;width:auto;display:block}
+.s-pg{font-weight:800;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.24em .78em;font-variant-numeric:tabular-nums;letter-spacing:.04em;white-space:nowrap}
+.s-top.light .s-brand{color:rgba(255,255,255,.78)}
+.s-top.light .s-pg{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);color:#fff}
+
+/* head */
+.s-head{margin-bottom:.36em}
+.kicker{
+  display:inline-flex;align-items:center;gap:.45em;
+  font-size:.59em;font-weight:800;color:var(--blue);
+  background:rgba(0,113,227,.09);border-radius:999px;padding:.4em .92em;letter-spacing:.005em;
+}
+.kicker::before{content:"";width:.44em;height:.44em;border-radius:50%;background:var(--blue);flex:none}
+.kicker.light{background:rgba(255,255,255,.14);color:#fff}
+.kicker.light::before{background:#2997FF}
+.s-title{margin:.24em 0 0;font-size:1.56em;line-height:1.22;font-weight:800;color:var(--ink);letter-spacing:-.04em}
+.s-sub{margin:.2em 0 0;font-size:.72em;color:var(--sub);font-weight:500;line-height:1.45}
+
+/* body */
+.s-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.5em}
+
+/* common */
+.hl{color:var(--blue);font-weight:800}
+.banner{
+  display:flex;align-items:center;gap:.55em;
+  background:var(--ink);color:#fff;border-radius:.9em;padding:.55em .85em;
+  font-size:.68em;font-weight:700;line-height:1.42;
+}
+.banner .hl{color:#66B2FF}
+.banner .arrow{font-weight:800;color:#66B2FF;flex:none}
+.banner.blue{background:var(--blue)}
+.banner.blue .hl{color:#fff;background:rgba(255,255,255,.22);border-radius:.3em;padding:0 .25em}
+.banner.white{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.banner.white .hl{color:var(--blue)}
+.chip{display:inline-block;font-size:.52em;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.32em .74em;white-space:nowrap}
+.chip.blue{color:var(--blue);background:var(--blue-soft);border-color:var(--blue-line)}
+.chip.dark{color:#fff;background:var(--ink);border-color:var(--ink)}
+.chip.green{color:var(--green);background:var(--green-soft);border-color:var(--green-line)}
+
+/* ---------- slide 1 cover ---------- */
+.s-cover{background:var(--bg);color:var(--ink)}
+.cover-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:1em}
+.cover-left{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.cover-badge{
+  display:inline-flex;align-items:center;gap:.5em;
+  font-size:.56em;font-weight:700;letter-spacing:.01em;color:var(--sub);
+  border:1px solid var(--line);background:var(--card);
+  border-radius:999px;padding:.46em 1em;margin-bottom:.72em;
+}
+.cover-badge::before{content:"";width:.5em;height:.5em;border-radius:50%;background:var(--blue)}
+.cover-title{margin:0;font-size:2.1em;line-height:1.1;font-weight:800;letter-spacing:-.05em;color:var(--ink)}
+.cover-title span{display:block;margin-top:.2em;font-size:.66em;font-weight:800;letter-spacing:-.035em;line-height:1.24;color:var(--ink)}
+.cover-title em{font-style:normal;color:var(--blue)}
+.cover-sub{margin:.56em 0 .64em;font-size:.8em;font-weight:500;color:var(--sub);letter-spacing:-.01em;line-height:1.46}
+.cover-sub b{color:var(--ink);font-weight:700}
+.cover-chips{display:flex;flex-wrap:wrap;gap:.28em;margin-bottom:.72em}
+.cover-chips span{font-size:.52em;font-weight:700;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.3em .76em}
+.cover-meta{display:flex;gap:1.1em;flex-wrap:wrap}
+.cm{padding-left:.8em;border-left:.16em solid var(--blue)}
+.cm small{display:block;font-size:.46em;letter-spacing:.1em;color:var(--muted);font-weight:800;margin-bottom:.16em}
+.cm b{display:block;font-size:.72em;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.cm span{display:block;font-size:.51em;color:var(--sub);margin-top:.16em;font-weight:500}
+.cover-right{display:flex;align-items:center;justify-content:center;min-width:0}
+.cover-bento{width:100%;max-width:23em;display:flex;flex-direction:column;gap:.5em}
+.cb-dark{
+  background:var(--ink);color:#fff;border-radius:1.25em;padding:.78em .9em .72em;
+  display:flex;flex-direction:column;gap:.08em;
+  box-shadow:0 .9em 2.2em rgba(0,0,0,.18);
+}
+.cb-cap{font-size:.46em;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+.cb-mcp{margin-top:.06em;font-size:2.1em;font-weight:800;letter-spacing:-.04em;line-height:1.02;color:#fff}
+.cb-line{font-size:.55em;font-weight:600;color:var(--muted);letter-spacing:.01em}
+.cb-desc{margin-top:.42em;font-size:.62em;line-height:1.42;color:#D2D2D7;font-weight:500}
+.cb-desc b{color:#fff;font-weight:800}
+.cb-ports{display:flex;flex-wrap:wrap;gap:.26em;margin-top:.55em}
+.cb-ports span{font-size:.46em;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:.32em .72em}
+.cb-row{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.cb-mini{background:var(--card);border:1px solid var(--line);border-radius:1.1em;padding:.6em .72em;display:flex;flex-direction:column;gap:.22em;min-width:0}
+.cb-mini-k{font-size:.46em;font-weight:800;letter-spacing:.03em;color:var(--blue)}
+.cb-mini b{font-size:.66em;font-weight:800;line-height:1.34;letter-spacing:-.015em;color:var(--ink)}
+.cb-mini.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.cb-mini.blue .cb-mini-k{color:#D6E9FF}
+.cb-mini.blue b{color:#fff}
+
+/* ---------- slide 2 timetable ---------- */
+.target-strip{display:flex;align-items:center;gap:.55em;background:var(--card);border:1px solid var(--line);border-radius:.9em;padding:.46em .76em;font-size:.64em;color:var(--sub);font-weight:500}
+.target-strip .tg{flex:none;font-size:.84em;font-weight:800;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:.24em .72em}
+.timeline{display:flex;gap:.38em;align-items:stretch}
+.tl{border-radius:.85em;padding:.4em .5em;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-width:0;background:var(--card);border:1px solid var(--line)}
+.tl.lesson{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tl.lesson.blue{background:var(--blue);border-color:var(--blue)}
+.tl.break{flex:0 0 4.2em;background:transparent;border:1px dashed var(--line-strong);color:var(--sub);padding:.28em .2em}
+.tl b{font-size:.78em;line-height:1.2;font-weight:800}
+.tl span{font-size:.58em;opacity:.94;font-weight:700}
+.tl em{font-style:normal;font-size:.5em;opacity:.9;margin-top:.14em;font-weight:500}
+.tt-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:.48em}
+.tt-card{background:var(--card);border:1px solid var(--line);border-radius:1.02em;padding:.55em .72em}
+.tt-head{display:flex;align-items:center;gap:.4em;margin-bottom:.3em}
+.tt-badge{font-size:.5em;font-weight:800;color:#fff;background:var(--ink);border-radius:999px;padding:.3em .62em;letter-spacing:.02em}
+.tt-card:nth-child(2) .tt-badge{background:var(--blue)}
+.tt-card h3{margin:0;font-size:.76em;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.tt-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.18em}
+.tt-card li{font-size:.6em;color:var(--sub);line-height:1.4;display:flex;gap:.34em;align-items:baseline}
+.tt-card li::before{content:"›";color:var(--blue);font-weight:900;flex:none}
+.roadmap{display:flex;align-items:center;flex-wrap:wrap;gap:.26em;font-size:.54em}
+.roadmap .rm-cap{font-weight:800;color:var(--sub);margin-right:.2em}
+.roadmap .rm{background:var(--card);color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:.3em .68em;font-weight:700;white-space:nowrap}
+.roadmap .rm.now{background:var(--ink);color:#fff;border-color:var(--ink)}
+.roadmap .rm-arrow{color:#B3B3B8;font-weight:800}
+
+/* ---------- slide 3 making of ---------- */
+.mk-list{display:flex;flex-direction:column;gap:.5em}
+.mk-card{
+  display:grid;grid-template-columns:1.85em minmax(0,1.5fr) 1.2em minmax(0,1fr);
+  grid-template-areas:"no quote arrow result";align-items:center;gap:.55em;
+  background:var(--card);border:1px solid var(--line);border-radius:1.16em;padding:.62em .82em;
+  box-shadow:0 .3em 1em rgba(0,0,0,.04);
+}
+.mk-no{grid-area:no;width:1.7em;height:1.7em;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.86em}
+.mk-card:nth-child(2) .mk-no{background:var(--blue)}
+.mk-quote{grid-area:quote;min-width:0}
+.say{display:flex;align-items:center;gap:.34em;font-size:.47em;font-weight:800;color:var(--blue);letter-spacing:.04em;margin-bottom:.22em}
+.say::before{content:"";width:.42em;height:.42em;border-radius:50%;background:var(--blue);flex:none}
+.mk-quote p{margin:0;font-size:.68em;line-height:1.44;font-weight:800;color:var(--ink);letter-spacing:-.015em}
+.mk-quote p::before{content:"“";color:var(--blue);font-weight:900}
+.mk-quote p::after{content:"”";color:var(--blue);font-weight:900}
+.mk-arrow{grid-area:arrow;display:flex;align-items:center;justify-content:center}
+.mk-arrow .arr{font-size:1.3em;font-weight:800;color:#B3B3B8;line-height:1}
+.mk-result{grid-area:result;min-width:0;border-left:.16em solid var(--blue);padding:.1em 0 .1em .62em}
+.mk-result b{display:block;font-size:.74em;line-height:1.3;color:var(--ink);font-weight:800;letter-spacing:-.015em}
+.mk-result span{display:block;font-size:.53em;color:var(--sub);line-height:1.4;margin-top:.14em;font-weight:500}
+.make-note{margin:0;font-size:.53em;color:var(--muted);text-align:right;font-weight:500}
+
+/* ---------- slide 4 change ---------- */
+.mof-grid{display:grid;grid-template-columns:.98fr 1.02fr;gap:.52em;align-items:stretch}
+.change-card{background:var(--card);border:1px solid var(--line);border-radius:1.16em;padding:.66em .78em;display:flex;flex-direction:column;gap:.36em}
+.change-block{border-radius:.85em;padding:.52em .68em}
+.change-block.before{background:var(--bg);border:1px solid var(--line)}
+.change-block.after{background:var(--blue-soft);border:1px solid var(--blue-line)}
+.cb-label{font-size:.46em;font-weight:800;letter-spacing:.05em;color:var(--muted);margin-bottom:.2em}
+.change-block.after .cb-label{color:var(--blue)}
+.change-block b{display:block;font-size:.76em;font-weight:800;color:var(--ink);line-height:1.32}
+.change-block span{display:block;font-size:.57em;color:var(--sub);line-height:1.44;margin-top:.14em}
+.change-arrow{text-align:center;font-size:1em;font-weight:800;color:var(--blue);line-height:1}
+.formula-line{margin-top:auto;background:var(--ink);color:#fff;border-radius:.8em;padding:.5em .64em;text-align:center;font-size:.72em;font-weight:800;letter-spacing:-.01em}
+.formula-line span{color:#66B2FF}
+.lesson-card{background:var(--card);border:1px solid var(--line);border-radius:1.16em;padding:.66em .78em;display:flex;flex-direction:column;gap:.4em}
+.lesson-card h4{margin:0;font-size:.66em;color:var(--blue);font-weight:800;letter-spacing:.01em}
+.lesson-row{display:grid;grid-template-columns:1.8em 1fr;gap:.5em;align-items:start;background:var(--bg);border-radius:.82em;padding:.48em .58em}
+.lesson-no{width:1.7em;height:1.7em;border-radius:.55em;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:800}
+.lesson-row p{margin:0;font-size:.65em;line-height:1.42;color:var(--ink);font-weight:600}
+.lesson-row p b{font-weight:800;color:var(--ink)}
+.lesson-row p span{display:block;color:var(--sub);font-size:.9em;margin-top:.08em}
+
+/* ---------- slide 5 homework split ---------- */
+.hw-banner{display:flex;align-items:center;gap:.6em;background:var(--card);border:1px solid var(--line);border-left:.28em solid var(--blue);border-radius:.85em;padding:.5em .76em}
+.hw-tag{flex:none;font-size:.5em;font-weight:800;color:#fff;background:var(--blue);border-radius:999px;padding:.34em .72em;letter-spacing:.02em}
+.hw-banner p{margin:0;font-size:.66em;font-weight:700;color:var(--ink);line-height:1.4}
+.hw-banner p span{color:var(--sub);font-weight:500}
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:.5em;align-items:stretch}
+.axis-card{background:var(--card);border:1px solid var(--line);border-radius:1.18em;padding:.66em .8em;display:flex;flex-direction:column;gap:.28em;min-width:0}
+.axis-card.dark{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 .5em 1.4em rgba(0,0,0,.16)}
+.axis-tag{align-self:flex-start;font-size:.5em;font-weight:800;border-radius:999px;padding:.34em .74em;background:var(--blue-soft);color:var(--blue);letter-spacing:.01em}
+.axis-card.dark .axis-tag{background:rgba(255,255,255,.14);color:#9FD0FF}
+.axis-head{display:flex;align-items:baseline;gap:.42em;flex-wrap:wrap}
+.axis-title{font-size:.98em;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.2}
+.axis-card.dark .axis-title{color:#fff}
+.axis-en{font-size:.46em;font-weight:700;color:var(--muted);letter-spacing:.03em}
+.axis-desc{margin:.05em 0 0;font-size:.6em;line-height:1.44;color:var(--sub);font-weight:500}
+.axis-card.dark .axis-desc{color:#D2D2D7}
+.axis-chips{display:flex;flex-wrap:wrap;gap:.26em;margin-top:.08em}
+.axis-card .chip{font-size:.47em}
+.axis-card.dark .chip{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);color:#fff}
+.axis-eg{margin-top:auto;background:var(--bg);border-radius:.7em;padding:.42em .56em;font-size:.55em;line-height:1.42;color:var(--ink);font-weight:600}
+.axis-eg b{color:var(--blue);font-weight:800}
+.axis-card.dark .axis-eg{background:rgba(255,255,255,.08);color:#E8E8ED}
+.axis-card.dark .axis-eg b{color:#9FD0FF}
+
+/* ---------- slide 6 isolated model ---------- */
+.iso-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:.52em;align-items:stretch}
+.iso-card{background:var(--ink);color:#fff;border-radius:1.18em;padding:.66em .8em;display:flex;flex-direction:column;gap:.36em;min-width:0}
+.iso-cap{font-size:.46em;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.iso-core{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:.85em;padding:.5em .7em;display:flex;align-items:baseline;gap:.55em}
+.iso-core b{font-size:.92em;font-weight:800;letter-spacing:-.02em}
+.iso-core small{font-size:.52em;color:#A1A1A6;font-weight:500}
+.iso-blind{display:grid;grid-template-columns:1fr 1fr;gap:.28em}
+.iso-blind span{display:flex;align-items:center;justify-content:space-between;gap:.35em;font-size:.56em;font-weight:600;color:#E8E8ED;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.22);border-radius:.55em;padding:.34em .52em}
+.iso-blind i{font-style:normal;color:#FF6961;font-weight:800;font-size:.9em}
+.iso-copy{margin-top:auto;text-align:center;font-size:.58em;font-weight:600;color:#D2D2D7}
+.iso-copy b{color:#fff;font-weight:800;background:rgba(0,113,227,.36);border-radius:.4em;padding:.12em .42em}
+.limit-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.42em}
+.limit-card{background:var(--card);border:1px solid var(--line);border-radius:1.05em;padding:.56em .68em;display:flex;flex-direction:column;gap:.16em;min-width:0}
+.limit-k{font-size:.46em;font-weight:800;color:var(--red);letter-spacing:.05em}
+.limit-card b{font-size:.74em;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.3}
+.limit-card p{margin:0;font-size:.56em;line-height:1.42;color:var(--sub);font-weight:500}
+
+/* ---------- slide 7 MCP usb-c ---------- */
+.mcp-flow{display:grid;grid-template-columns:.82fr .5fr 1.04fr .5fr 1.3fr;align-items:center;gap:.25em}
+.mf-box{background:var(--ink);color:#fff;border-radius:1.1em;padding:.6em .72em;display:flex;flex-direction:column;gap:.1em;min-width:0}
+.mf-k{font-size:.45em;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.mf-box b{font-size:.92em;font-weight:800;letter-spacing:-.02em}
+.mf-box small{font-size:.5em;color:#D2D2D7;font-weight:500}
+.mf-hub{background:var(--blue);color:#fff;border-radius:1.15em;padding:.52em .7em .56em;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.02em;box-shadow:0 .55em 1.4em rgba(0,113,227,.28)}
+.mf-hub .mf-k{color:#D6E9FF}
+.mf-hub b{font-size:1.34em;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.mf-hub small{font-size:.47em;color:#E6F1FF;font-weight:600}
+.mf-link{display:flex;align-items:center;justify-content:center;gap:.18em;color:var(--blue);font-weight:800;font-size:.8em}
+.mf-link i{display:block;height:2px;flex:1;background:repeating-linear-gradient(90deg,var(--blue) 0 .32em,transparent .32em .56em);border-radius:2px}
+.mf-tools{display:grid;grid-template-columns:1fr 1fr;gap:.32em}
+.mf-tool{background:var(--card);border:1px solid var(--line);border-radius:.82em;padding:.4em .54em;display:flex;flex-direction:column;gap:.04em;min-width:0}
+.mf-tool b{font-size:.64em;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.mf-tool span{font-size:.48em;color:var(--sub);font-weight:500}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em}
+.why-card{background:var(--card);border:1px solid var(--line);border-radius:1.05em;padding:.52em .68em;display:flex;flex-direction:column;gap:.16em;min-width:0}
+.why-card .wno{font-size:.48em;font-weight:800;color:var(--blue);letter-spacing:.06em}
+.why-card b{font-size:.72em;font-weight:800;color:var(--ink);letter-spacing:-.015em;line-height:1.3}
+.why-card p{margin:0;font-size:.55em;line-height:1.42;color:var(--sub);font-weight:500}
+
+/* ---------- slide 8 google = mcp ---------- */
+.g-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:.5em;align-items:stretch}
+.g-card{background:var(--ink);color:#fff;border-radius:1.18em;padding:.64em .8em;display:flex;flex-direction:column;gap:.28em;min-width:0}
+.g-head{display:flex;align-items:center;justify-content:space-between;gap:.5em}
+.g-head span{font-size:.56em;font-weight:800;letter-spacing:.01em;color:#fff}
+.g-ok{flex:none;font-size:.46em;font-weight:800;color:#7EE2A8;background:rgba(48,209,88,.14);border:1px solid rgba(48,209,88,.32);border-radius:999px;padding:.3em .66em;white-space:nowrap}
+.g-row{display:grid;grid-template-columns:1.9em minmax(0,1fr) auto;gap:.5em;align-items:center;padding:.34em 0;border-top:1px solid rgba(255,255,255,.1)}
+.g-ico{width:1.7em;height:1.7em;border-radius:.52em;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.76em;font-weight:800}
+.g-row b{display:block;font-size:.68em;font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.25}
+.g-row small{display:block;font-size:.49em;color:#A1A1A6;font-weight:500;line-height:1.3;margin-top:.04em}
+.g-end{font-size:.47em;font-weight:800;color:#66B2FF;background:rgba(0,113,227,.22);border-radius:999px;padding:.3em .62em;white-space:nowrap}
+.g-note{font-size:.5em;color:#A1A1A6;font-weight:500;margin-top:auto;line-height:1.4}
+.g-right{display:flex;flex-direction:column;gap:.42em;min-width:0}
+.g-why{background:var(--card);border:1px solid var(--line);border-radius:1.12em;padding:.58em .7em;display:flex;flex-direction:column;gap:.28em}
+.g-why h4{margin:0;font-size:.6em;font-weight:800;color:var(--blue);letter-spacing:.01em}
+.g-why-row{display:grid;grid-template-columns:1.5em 1fr;gap:.45em;align-items:start}
+.g-why-no{width:1.4em;height:1.4em;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.62em;font-weight:800}
+.g-why-row p{margin:0;font-size:.58em;line-height:1.4;color:var(--ink);font-weight:600}
+.g-why-row p b{font-weight:800;color:var(--ink)}
+.g-quote{background:var(--blue);color:#fff;border-radius:1.05em;padding:.56em .72em;font-size:.66em;font-weight:800;line-height:1.42;letter-spacing:-.01em;box-shadow:0 .4em 1em rgba(0,113,227,.2)}
+.g-quote small{display:block;font-size:.66em;font-weight:600;color:#D6E9FF;margin-top:.24em;letter-spacing:0}
+
+/* ---------- slide 9 safety ---------- */
+.safe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em}
+.safe-card{background:var(--card);border:1px solid var(--line);border-radius:1.12em;padding:.6em .72em;display:flex;flex-direction:column;gap:.2em;min-width:0}
+.safe-top{display:flex;align-items:center;gap:.42em}
+.safe-no{width:1.5em;height:1.5em;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:800}
+.safe-card:nth-child(2) .safe-no{background:var(--blue)}
+.safe-k{font-size:.46em;font-weight:800;color:var(--muted);letter-spacing:.05em}
+.safe-card h3{margin:.05em 0 0;font-size:.84em;font-weight:800;color:var(--ink);letter-spacing:-.025em}
+.safe-card p{margin:0;font-size:.57em;line-height:1.44;color:var(--sub);font-weight:500}
+.safe-card p b{color:var(--ink);font-weight:800}
+.line-split{display:grid;grid-template-columns:1fr 1fr;gap:.45em}
+.ls-card{border-radius:1.02em;padding:.5em .7em;display:flex;flex-direction:column;gap:.28em}
+.ls-card.allow{background:var(--card);border:1px solid var(--line)}
+.ls-card.approve{background:var(--ink);color:#fff}
+.ls-title{font-size:.56em;font-weight:800;letter-spacing:.01em}
+.ls-card.allow .ls-title{color:var(--green)}
+.ls-card.approve .ls-title{color:#66B2FF}
+.ls-chips{display:flex;flex-wrap:wrap;gap:.24em}
+.ls-card .chip{font-size:.48em}
+.ls-card.approve .chip{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);color:#fff}
+
+/* ---------- slide 10 vibe coding 4 steps ---------- */
+.vb-grid{display:grid;grid-template-columns:1fr 1fr;gap:.45em}
+.vb-card{background:var(--card);border:1px solid var(--line);border-radius:1.12em;padding:.55em .7em;display:flex;flex-direction:column;gap:.26em;min-width:0}
+.vb-head{display:flex;align-items:center;gap:.48em}
+.vb-no{flex:none;width:1.6em;height:1.6em;border-radius:.52em;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8em;font-weight:800}
+.vb-card:nth-child(2) .vb-no,.vb-card:nth-child(4) .vb-no{background:var(--blue)}
+.vb-head h3{margin:0;font-size:.8em;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.vb-head span{font-size:.46em;font-weight:700;color:var(--muted);margin-left:auto;white-space:nowrap}
+.vb-quote{background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:.72em;padding:.4em .55em;font-size:.58em;line-height:1.44;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.vb-quote::before{content:"“";color:var(--blue);font-weight:900}
+.vb-quote::after{content:"”";color:var(--blue);font-weight:900}
+.vb-desc{margin:0;font-size:.54em;line-height:1.4;color:var(--sub);font-weight:500}
+.vb-desc b{color:var(--ink);font-weight:800}
+
+/* ---------- slide 11 real cases ---------- */
+.real-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.42em}
+.real-card{background:var(--card);border:1px solid var(--line);border-radius:1.08em;padding:.5em .62em;display:flex;flex-direction:column;gap:.2em;min-width:0}
+.real-tag{align-self:flex-start;font-size:.44em;font-weight:800;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:.28em .62em;letter-spacing:.01em}
+.real-card h3{margin:.04em 0 0;font-size:.7em;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.25}
+.rb{display:flex;flex-direction:column;gap:.14em;margin-top:.05em}
+.rb-row{font-size:.53em;line-height:1.4;color:var(--sub);font-weight:500}
+.rb-row b{font-weight:800;color:var(--muted);font-size:.9em;margin-right:.3em}
+.rb-row.after{color:var(--ink);font-weight:700}
+.rb-row.after b{color:var(--blue)}
+
+/* ---------- slide 12 demo + worksheet ---------- */
+.demo-grid{display:grid;grid-template-columns:.96fr 1.04fr;gap:.5em;align-items:stretch}
+.dsteps{display:flex;flex-direction:column;gap:.32em}
+.dstep{display:grid;grid-template-columns:1.55em 1fr auto;gap:.46em;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:.86em;padding:.46em .58em}
+.ds-no{width:1.5em;height:1.5em;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.72em;font-weight:800}
+.dstep:nth-child(2) .ds-no{background:var(--blue)}
+.dstep p{margin:0;font-size:.62em;line-height:1.42;color:var(--ink);font-weight:600}
+.dstep p b{font-weight:800;color:var(--ink);display:block;font-size:1.04em}
+.ds-time{font-size:.48em;font-weight:800;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:.26em .58em;white-space:nowrap;margin-top:.12em}
+.ws-card{background:var(--card);border:1.5px solid var(--blue-line);border-radius:1.12em;padding:.56em .68em;display:flex;flex-direction:column;gap:.3em;min-width:0}
+.ws-card h4{margin:0;font-size:.68em;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:.4em}
+.ws-card h4 .dot{width:.46em;height:.46em;border-radius:50%;background:var(--blue);flex:none}
+.ws-field{background:var(--bg);border:1px solid var(--line);border-radius:.62em;padding:.28em .5em}
+.ws-field .lbl{display:block;font-size:.5em;font-weight:800;color:var(--blue);letter-spacing:.01em;margin-bottom:.06em}
+.ws-field .blank{border-bottom:.1em dashed #C7C7CC;height:.94em}
+.ws-check{display:flex;flex-wrap:wrap;gap:.24em;margin-top:.06em}
+.ws-check span{font-size:.5em;font-weight:700;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:.4em;padding:.24em .48em}
+.ws-check span::before{content:"☐ ";font-weight:800;color:var(--blue)}
+.warn-line{display:flex;align-items:center;gap:.5em;background:var(--red-soft);border:1px solid var(--red-line);border-radius:.78em;padding:.4em .72em;font-size:.58em;color:#B3261E;font-weight:600;line-height:1.4}
+.warn-ic{flex:none;width:1.3em;height:1.3em;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:.76em;display:flex;align-items:center;justify-content:center}
+
+/* ---------- slide 13 connect & prompt ---------- */
+.link-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:.5em;align-items:stretch}
+.link-card{background:var(--card);border:1px solid var(--line);border-radius:1.12em;padding:.58em .7em;display:flex;flex-direction:column;gap:.28em;min-width:0}
+.link-card h4{margin:0;font-size:.66em;font-weight:800;color:var(--blue);letter-spacing:.01em}
+.link-row{display:grid;grid-template-columns:1.55em 1fr auto;gap:.44em;align-items:center;padding:.28em 0;border-top:1px solid var(--line)}
+.link-row:first-of-type{border-top:0}
+.link-ico{width:1.4em;height:1.4em;border-radius:.42em;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.62em;font-weight:800;color:var(--ink)}
+.link-row b{display:block;font-size:.64em;font-weight:800;color:var(--ink);line-height:1.25}
+.link-row small{display:block;font-size:.47em;color:var(--sub);font-weight:500;line-height:1.3}
+.link-ok{font-size:.44em;font-weight:800;color:var(--green);background:var(--green-soft);border:1px solid var(--green-line);border-radius:999px;padding:.26em .56em;white-space:nowrap}
+.link-foot{margin-top:auto;font-size:.5em;color:var(--muted);line-height:1.4;font-weight:500}
+.prompt-card{background:var(--card);border:1px solid var(--line);border-radius:1.12em;padding:.58em .7em;display:flex;flex-direction:column;gap:.28em;min-width:0}
+.prompt-card h4{margin:0;font-size:.66em;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:.4em}
+.prompt-card h4 .dot{width:.42em;height:.42em;border-radius:50%;background:var(--blue);flex:none}
+.prompt-card h4 span{font-size:.82em;color:var(--muted);font-weight:600}
+.px-row{display:grid;grid-template-columns:3.5em 1fr;gap:.45em;align-items:start;background:var(--bg);border-radius:.68em;padding:.36em .52em}
+.px-tool{font-size:.48em;font-weight:800;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:.4em;padding:.26em .3em;text-align:center;white-space:nowrap;margin-top:.16em}
+.px-row p{margin:0;font-size:.58em;line-height:1.44;color:var(--ink);font-weight:600}
+.px-row p b{color:var(--blue);font-weight:800}
+
+/* ---------- slide 14 automation ---------- */
+.auto-grid{display:grid;grid-template-columns:1fr 1fr;gap:.46em;align-items:stretch}
+.auto-col{display:flex;flex-direction:column;gap:.42em;min-width:0}
+.auto-hero{background:var(--ink);color:#fff;border-radius:1.15em;padding:.6em .76em;display:flex;flex-direction:column;gap:.14em;min-width:0}
+.auto-hero .ah-top{display:flex;align-items:baseline;gap:.5em;flex-wrap:wrap}
+.auto-hero .ah-time{font-size:1.52em;font-weight:800;letter-spacing:-.04em;line-height:1;color:#fff}
+.auto-hero .ah-k{font-size:.48em;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.auto-hero h3{margin:.1em 0 0;font-size:.78em;font-weight:800;letter-spacing:-.02em;color:#fff}
+.auto-hero p{margin:.12em 0 0;font-size:.56em;line-height:1.46;color:#D2D2D7;font-weight:500}
+.auto-hero p b{color:#fff;font-weight:800}
+.auto-hero.small{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.auto-hero.small .ah-time{color:var(--blue);font-size:1.15em}
+.auto-hero.small .ah-k{color:var(--muted)}
+.auto-hero.small h3{color:var(--ink)}
+.auto-hero.small p{color:var(--sub)}
+.auto-hero.small p b{color:var(--ink)}
+.auto-card{background:var(--card);border:1px solid var(--line);border-radius:1.12em;padding:.56em .7em;display:flex;flex-direction:column;gap:.26em;min-width:0}
+.auto-card h4{margin:0;font-size:.64em;font-weight:800;color:var(--blue);letter-spacing:.01em}
+.auto-row{display:grid;grid-template-columns:1.5em 1fr;gap:.45em;align-items:start}
+.auto-no{width:1.4em;height:1.4em;border-radius:.48em;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.64em;font-weight:800}
+.auto-row p{margin:0;font-size:.58em;line-height:1.42;color:var(--ink);font-weight:600}
+.auto-row p b{font-weight:800;color:var(--ink)}
+.auto-row p span{display:block;font-size:.9em;color:var(--sub);margin-top:.06em;font-weight:500}
+.auto-field{background:var(--bg);border:1px solid var(--line);border-radius:.64em;padding:.3em .52em}
+.auto-field .lbl{display:block;font-size:.48em;font-weight:800;color:var(--blue);margin-bottom:.06em}
+.auto-field .blank{border-bottom:.1em dashed #C7C7CC;height:.86em}
+
+/* ---------- slide 15 share + practice ---------- */
+.share-grid2{display:grid;grid-template-columns:.95fr 1.05fr;gap:.5em;align-items:stretch}
+.share-card{background:var(--card);border:1px solid var(--line);border-radius:1.12em;padding:.58em .7em;display:flex;flex-direction:column;gap:.3em;min-width:0}
+.share-card h4{margin:0;font-size:.68em;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:.4em}
+.share-card h4 .dot{width:.44em;height:.44em;border-radius:50%;background:var(--blue);flex:none}
+.share-row{background:var(--bg);border-radius:.7em;padding:.4em .54em}
+.share-row b{display:block;font-size:.62em;font-weight:800;color:var(--ink);line-height:1.3}
+.share-row b span{font-size:.86em;font-weight:800;color:var(--blue);margin-right:.35em}
+.share-row p{margin:.06em 0 0;font-size:.54em;line-height:1.42;color:var(--sub);font-weight:500}
+.practice-card{background:var(--card);border:1.5px solid var(--blue-line);border-radius:1.12em;padding:.58em .7em;display:flex;flex-direction:column;gap:.3em;min-width:0}
+.practice-card h4{margin:0;font-size:.68em;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:.4em}
+.practice-card h4 .dot{width:.44em;height:.44em;border-radius:50%;background:var(--blue);flex:none}
+.pr-row{display:grid;grid-template-columns:1.5em 1fr auto;gap:.44em;align-items:start;background:var(--bg);border-radius:.7em;padding:.36em .5em}
+.pr-no{width:1.42em;height:1.42em;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.66em;font-weight:800}
+.pr-row p{margin:0;font-size:.56em;line-height:1.42;color:var(--ink);font-weight:600}
+.pr-row p b{font-weight:800;color:var(--ink)}
+.pr-time{font-size:.46em;font-weight:800;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:.26em .52em;white-space:nowrap;margin-top:.14em}
+
+/* ---------- slide 16 next ---------- */
+.next-wrap{display:grid;grid-template-columns:1fr 1fr;gap:.56em;align-items:stretch}
+.col-h{margin:0 0 .32em;font-size:.8em;font-weight:800;color:var(--ink);letter-spacing:-.015em}
+.done-col{display:flex;flex-direction:column}
+.check-grid{display:grid;grid-template-columns:1fr;gap:.3em}
+.check-item{display:flex;align-items:flex-start;gap:.5em;background:var(--card);border:1px solid var(--line);border-radius:.78em;padding:.4em .58em}
+.check-item .box{flex:none;width:1.12em;height:1.12em;border-radius:.32em;border:.12em solid var(--blue);background:#fff;margin-top:.12em}
+.check-item p{margin:0;font-size:.63em;line-height:1.4;color:var(--ink);font-weight:600}
+.check-item b{color:var(--ink);font-weight:800}
+.next-card{
+  background:linear-gradient(160deg,#1D1D1F 0%,#000 110%);
+  color:#fff;border-radius:1.15em;padding:.66em .82em;display:flex;flex-direction:column;gap:.28em;
+  box-shadow:0 .5em 1.4em rgba(0,0,0,.2);
+}
+.next-badge{align-self:flex-start;font-size:.5em;font-weight:800;letter-spacing:.03em;background:var(--blue);color:#fff;border-radius:999px;padding:.3em .76em}
+.next-card h3{margin:.04em 0;font-size:.82em;font-weight:800;letter-spacing:-.02em;line-height:1.32;color:#fff}
+.next-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.2em}
+.next-card li{font-size:.62em;line-height:1.42;display:flex;gap:.4em;align-items:baseline;color:#E8E8ED}
+.next-card li::before{content:"›";color:#66B2FF;font-weight:800}
+.next-prep{margin-top:auto;font-size:.55em;background:rgba(0,113,227,.22);border:1px solid rgba(102,178,255,.3);border-radius:.6em;padding:.38em .58em;color:#D6E9FF;line-height:1.42}
+.next-prep b{color:#66B2FF;margin-right:.35em}
+.homework{margin-top:.4em;display:flex;align-items:flex-start;gap:.5em;background:var(--blue-soft);border:1.5px dashed var(--blue);border-radius:.86em;padding:.46em .62em}
+.homework .hw-ic{flex:none;width:1.6em;height:1.6em;border-radius:.5em;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.66em;line-height:1;margin-top:.06em;font-weight:800}
+.homework p{margin:0;font-size:.6em;line-height:1.44;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.homework p b{color:var(--blue-d);font-weight:800}
+.homework .hw-tag{display:block;font-size:.82em;font-weight:800;color:var(--blue);letter-spacing:.03em;margin-bottom:.1em}
+
+/* ---------- slide 17 end ---------- */
+.s-end{
+  background:
+    radial-gradient(48em 30em at 88% 10%, rgba(0,113,227,.5) 0%, rgba(0,113,227,.1) 44%, rgba(0,0,0,0) 72%),
+    linear-gradient(150deg,#1D1D1F 0%,#0A0A0A 58%,#000 100%);
+  color:#fff;
+}
+.s-end .s-brand{color:rgba(255,255,255,.78)}
+.end-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:.6em}
+.end-left{display:flex;flex-direction:column;align-items:flex-start}
+.end-quote{margin:.42em 0 .62em;font-size:1.5em;line-height:1.34;font-weight:800;letter-spacing:-.04em;color:#fff}
+.end-quote em{font-style:normal;color:#66B2FF}
+.end-points{display:flex;flex-wrap:wrap;gap:.34em;margin-bottom:.76em}
+.end-points span{font-size:.58em;font-weight:600;color:#E8E8ED;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:.36em .8em}
+.end-by{display:flex;align-items:baseline;gap:.7em;flex-wrap:wrap}
+.end-by b{font-size:.9em;font-weight:800;color:#fff}
+.end-by span{font-size:.62em;color:#A1A1A6;font-weight:500}
+.end-right{display:flex;justify-content:center;align-items:center}
+.end-card{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:1.15em;padding:.8em .84em}
+.end-card-cap{font-size:.5em;font-weight:800;letter-spacing:.1em;color:#66B2FF;margin-bottom:.42em}
+.end-chat{display:flex;align-items:center;gap:.38em;background:#fff;border-radius:999px;padding:.32em .32em .32em .78em;font-size:.66em}
+.ec-ic{width:1.12em;height:1.12em;flex:none;border-radius:.36em;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.72em;font-weight:800}
+.end-chat .ec-text{flex:1;font-weight:800;color:var(--ink);font-size:.76em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.end-chat .ec-btn{background:var(--blue);color:#fff;border-radius:999px;padding:.36em .78em;font-weight:800;font-size:.76em;white-space:nowrap}
+.end-card-foot{margin-top:.46em;font-size:.54em;color:#D2D2D7;line-height:1.5}
+.end-card-foot b{color:#66B2FF;font-weight:800}
+
+/* ---------- HUD ---------- */
+.progress{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),#66B2FF);z-index:70;transition:width .25s ease}
+.hud{
+  position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;
+  display:flex;align-items:center;gap:5px;
+  background:rgba(29,29,31,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:999px;padding:6px 8px;color:#fff;font-size:13px;
+  box-shadow:0 10px 30px rgba(0,0,0,.28);
+  white-space:nowrap;
+}
+.hud button{
+  border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;
+  padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;
+  display:inline-flex;align-items:center;gap:5px;line-height:1;
+  transition:background .15s ease;
+}
+.hud button:hover{background:rgba(255,255,255,.22)}
+.hud button:focus-visible{outline:2px solid #66B2FF;outline-offset:2px}
+.hud button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.hud .count{min-width:54px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.03em;opacity:.95}
+.hud svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* notes */
+.notes{
+  position:fixed;left:50%;bottom:66px;transform:translateX(-50%);z-index:65;
+  width:min(860px,calc(100vw - 24px));
+  background:rgba(20,20,22,.96);color:#F5F5F7;border:1px solid rgba(102,178,255,.28);
+  border-radius:16px;padding:12px 16px 13px;font-size:14px;line-height:1.5;
+  box-shadow:0 14px 40px rgba(0,0,0,.42);
+}
+.notes[hidden]{display:none}
+.notes .n-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;letter-spacing:.08em;color:#66B2FF;margin-bottom:4px}
+.notes p{margin:0}
+.notes .n-body{white-space:pre-line}
+
+/* ---------- reflow (mobile portrait) ---------- */
+body.reflow{background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+body.reflow #viewport{position:static;display:block;padding:0 0 66px}
+body.reflow #stage{width:100%;height:auto;transform:none!important}
+body.reflow .slide{
+  position:relative;width:100%;height:auto;min-height:calc(100vh - 66px);
+  border-radius:0;box-shadow:none;overflow:visible;
+  font-size:clamp(15px,4.25vw,20px);
+  padding:1.42em 1.05em 1.4em;
+}
+body.reflow .s-title{font-size:1.36em}
+body.reflow .s-sub{font-size:.74em}
+body.reflow .s-body{justify-content:flex-start}
+body.reflow .cover-grid,body.reflow .split2,body.reflow .iso-grid,body.reflow .mcp-flow,
+body.reflow .why-grid,body.reflow .g-grid,body.reflow .safe-grid,body.reflow .vb-grid,
+body.reflow .real-grid,body.reflow .demo-grid,body.reflow .link-grid,body.reflow .auto-grid,
+body.reflow .share-grid2,body.reflow .next-wrap,body.reflow .tt-row3,body.reflow .s-end .end-grid,
+body.reflow .mof-grid,body.reflow .limit-grid,body.reflow .line-split,body.reflow .g-right{
+  grid-template-columns:1fr;
+}
+body.reflow .cover-right{order:-1;margin:.2em 0 .9em}
+body.reflow .cover-bento{max-width:100%}
+body.reflow .cover-title{font-size:1.86em}
+body.reflow .cover-meta{gap:.75em;flex-direction:column}
+body.reflow .timeline{flex-direction:column}
+body.reflow .tl,body.reflow .tl.break{flex:auto!important;padding:.5em .6em}
+body.reflow .mk-card{grid-template-columns:1.75em minmax(0,1fr);grid-template-areas:"no quote" ". result";align-items:start;gap:.4em .5em}
+body.reflow .mk-arrow{display:none}
+body.reflow .mf-link{display:none}
+body.reflow .mf-tools{grid-template-columns:1fr 1fr}
+body.reflow .iso-blind{grid-template-columns:1fr}
+body.reflow .auto-col{gap:.4em}
+body.reflow .notes{bottom:58px;font-size:13px}
+body.reflow .hud{bottom:8px;font-size:12px;padding:5px 6px;gap:3px;max-width:calc(100vw - 12px)}
+body.reflow .hud button{padding:7px 9px;font-size:12px}
+
+@media (max-width:760px){
+  .hud .lbl-long{display:none}
+  .hud .count{min-width:44px}
+}
+@media (max-width:400px){
+  .hud button{padding:7px 8px;font-size:11.5px}
+  .hud button .lbl{display:none}
+  .hud .lbl-long{display:none}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  html,body{overflow:visible!important;height:auto!important;background:#fff!important}
+  .hud,.notes,.progress{display:none!important}
+  #viewport{position:static!important;display:block!important;padding:0!important}
+  #stage{width:auto!important;height:auto!important;transform:none!important}
+  .slide,body.reflow .slide{
+    display:flex!important;position:relative!important;
+    width:1280px!important;height:720px!important;min-height:0!important;
+    border-radius:0!important;box-shadow:none!important;overflow:hidden!important;
+    font-size:22px!important;padding:1.42em 2.25em 1.08em!important;
+    break-after:page;page-break-after:always;zoom:.8;
+  }
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+</style>
+</head>
+<body>
+
+<main id="viewport" aria-label="AI 실무 적용 워크숍 5회차 슬라이드">
+<div id="stage">
+
+<!-- ============ 1. 표지 ============ -->
+<section class="slide s-cover active" data-notes="5회차를 엽니다. 오늘은 4회차 숙제로 기획해 온 내 불편함 1가지를 바이브코딩과 MCP로 직접 해결해 봅니다. MCP가 무엇이고 왜 필요한지, 구글 연동도 사실 MCP 원리라는 점을 짚습니다.">
+  <div class="s-top">
+    <div class="s-brand">
+      <img src="assets/pini.webp" alt="" aria-hidden="true">
+      <span>거제대학교 앵커사업단 · GEOJE UNIVERSITY</span>
+    </div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="cover-grid">
+    <div class="cover-left">
+      <span class="cover-badge">AI 실무 적용 6회차 워크숍 · 5회차</span>
+      <h1 class="cover-title">내 불편함을,<br><span><em>바이브코딩</em>과 <em>MCP</em>로<br>해결하기</span></h1>
+      <p class="cover-sub">AI가 내 메일·일정·문서를 읽고, 말로 만든 도구로 내 손에 맞게.<br>오늘 <b>내 불편함 1건</b>을 <b>내 업무 도구</b>로 바꿉니다.</p>
+      <div class="cover-chips" aria-hidden="true">
+        <span>#4회차_숙제_해결</span>
+        <span>#바이브코딩</span>
+        <span>#MCP</span>
+        <span>#구글도_사실_MCP</span>
+      </div>
+      <div class="cover-meta">
+        <div class="cm"><small>과정</small><b>3시간 · 180분</b><span>1교시 50 · 휴식 10 · 2교시 60 · 휴식 10 · 3교시 50</span></div>
+        <div class="cm"><small>강사</small><b>앵커사업단 옥영희</b><span>대상 · 직장 동료</span></div>
+      </div>
+    </div>
+    <div class="cover-right">
+      <div class="cover-bento" aria-hidden="true">
+        <div class="cb-dark">
+          <span class="cb-cap">TODAY'S KEYWORD</span>
+          <div class="cb-mcp">MCP</div>
+          <div class="cb-line">Model Context Protocol</div>
+          <div class="cb-desc">AI와 내 도구를 잇는 <b>표준 USB-C 단자</b></div>
+          <div class="cb-ports"><span>Gmail</span><span>캘린더</span><span>드라이브</span><span>노션</span></div>
+        </div>
+        <div class="cb-row">
+          <div class="cb-mini"><span class="cb-mini-k">바이브코딩</span><b>말로 만드는<br>내 업무 도구</b></div>
+          <div class="cb-mini blue"><span class="cb-mini-k">매일 07:19</span><b>시키지 않아도<br>도는 자동화</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. 오늘의 3시간 ============ -->
+<section class="slide" data-notes="오늘은 4회차 숙제를 열고 MCP를 이해한 뒤, 2교시에 직접 만들고 3교시에 반복 업무 자동화로 넓힙니다. 준비물은 4회차 숙제와 내 구글 계정입니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">진행 안내</div>
+    <h2 class="s-title">오늘의 3시간 — <span class="hl">불편함 1건</span>을 내 업무 도구로 바꿉니다</h2>
+    <p class="s-sub">개념은 짧게, 손은 오래 움직입니다. 2교시에 하나 만들고, 3교시에 반복 업무로 넓힙니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="target-strip"><span class="tg">대상 · 직장 동료</span><span>준비물 — 4회차 숙제(내 불편함 1가지 기획) · 내 구글 계정 · 노션(있으면)</span></div>
+    <div class="timeline">
+      <div class="tl lesson" style="flex:50"><b>1교시 · 50분</b><span>개념</span><em>4회차 숙제 점검 &amp; MCP는 무엇·왜 필요한가</em></div>
+      <div class="tl break"><b>휴식</b><span>10분</span></div>
+      <div class="tl lesson blue" style="flex:60"><b>2교시 · 60분</b><span>시연 · 따라하기</span><em>바이브코딩으로 내 불편함 1건 &amp; 구글·노션 연결</em></div>
+      <div class="tl break"><b>휴식</b><span>10분</span></div>
+      <div class="tl lesson" style="flex:50"><b>3교시 · 50분</b><span>실전 적용 · 피드백</span><em>반복 업무 자동화 설계 &amp; 6회차 발표 준비</em></div>
+    </div>
+    <div class="tt-row3">
+      <div class="tt-card">
+        <div class="tt-head"><span class="tt-badge">1교시</span><h3>개념 — 4회차 숙제 &amp; MCP</h3></div>
+        <ul>
+          <li>4회차 숙제 열기 — 내 불편함 1가지, 두 갈래로 나누기</li>
+          <li>MCP란? 고립된 AI에서 표준 USB-C 단자로</li>
+          <li>구글·노션 연동도 사실 MCP 원리 · 안전장치</li>
+        </ul>
+      </div>
+      <div class="tt-card">
+        <div class="tt-head"><span class="tt-badge">2교시</span><h3>시연 · 따라하기 — 말로 만들기</h3></div>
+        <ul>
+          <li>바이브코딩 4단계 · 옥영희 님이 만든 실제 사례</li>
+          <li>내 불편함 1건 직접 만들기 → 눌러 보고 피드백</li>
+          <li>구글(메일·캘린더·드라이브)·노션 도구 연결</li>
+        </ul>
+      </div>
+      <div class="tt-card">
+        <div class="tt-head"><span class="tt-badge">3교시</span><h3>실전 적용 · 피드백 — 반복 자동화</h3></div>
+        <ul>
+          <li>시키지 않아도 도는 구조 — 07:19 아침 브리핑·요강 감시</li>
+          <li>내 반복 업무 1건 자동화 설계 · 기준 문서 공유</li>
+          <li>6회차 3분 발표 준비 &amp; 나만의 AI 규칙서</li>
+        </ul>
+      </div>
+    </div>
+    <div class="roadmap">
+      <span class="rm-cap">6회차 로드맵</span>
+      <span class="rm">01 불편함 찾기</span><span class="rm-arrow">›</span>
+      <span class="rm">02 개인비서</span><span class="rm-arrow">›</span>
+      <span class="rm">03 스킬 만들기</span><span class="rm-arrow">›</span>
+      <span class="rm">04 실무 적용 &amp; 명령법</span><span class="rm-arrow">›</span>
+      <span class="rm now">05 바이브코딩 · MCP</span><span class="rm-arrow">›</span>
+      <span class="rm">06 AI 규칙서</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. 제작 과정 공개 1/2 ============ -->
+<section class="slide" data-notes="이 슬라이드도 AI가 만들었습니다. 4회차에 숙제와 5회차 방향을 한 줄로 주고, 다음에 '시작해' 한 마디를 했을 뿐입니다. 실제로 입력한 문장을 다듬지 않고 그대로 보여 줍니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">제작 과정 공개 · 실제 입력 그대로</div>
+    <h2 class="s-title">이 슬라이드도 AI로 만들었습니다 — <span class="hl">두 마디</span>에서 시작했습니다</h2>
+    <p class="s-sub">긴 명령이 아니었습니다. 불편함과 물음 하나를 던지고, “시작해” 한 마디로 만들었습니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="mk-list">
+      <div class="mk-card">
+        <span class="mk-no">1</span>
+        <div class="mk-quote"><div class="say">옥영희 님이 실제로 입력</div><p>반영해주고. 4회차 숙제로 불편한걸 어떻개 해결해볼까. 기획해오기 할까 그래서 5회차에서 바이브코딩등으로 해결해보기. +mcp설명해주고 이게 왜 필요한지. (구글도 사실 mcp잖아)</p></div>
+        <div class="mk-arrow"><span class="arr">→</span></div>
+        <div class="mk-result"><b>4회차 마무리 슬라이드 — 숙제·5회차 예고 반영</b><span>내 불편함 1가지 기획하기 · 5회차 예고 카드에 바이브코딩·MCP 연결</span></div>
+      </div>
+      <div class="mk-card">
+        <span class="mk-no">2</span>
+        <div class="mk-quote"><div class="say">다음 한 마디</div><p>시작해</p></div>
+        <div class="mk-arrow"><span class="arr">→</span></div>
+        <div class="mk-result"><b>이 웹 슬라이드 17장</b><span>Apple 스타일 · GitHub Pages 배포 · 데스크톱·모바일 시각 검수까지</span></div>
+      </div>
+    </div>
+    <p class="make-note">* 화면에 보이는 문장은 옥영희 님이 실제로 입력한 말을 다듬지 않고 그대로 옮겼습니다.</p>
+  </div>
+</section>
+
+<!-- ============ 4. 제작 과정 2/2 ============ -->
+<section class="slide" data-notes="제작 과정에서 배운 세 가지입니다. 불편함을 그대로 말하고, 왜 필요한지 같이 물으면 설명이 붙고, '시작해' 한 마디로 스타일과 장수까지 정해 주면 결과물 한 벌이 끝까지 갑니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">제작 과정에서 배운 것</div>
+    <h2 class="s-title">불편함 한 줄이 <span class="hl">강의 한 회차</span>가 됐습니다</h2>
+    <p class="s-sub">“불편한걸 어떻게 해결해볼까” + “왜 필요한지” + “시작해” — 세 마디면 충분했습니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="mof-grid">
+      <div class="change-card">
+        <div class="change-block before">
+          <div class="cb-label">명령 전 · “5회차 만들어줘”만 던졌다면</div>
+          <b>무엇을, 왜, 어떻게 가르칠지 내가 다 정해야</b>
+          <span>주제·순서·설명·실습을 하나씩 물어봐야 하고, 결과도 여러 번 고쳐야 합니다.</span>
+        </div>
+        <div class="change-arrow">↓</div>
+        <div class="change-block after">
+          <div class="cb-label">명령 후 · 불편함과 질문을 함께 던짐</div>
+          <b>숙제 반영 → 개념 설명 → 실습 → 예고까지 한 줄로</b>
+          <span>4회차 숙제와 연결하고, MCP를 “왜 필요한지”까지 설명하는 회차가 됐습니다.</span>
+        </div>
+        <div class="formula-line">불편함 + 왜 필요한지 + 시작해 = <span>5회차 한 벌</span></div>
+      </div>
+      <div class="lesson-card">
+        <h4>여기서 배울 세 가지</h4>
+        <div class="lesson-row">
+          <span class="lesson-no">1</span>
+          <p><b>불편함을 그대로 말합니다.</b><span>거창한 기획서 말고 “이게 불편해요” 한 줄부터. 숙제도 강의도 거기서 나옵니다.</span></p>
+        </div>
+        <div class="lesson-row">
+          <span class="lesson-no">2</span>
+          <p><b>“왜 필요한지”를 같이 물으면 설명이 생깁니다.</b><span>“MCP 설명해 주고 이게 왜 필요한지” → 도해 3장이 됐습니다.</span></p>
+        </div>
+        <div class="lesson-row">
+          <span class="lesson-no">3</span>
+          <p><b>“시작해” 한 마디면 끝까지 갑니다.</b><span>스타일(Apple)과 장수까지 주면 배포·검수까지 이어집니다.</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="banner blue"><span>이 슬라이드도 AI가 만들었습니다 — 오늘은 여러분의 <span class="hl">불편함</span>이 재료입니다.</span></div>
+  </div>
+</section>
+
+<!-- ============ 5. 4회차 숙제 열기 ============ -->
+<section class="slide" data-notes="4회차 숙제를 엽니다. 각자 기획해 온 불편함 1가지를 두 축으로 가릅니다. 도구나 화면이 필요하면 바이브코딩, 내 메일·캘린더·파일을 읽어야 하면 MCP 연결입니다. 둘 다면 MCP로 읽고 바이브코딩으로 만들면 됩니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">1교시 · 4회차 숙제 점검</div>
+    <h2 class="s-title">4회차 숙제 — 내 불편함 1가지, <span class="hl">두 갈래</span>로 나눕니다</h2>
+    <p class="s-sub">기획해 온 불편함이 어느 쪽인지 먼저 가릅니다. 도구가 필요하면 바이브코딩, 내 자료를 읽어야 하면 MCP 연결.</p>
+  </div>
+  <div class="s-body">
+    <div class="hw-banner">
+      <span class="hw-tag">4회차 숙제</span>
+      <p>내가 겪는 불편함 1가지를 어떻게 해결할지 기획해 오기 <span>— 오늘 이 한 줄을 도구로 바꿉니다.</span></p>
+    </div>
+    <div class="split2">
+      <div class="axis-card">
+        <span class="axis-tag">① 도구 · 화면이 필요하면</span>
+        <div class="axis-head"><span class="axis-title">바이브코딩</span><span class="axis-en">VIBE CODING</span></div>
+        <p class="axis-desc">말로 화면과 기능을 만들어 <b>내 손에 맞는 도구</b>로. 엑셀에 없는 계산·화면·체크리스트를 내 업무 모양 그대로.</p>
+        <div class="axis-chips"><span class="chip">재고 계산기</span><span class="chip">견적 비교표</span><span class="chip">할 일 체크 화면</span><span class="chip">명단 정리 도구</span></div>
+        <div class="axis-eg"><b>예 ·</b> 매주 엑셀로 다시 만드는 명단 표 → 버튼 한 번으로 뽑는 도구</div>
+      </div>
+      <div class="axis-card dark">
+        <span class="axis-tag">② 내 메일 · 캘린더 · 파일을 읽어야 하면</span>
+        <div class="axis-head"><span class="axis-title">MCP 연결</span><span class="axis-en">MODEL CONTEXT PROTOCOL</span></div>
+        <p class="axis-desc">AI가 내 메일·일정·드라이브·노션을 <b>직접 읽고</b> 요약·표·초안을 만듭니다. 복붙하지 않습니다.</p>
+        <div class="axis-chips"><span class="chip">오늘 메일 요약</span><span class="chip">캘린더 빈 시간</span><span class="chip">드라이브 문서 찾기</span><span class="chip">노션 회의록 정리</span></div>
+        <div class="axis-eg"><b>예 ·</b> 어제 온 공문 메일 찾아 5줄 요약 → 회신 초안까지</div>
+      </div>
+    </div>
+    <div class="banner"><span class="arrow">→</span><span>둘 다 필요하면? <span class="hl">MCP로 읽고(자료) → 바이브코딩으로 만듭니다(도구).</span></span></div>
+  </div>
+</section>
+
+<!-- ============ 6. AI는 왜 내 업무를 못 보나 ============ -->
+<section class="slide" data-notes="MCP가 왜 필요한지부터 짚습니다. 질문에 답하는 AI는 내 메일·캘린더·드라이브·노션 밖에 혼자 떠 있어서, 지금까지는 내가 매번 복사하고 붙여넣어야 했습니다. 그 복붙의 한계 네 가지를 보여 줍니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">1교시 · MCP가 무엇이고 왜 필요한가 ①</div>
+    <h2 class="s-title">AI는 똑똑하지만, <span class="hl">내 업무는 못 봅니다</span></h2>
+    <p class="s-sub">질문에 답하는 AI는 내 메일·캘린더·드라이브·노션 밖에 혼자 떠 있습니다. 그래서 매번 복사·붙여넣기.</p>
+  </div>
+  <div class="s-body">
+    <div class="iso-grid">
+      <div class="iso-card">
+        <span class="iso-cap">지금까지의 방식 — 고립된 모델</span>
+        <div class="iso-core"><b>AI 모델</b><small>혼자 떠 있습니다</small></div>
+        <div class="iso-blind">
+          <span>내 메일 <i>✕</i></span>
+          <span>내 캘린더 <i>✕</i></span>
+          <span>내 드라이브 <i>✕</i></span>
+          <span>노션 페이지 <i>✕</i></span>
+          <span>회사 파일 <i>✕</i></span>
+          <span>업무 기준 문서 <i>✕</i></span>
+        </div>
+        <div class="iso-copy">그래서 내가 매번 <b>복사 → 붙여넣기</b></div>
+      </div>
+      <div class="limit-grid">
+        <div class="limit-card">
+          <span class="limit-k">한계 01</span>
+          <b>시간이 듭니다</b>
+          <p>찾고, 열고, 복사하고, 붙이는 일을 매번 반복합니다.</p>
+        </div>
+        <div class="limit-card">
+          <span class="limit-k">한계 02</span>
+          <b>사본은 어긋납니다</b>
+          <p>붙인 자료는 원본이 바뀌어도 그대로 — 금방 낡습니다.</p>
+        </div>
+        <div class="limit-card">
+          <span class="limit-k">한계 03</span>
+          <b>고르기 어렵습니다</b>
+          <p>메일·파일 중 필요한 부분만 골라 붙이기 어렵습니다.</p>
+        </div>
+        <div class="limit-card">
+          <span class="limit-k">한계 04</span>
+          <b>개인정보 실수</b>
+          <p>회사·개인 정보를 그대로 넣기 쉬워, 가리는 일도 내 몫입니다.</p>
+        </div>
+      </div>
+    </div>
+    <div class="banner"><span class="arrow">→</span><span>AI를 내 업무로 데려오는 <span class="hl">표준 단자</span>가 필요합니다.</span></div>
+  </div>
+</section>
+
+<!-- ============ 7. MCP = 표준 USB-C 단자 ============ -->
+<section class="slide" data-notes="MCP를 쉬운 말로 설명합니다. AI와 도구를 잇는 표준 USB-C 단자입니다. Model Context Protocol, 도구마다 따로 배선하지 않고 하나의 표준 단자로 꽂아 씁니다. 하나의 표준·꽂으면 연결·도구가 늘어도 같은 방식 세 가지가 핵심입니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">1교시 · MCP가 무엇이고 왜 필요한가 ②</div>
+    <h2 class="s-title">MCP — AI와 도구를 잇는 <span class="hl">표준 USB-C 단자</span></h2>
+    <p class="s-sub">Model Context Protocol. 도구마다 따로 배선하지 않고, 하나의 표준 단자로 꽂아 씁니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="mcp-flow">
+      <div class="mf-box">
+        <span class="mf-k">AI 모델</span>
+        <b>내 비서</b>
+        <small>읽고 · 요약하고 · 초안</small>
+      </div>
+      <div class="mf-link" aria-hidden="true"><i></i><span>↔</span><i></i></div>
+      <div class="mf-hub">
+        <span class="mf-k">표준 단자 · USB-C</span>
+        <b>MCP</b>
+        <small>Model Context Protocol</small>
+      </div>
+      <div class="mf-link" aria-hidden="true"><i></i><span>↔</span><i></i></div>
+      <div class="mf-tools">
+        <div class="mf-tool"><b>Gmail</b><span>메일</span></div>
+        <div class="mf-tool"><b>캘린더</b><span>일정</span></div>
+        <div class="mf-tool"><b>드라이브</b><span>문서</span></div>
+        <div class="mf-tool"><b>노션</b><span>페이지</span></div>
+      </div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="wno">POINT 01 · 하나의 표준</span>
+        <b>도구가 늘어도 같은 방식</b>
+        <p>메일이든 문서든 노션이든, 도구마다 다른 연결법을 배우지 않습니다.</p>
+      </div>
+      <div class="why-card">
+        <span class="wno">POINT 02 · 꽂으면 연결</span>
+        <b>매번 복붙하지 않습니다</b>
+        <p>한 번 꽂아 두면 AI가 내 자료를 직접 읽고 답합니다.</p>
+      </div>
+      <div class="why-card">
+        <span class="wno">POINT 03 · 바꿔 꽂아도</span>
+        <b>다른 AI·도구도 그대로</b>
+        <p>표준 단자 하나라, 내가 쓰는 AI를 바꿔도 연결은 그대로 이어집니다.</p>
+      </div>
+    </div>
+    <div class="banner white"><span>USB-C가 기기마다 달랐던 충전기를 하나로 모았듯 — <span class="hl">MCP는 AI와 도구의 연결을 하나로 모읍니다.</span></span></div>
+  </div>
+</section>
+
+<!-- ============ 8. 구글 연동도 사실 MCP다 ============ -->
+<section class="slide" data-notes="핵심 메시지입니다. 우리가 1~4회차에 이미 연결한 구글(Gmail·캘린더·드라이브)과 노션도 사실 MCP 원리입니다. 이미 내 업무 데이터에 단자가 꽂혀 있는 것이고, 복붙 없이 최신 원본을 읽고, 새 도구도 같은 단자로 이어 붙일 수 있다는 점을 짚어 줍니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">1교시 · MCP가 무엇이고 왜 필요한가 ③</div>
+    <h2 class="s-title">우리가 앞서 연결한 <span class="hl">구글·노션</span>도 — 사실 MCP 원리입니다</h2>
+    <p class="s-sub">1~4회차에 연결한 구글 계정과 노션이 바로 그 단자입니다. 이미 내 업무 데이터에 꽂혀 있습니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="g-grid">
+      <div class="g-card">
+        <div class="g-head"><span>이미 꽂혀 있는 내 도구</span><span class="g-ok">MCP 단자 연결됨</span></div>
+        <div class="g-row">
+          <span class="g-ico">G</span>
+          <div><b>Gmail · 메일</b><small>메일 읽기 · 요약 · 회신 초안</small></div>
+          <span class="g-end">연결됨</span>
+        </div>
+        <div class="g-row">
+          <span class="g-ico">C</span>
+          <div><b>구글 캘린더</b><small>일정 읽기 · 빈 시간 찾기 · 일정 등록</small></div>
+          <span class="g-end">연결됨</span>
+        </div>
+        <div class="g-row">
+          <span class="g-ico">D</span>
+          <div><b>구글 드라이브</b><small>문서 찾기 · 읽고 정리 · 기준 문서 공유</small></div>
+          <span class="g-end">연결됨</span>
+        </div>
+        <div class="g-row">
+          <span class="g-ico">N</span>
+          <div><b>노션</b><small>페이지 읽기 · 회의록 · 정리해 넣기</small></div>
+          <span class="g-end">연결됨</span>
+        </div>
+        <div class="g-note">* 1~3회차에 연결한 계정 그대로입니다. 오늘은 새로 연결하지 않고, 꺼내 쓰는 연습을 합니다.</div>
+      </div>
+      <div class="g-right">
+        <div class="g-why">
+          <h4>왜 필요한지 — 한눈에 세 가지</h4>
+          <div class="g-why-row"><span class="g-why-no">1</span><p><b>복붙 없이</b> — 내 메일·일정·문서에서 바로 답합니다</p></div>
+          <div class="g-why-row"><span class="g-why-no">2</span><p><b>늘 최신</b> — 원본을 읽으니 사본처럼 어긋나지 않습니다</p></div>
+          <div class="g-why-row"><span class="g-why-no">3</span><p><b>확장</b> — 새 도구도 같은 단자로 꽂으면 됩니다</p></div>
+        </div>
+        <div class="g-quote">구글 연동도, 노션 연동도 — 사실 MCP 원리입니다.
+          <small>MCP = Model Context Protocol · AI가 내 도구를 읽는 표준 약속</small></div>
+      </div>
+    </div>
+    <div class="banner"><span>MCP는 새로 배우는 기술이 아니라 — <span class="hl">이미 우리가 쓰고 있던 원리</span>입니다.</span></div>
+  </div>
+</section>
+
+<!-- ============ 9. 안전장치 ============ -->
+<section class="slide" data-notes="MCP는 강력한 만큼 선을 먼저 긋습니다. 필요한 폴더만 열고, 읽기·초안은 자동으로 맡기되 발송·삭제·결제는 내가 승인합니다. 실제 권한 설정도 '되돌리기 힘든 일만 허락 받기'로 해 두었습니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">1교시 · 안전장치</div>
+    <h2 class="s-title">편한 것과 위험한 것 사이에 — <span class="hl">선을 긋습니다</span></h2>
+    <p class="s-sub">MCP는 강력한 만큼, 무엇을 열고 무엇을 승인할지 먼저 정합니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="safe-grid">
+      <div class="safe-card">
+        <div class="safe-top"><span class="safe-no">1</span><span class="safe-k">OPEN</span></div>
+        <h3>필요한 폴더만 열기</h3>
+        <p>내 업무 폴더만, <b>개인정보 없는 폴더만</b> 연동합니다. 개인 폴더·민감자료는 열지 않습니다.</p>
+      </div>
+      <div class="safe-card">
+        <div class="safe-top"><span class="safe-no">2</span><span class="safe-k">AUTO</span></div>
+        <h3>읽기 · 초안은 자동</h3>
+        <p>요약·정리·표·초안은 AI가 먼저 해도 됩니다. <b>내가 보고 판단할 것</b>이니까요.</p>
+      </div>
+      <div class="safe-card">
+        <div class="safe-top"><span class="safe-no">3</span><span class="safe-k">APPROVE</span></div>
+        <h3>발송 · 삭제는 승인</h3>
+        <p>메일 발송·파일 삭제·결제·예약은 <b>내가 확인하고 누릅니다.</b> 되돌리기 힘든 일은 허락을 먼저 받습니다.</p>
+      </div>
+    </div>
+    <div class="line-split">
+      <div class="ls-card allow">
+        <span class="ls-title">AI에게 맡겨도 되는 것 — 읽고 초안까지</span>
+        <div class="ls-chips"><span class="chip">자료 읽기</span><span class="chip">요약</span><span class="chip">표 만들기</span><span class="chip">초안 쓰기</span><span class="chip">후보 찾기</span></div>
+      </div>
+      <div class="ls-card approve">
+        <span class="ls-title">내 승인이 필요한 것 — 되돌리기 힘든 일</span>
+        <div class="ls-chips"><span class="chip">메일·메시지 발송</span><span class="chip">파일 삭제</span><span class="chip">결제·예약</span><span class="chip">권한 변경</span></div>
+      </div>
+    </div>
+    <div class="banner blue"><span>권한 설정 한 줄 — <span class="hl">“되돌리기 힘든 일만 허락 받기”</span></span></div>
+  </div>
+</section>
+
+<!-- ============ 10. 바이브코딩 4단계 ============ -->
+<section class="slide" data-notes="2교시로 넘어갑니다. 바이브코딩은 코딩 없이 말로 화면과 기능을 만드는 것입니다. 불편함 정의, 화면·규칙 말하기, 직접 눌러보며 피드백, 업무에 쓰기 네 단계를 실제 문장 예시와 함께 보여 줍니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">2교시 · 시연·따라하기 ① 바이브코딩</div>
+    <h2 class="s-title">코딩 없이, <span class="hl">말로</span> 화면과 기능을 만듭니다</h2>
+    <p class="s-sub">불편함 정의 → 화면·규칙 말하기 → 직접 눌러보며 피드백 → 업무에 쓰기. 네 단계면 끝납니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="vb-grid">
+      <div class="vb-card">
+        <div class="vb-head"><span class="vb-no">1</span><h3>불편함 정의</h3><span>누가 · 무엇을 · 언제</span></div>
+        <div class="vb-quote">매주 월요일 명단 표를 엑셀에서 손으로 다시 만들어요. 이름·부서·기한이 들어가게 해 줘.</div>
+        <p class="vb-desc"><b>한 줄로</b> — 무엇이 귀찮은지, 누가 언제 얼마나 자주 하는지 적습니다.</p>
+      </div>
+      <div class="vb-card">
+        <div class="vb-head"><span class="vb-no">2</span><h3>화면 · 규칙 말하기</h3><span>보이는 것 · 움직이는 것</span></div>
+        <div class="vb-quote">위에 제목, 아래 표, 오른쪽에 ‘복사’ 버튼. 지난주 자료는 불러오게 해 줘.</div>
+        <p class="vb-desc"><b>화면에 무엇이 있고</b> 어떤 규칙으로 움직일지 말합니다. 기준은 숫자로 줍니다.</p>
+      </div>
+      <div class="vb-card">
+        <div class="vb-head"><span class="vb-no">3</span><h3>직접 눌러보며 피드백</h3><span>한 번에 하나씩</span></div>
+        <div class="vb-quote">합계가 틀렸어요. ‘기한 지난 것’은 빨갛게 보여 주세요. 나머지는 그대로 두세요.</div>
+        <p class="vb-desc"><b>첫 결과는 초안</b> — 눌러 보고, 틀린 곳을 짚어 한 번에 하나씩 고칩니다.</p>
+      </div>
+      <div class="vb-card">
+        <div class="vb-head"><span class="vb-no">4</span><h3>업무에 쓰기</h3><span>내 자료로 · 매주</span></div>
+        <div class="vb-quote">내 자료를 넣고, 이번 주부터 매주 월요일 아침에 열어서 써요. 안 맞으면 다시 말할게요.</div>
+        <p class="vb-desc"><b>매일 쓰는 도구</b>가 되면 완성입니다. 안 맞는 곳은 쓰면서 또 말로 고칩니다.</p>
+      </div>
+    </div>
+    <div class="banner"><span>바이브코딩은 “잘 만드는 법”보다 <span class="hl">“눌러 보고 말로 고치는 법”</span>이 먼저입니다.</span></div>
+  </div>
+</section>
+
+<!-- ============ 11. 실제 사례 ============ -->
+<section class="slide" data-notes="옥영희 님이 직접 만든 실제 사례입니다. 업무 대시보드, 나란히 가계부, 잠언베이글 ERP, 공문서 빌더, Know Jesus·거제올거제 미니앱, 그리고 지금 보고 있는 이 웹 슬라이드까지 모두 불편함 한 줄에서 시작했습니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">2교시 · 실제 사례</div>
+    <h2 class="s-title">옥영희 님이 직접 만든 것들 — <span class="hl">불편함이 출발점</span>이었습니다</h2>
+    <p class="s-sub">모두 “이게 귀찮아서” 한 줄에서 시작했습니다. 코딩을 몰라도 말로 만들고, 말로 고쳤습니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="real-grid">
+      <div class="real-card">
+        <span class="real-tag">업무 도구</span>
+        <h3>업무 대시보드 — 예산·실적 통합관리</h3>
+        <div class="rb">
+          <div class="rb-row"><b>불편</b>예산 잔액·집행률을 파일마다 따로 봐야 했다</div>
+          <div class="rb-row after"><b>만든 것</b>한 화면에서 보는 대시보드</div>
+        </div>
+      </div>
+      <div class="real-card">
+        <span class="real-tag">가계부</span>
+        <h3>나란히 가계부 — 가정 · 매장 장부</h3>
+        <div class="rb">
+          <div class="rb-row"><b>불편</b>가계부와 매장 지출이 흩어져 있었다</div>
+          <div class="rb-row after"><b>만든 것</b>나란히 놓고 보는 장부 미니앱</div>
+        </div>
+      </div>
+      <div class="real-card">
+        <span class="real-tag">매장 앱</span>
+        <h3>잠언베이글 ERP — 레시피·재료 단가</h3>
+        <div class="rb">
+          <div class="rb-row"><b>불편</b>레시피 11건·재료 단가 223건이 엑셀에 흩어져 있었다</div>
+          <div class="rb-row after"><b>만든 것</b>한 화면에서 계산·관리하는 앱</div>
+        </div>
+      </div>
+      <div class="real-card">
+        <span class="real-tag">업무 도구</span>
+        <h3>공문서 빌더 — 보고서 양식</h3>
+        <div class="rb">
+          <div class="rb-row"><b>불편</b>공문·출장비 보고서 양식을 매번 새로 만든다</div>
+          <div class="rb-row after"><b>만든 것</b>몇 번 누르면 문서가 완성</div>
+        </div>
+      </div>
+      <div class="real-card">
+        <span class="real-tag">미니앱</span>
+        <h3>Know Jesus · 거제올거제</h3>
+        <div class="rb">
+          <div class="rb-row"><b>불편</b>나눠 줄 자료와 정보가 종이·링크에 흩어졌다</div>
+          <div class="rb-row after"><b>만든 것</b>폰에서 바로 여는 미니앱</div>
+        </div>
+      </div>
+      <div class="real-card">
+        <span class="real-tag">웹 슬라이드</span>
+        <h3>지금 보고 있는 이 슬라이드</h3>
+        <div class="rb">
+          <div class="rb-row"><b>불편</b>파일 들고 다니지 않고 웹에서 바로 열고 싶었다</div>
+          <div class="rb-row after"><b>만든 것</b>회차마다 다른 스타일의 웹 슬라이드</div>
+        </div>
+      </div>
+    </div>
+    <div class="banner white"><span>전부 같은 순서입니다 — <span class="hl">불편함 한 줄 → 말로 만들기 → 눌러 보고 고치기 → 내 업무에 쓰기.</span></span></div>
+  </div>
+</section>
+
+<!-- ============ 12. 2교시 시연·따라하기 (실습) ============ -->
+<section class="slide" data-notes="2교시 실습입니다. 60분 동안 4회차 숙제에서 불편함 1건을 골라 화면·규칙을 말로 만들고, 눌러 보고 두 번 고친 뒤, 구글·노션 도구를 연결하고 내 자료로 한 번 써 봅니다. 개인정보는 가려서 연습하라고 짚어 줍니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">2교시 · 시연·따라하기 ② 실습</div>
+    <h2 class="s-title">내 불편함 1건, 60분 안에 <span class="hl">도구로</span> 만듭니다</h2>
+    <p class="s-sub">옆에서 같이 만듭니다. 4회차 숙제에서 하나만 고르고, 말로 만들고, 구글·노션에 연결합니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="demo-grid">
+      <div class="dsteps">
+        <div class="dstep">
+          <span class="ds-no">1</span>
+          <p><b>불편함 1건 고르기</b>4회차 숙제 중 “매주 반복되는 일” 하나만 고릅니다</p>
+          <span class="ds-time">00–10</span>
+        </div>
+        <div class="dstep">
+          <span class="ds-no">2</span>
+          <p><b>말로 만들기</b>화면·규칙 설명 → 첫 화면 → 눌러 보고 피드백 2번</p>
+          <span class="ds-time">10–35</span>
+        </div>
+        <div class="dstep">
+          <span class="ds-no">3</span>
+          <p><b>도구 연결</b>구글(메일·캘린더·드라이브) 또는 노션 연결 확인</p>
+          <span class="ds-time">35–45</span>
+        </div>
+        <div class="dstep">
+          <span class="ds-no">4</span>
+          <p><b>내 업무에 붙이기</b>내 자료 1개를 넣고 실제로 한 번 써 봅니다</p>
+          <span class="ds-time">45–60</span>
+        </div>
+      </div>
+      <div class="ws-card">
+        <h4><span class="dot"></span>오늘의 실습 워크시트</h4>
+        <div class="ws-field"><span class="lbl">내 불편함 · 한 줄로</span><div class="blank"></div></div>
+        <div class="ws-field"><span class="lbl">누가 · 언제 · 얼마나 자주</span><div class="blank"></div></div>
+        <div class="ws-field"><span class="lbl">첫 화면에 꼭 있어야 할 것 3개</span><div class="blank"></div></div>
+        <div class="ws-field"><span class="lbl">연결할 도구 — 하나만 골라도 됩니다</span>
+          <div class="ws-check"><span>Gmail</span><span>캘린더</span><span>드라이브</span><span>노션</span></div>
+        </div>
+        <div class="ws-field"><span class="lbl">만들고 나서 남는 것 · 다음에 고칠 것</span><div class="blank"></div></div>
+      </div>
+    </div>
+    <div class="warn-line"><span class="warn-ic">!</span><span>개인정보가 있는 자료는 가려서 — 없으면 예시 데이터로 연습합니다. 메일 발송·삭제는 오늘 직접 누르지 않습니다(초안까지만).</span></div>
+  </div>
+</section>
+
+<!-- ============ 13. 구글·노션 도구 연결 ============ -->
+<section class="slide" data-notes="이미 연결된 구글·노션을 꺼내 쓰는 법입니다. 새로 연결하는 게 아니라, 연결된 도구에 무엇을 시킬지 연습합니다. 등록은 내가 확인하고, 발송은 승인 후에 한다는 문장 습관을 보여 줍니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">2교시 · 시연·따라하기 ③ 도구 연결</div>
+    <h2 class="s-title">이미 연결된 <span class="hl">구글·노션</span>을 꺼내 쓰는 법</h2>
+    <p class="s-sub">준비물은 내 구글 계정. 오늘 새로 연결할 게 아니라, 연결된 도구에 무엇을 시킬지 연습합니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="link-grid">
+      <div class="link-card">
+        <h4>연결 확인 — 내 도구 4개</h4>
+        <div class="link-row">
+          <span class="link-ico">G</span>
+          <div><b>Gmail</b><small>메일 읽기 · 요약 · 회신 초안</small></div>
+          <span class="link-ok">연결됨</span>
+        </div>
+        <div class="link-row">
+          <span class="link-ico">C</span>
+          <div><b>구글 캘린더</b><small>일정 읽기 · 빈 시간 찾기</small></div>
+          <span class="link-ok">연결됨</span>
+        </div>
+        <div class="link-row">
+          <span class="link-ico">D</span>
+          <div><b>구글 드라이브</b><small>문서 찾기 · 읽고 정리</small></div>
+          <span class="link-ok">연결됨</span>
+        </div>
+        <div class="link-row">
+          <span class="link-ico">N</span>
+          <div><b>노션</b><small>페이지 읽기 · 정리해 넣기</small></div>
+          <span class="link-ok">연결됨</span>
+        </div>
+        <div class="link-foot">* 아직 연결이 안 된 분은 이 시간에 계정 하나만 붙입니다 — 준비물 · 내 구글 계정.</div>
+      </div>
+      <div class="prompt-card">
+        <h4><span class="dot"></span>이렇게 시킵니다 <span>— 그대로 써도 되는 문장</span></h4>
+        <div class="px-row">
+          <span class="px-tool">캘린더</span>
+          <p>이번 주 캘린더에서 비는 시간 찾아 후보 2개만 잡아 줘. <b>등록은 내가 확인하고 할게.</b></p>
+        </div>
+        <div class="px-row">
+          <span class="px-tool">드라이브</span>
+          <p>드라이브 ○○ 폴더에서 최신 사업비 자료를 찾아 <b>3줄로 요약</b>해 줘.</p>
+        </div>
+        <div class="px-row">
+          <span class="px-tool">Gmail</span>
+          <p>어제 온 공문 메일을 찾아서 <b>제출 기한·제출처만 표로</b> 정리해 줘.</p>
+        </div>
+        <div class="px-row">
+          <span class="px-tool">노션</span>
+          <p>노션 ‘업무’ 페이지에 오늘 회의록을 <b>정리해 넣어</b> 줘.</p>
+        </div>
+      </div>
+    </div>
+    <div class="banner"><span>읽기·초안까지는 맡기고 — <span class="hl">등록·발송·삭제는 “내가 확인하고 할게” 한 문장.</span></span></div>
+  </div>
+</section>
+
+<!-- ============ 14. 시키지 않아도 도는 구조 ============ -->
+<section class="slide" data-notes="3교시입니다. 매일 07:19 아침 브리핑, 요강 감시처럼 시키지 않아도 정해진 시간과 조건에 알아서 도는 구조입니다. 트리거는 매일·매주 반복, 새 글이 올라오면, 조건이 맞을 때만 세 가지이고, 내 반복 업무를 무엇을·언제·어디로 3칸으로 설계합니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">3교시 · 실전 적용 ① 반복 업무 자동화</div>
+    <h2 class="s-title">시키지 않아도 <span class="hl">도는 구조</span>를 만듭니다</h2>
+    <p class="s-sub">매번 말하지 않아도 정해진 시간·조건에 알아서 돌고, 결과는 정해 둔 곳으로 옵니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="auto-grid">
+      <div class="auto-col">
+        <div class="auto-hero">
+          <div class="ah-top"><span class="ah-time">07:19</span><span class="ah-k">매일 아침 · 자동 브리핑</span></div>
+          <h3>밤사이 온 것과 오늘 할 일을 한 장으로</h3>
+          <p>밤사이 온 <b>메일·메시지</b>, <b>오늘 일정</b>과 이번 주 캘린더, 답이 없는 보낸 일까지 — 내가 시키지 않아도 매일 <b>07:19</b>에 도착합니다.</p>
+        </div>
+        <div class="auto-hero small">
+          <div class="ah-top"><span class="ah-time">08:30</span><span class="ah-k">매일 · 조건 감시</span></div>
+          <h3>요강 감시 — 새 공고가 뜰 때만 알림</h3>
+          <p>매일 아침 페이지를 보고, <b>새 공고가 올라왔을 때만</b> 알립니다. 바뀐 게 없으면 조용히 기다립니다.</p>
+        </div>
+      </div>
+      <div class="auto-col">
+        <div class="auto-card">
+          <h4>시키지 않아도 도는 구조 — 트리거 3가지</h4>
+          <div class="auto-row"><span class="auto-no">A</span><p><b>매일 · 매주 반복</b><span>정해진 시간에 — 아침 브리핑, 주간 정리</span></p></div>
+          <div class="auto-row"><span class="auto-no">B</span><p><b>새 글이 올라오면</b><span>공고·게시판·메일을 주기적으로 확인</span></p></div>
+          <div class="auto-row"><span class="auto-no">C</span><p><b>조건이 맞을 때만</b><span>바뀐 게 없으면 조용히 — 알림 피로 없이</span></p></div>
+        </div>
+        <div class="auto-card">
+          <h4>내 반복 업무 설계 — 3칸</h4>
+          <div class="auto-field"><span class="lbl">① 무엇을 반복하나</span><div class="blank"></div></div>
+          <div class="auto-field"><span class="lbl">② 언제 · 얼마나 자주</span><div class="blank"></div></div>
+          <div class="auto-field"><span class="lbl">③ 결과는 어디로 — 노션 · 메시지 · 캘린더</span><div class="blank"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 15. 동료 공유 & 3교시 실습 ============ -->
+<section class="slide" data-notes="3교시 실전 적용입니다. 드라이브 폴더와 노션 페이지를 기준 문서로 두면 동료와 AI가 같은 기준으로 일합니다. 이어서 50분 동안 내 반복 업무 1건 자동화 설계, 기준 문서 1개 두기, 6회차 3분 발표 메모까지 준비합니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">3교시 · 실전 적용 ② 공유와 실습</div>
+    <h2 class="s-title">기준 문서는 한 곳에, 실습은 <span class="hl">각자 업무로</span></h2>
+    <p class="s-sub">드라이브·노션에 기준 문서를 두면 동료와 AI가 같은 기준으로 일합니다. 50분은 내 반복 업무 1건 자동화 설계.</p>
+  </div>
+  <div class="s-body">
+    <div class="share-grid2">
+      <div class="share-card">
+        <h4><span class="dot"></span>동료 공유 — 드라이브 · 노션 기준 문서</h4>
+        <div class="share-row">
+          <b><span>1</span>드라이브 폴더 하나 = 팀 기준</b>
+          <p>예산 집행 기준·양식·체크리스트를 같은 폴더에 — 링크 하나로 함께 봅니다.</p>
+        </div>
+        <div class="share-row">
+          <b><span>2</span>노션 페이지 하나 = 살아 있는 문서</b>
+          <p>회의록·진행 상황을 팀이 같은 곳에서 쓰고, 늘 최신을 봅니다.</p>
+        </div>
+        <div class="share-row">
+          <b><span>3</span>AI에게 먼저 읽힙니다</b>
+          <p>“○○ 기준 문서를 먼저 읽고 정리해 줘” — 사람도 AI도 같은 기준으로 답합니다.</p>
+        </div>
+        <div class="link-foot">* 내 AI 규칙서(AGENTS.md)도 이렇게 기준 문서 하나로 둡니다 — 6회차에 완성.</div>
+      </div>
+      <div class="practice-card">
+        <h4><span class="dot"></span>3교시 실습 — 50분</h4>
+        <div class="pr-row">
+          <span class="pr-no">1</span>
+          <p><b>내 반복 업무 중 1건 고르기</b>매일·매주 되풀이되는 일 하나</p>
+          <span class="pr-time">00–15</span>
+        </div>
+        <div class="pr-row">
+          <span class="pr-no">2</span>
+          <p><b>자동화 3칸 적기</b>무엇을 · 언제 · 결과는 어디로</p>
+          <span class="pr-time">15–30</span>
+        </div>
+        <div class="pr-row">
+          <span class="pr-no">3</span>
+          <p><b>기준 문서 1개 두기</b>드라이브 폴더나 노션 페이지에</p>
+          <span class="pr-time">30–40</span>
+        </div>
+        <div class="pr-row">
+          <span class="pr-no">4</span>
+          <p><b>6회차 3분 발표 메모</b>어떤 불편함 → 무엇을 만들었나 → 어떻게 고쳤나</p>
+          <span class="pr-time">40–50</span>
+        </div>
+      </div>
+    </div>
+    <div class="banner blue"><span>오늘 남는 것 — <span class="hl">말로 만든 도구 1개 · 연결한 도구 1개 · 반복 자동화 설계 1건</span></span></div>
+  </div>
+</section>
+
+<!-- ============ 16. 6회차 예고 & 완료 체크 ============ -->
+<section class="slide" data-notes="오늘 한 것을 체크하고 6회차를 예고합니다. 마지막 회차는 1회차에 적은 불편함이 어떻게 풀렸는지 3분 사례 발표와, 역할·권한 선·출력 형식·하지 말 것을 담은 나만의 AI 규칙서(AGENTS.md) 완성입니다. 준비물은 3분 발표 메모와 규칙서 초안입니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">3교시 · 정리와 마지막 회차</div>
+    <h2 class="s-title">오늘의 완료 체크 &amp; <span class="hl">6회차 예고</span></h2>
+    <p class="s-sub">마지막 회차는 1회차 불편함이 어떻게 풀렸는지 3분 발표, 그리고 나만의 AI 규칙서 완성입니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="next-wrap">
+      <div class="done-col">
+        <h3 class="col-h">오늘의 완료 체크</h3>
+        <div class="check-grid">
+          <div class="check-item"><span class="box"></span><p>4회차 숙제(내 불편함)를 <b>바이브코딩으로 도구로</b> 만들어 봄</p></div>
+          <div class="check-item"><span class="box"></span><p>MCP가 무엇이고 왜 필요한지 설명 — <b>구글 연동도 MCP 원리</b></p></div>
+          <div class="check-item"><span class="box"></span><p>구글·노션 도구를 연결해 <b>내 자료로 초안</b>을 받아 봄</p></div>
+          <div class="check-item"><span class="box"></span><p>반복 업무 자동화 1건을 <b>무엇을·언제·어디로</b> 설계함</p></div>
+        </div>
+        <div class="homework">
+          <span class="hw-ic" aria-hidden="true">6</span>
+          <p><span class="hw-tag">6회차 숙제 · 마지막 회차 준비</span><b>① 3분 발표</b> — 1회차 불편함 1개가 어떻게 풀렸는지 (불편함 → 만든 것 → 고친 법)<br><b>② 나만의 AI 규칙서(AGENTS.md)</b> — 역할 · 권한 선 · 출력 형식 · 하지 말 것 4칸</p>
+        </div>
+      </div>
+      <div class="next-card">
+        <span class="next-badge">6회차 미리보기 · 마지막 회차</span>
+        <h3>1회차 불편함 해결 사례 3분 발표 + 나만의 AI 규칙서 완성</h3>
+        <ul>
+          <li>사례 발표 — 1회차 불편함 1개, 3분 발표 (동료 피드백)</li>
+          <li>나만의 AI 규칙서(AGENTS.md) 완성 — 내가 AI에게 늘 지킬 규칙</li>
+          <li>역할 · 권한 선 · 출력 형식 · 하지 말 것 — 네 칸으로 정리</li>
+          <li>동료의 규칙서를 나란히 보고, 내 규칙서 다듬기</li>
+        </ul>
+        <div class="next-prep"><b>준비물</b> 3분 발표 메모 · 내 AI 규칙서 초안 · 오늘 만든 도구</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 17. 마무리 ============ -->
+<section class="slide s-end" data-notes="한 문장으로 닫습니다. 불편함 하나가 내 업무 도구가 됩니다. 불편함은 도구(바이브코딩)와 자료(MCP) 두 갈래로 풀고, 읽기·초안은 맡기되 발송·삭제는 내가 누릅니다. 다음 회차까지 3분 발표 메모와 AI 규칙서 초안을 준비해 오시라고 말합니다.">
+  <div class="s-top light">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
+    <span class="s-pg"></span>
+  </div>
+  <div class="end-grid">
+    <div class="end-left">
+      <span class="kicker light">정리</span>
+      <p class="end-quote">불편함 하나가,<br><em>내 업무 도구가 됩니다.</em></p>
+      <div class="end-points">
+        <span>① 불편함은 두 갈래 — 도구(바이브코딩) · 자료(MCP)</span>
+        <span>② 읽기·초안은 맡기고, 발송·삭제는 내가</span>
+        <span>③ 시키지 않아도 도는 구조 한 건</span>
+      </div>
+      <div class="end-by"><b>수고하셨습니다.</b><span>거제대학교 앵커사업단 · 옥영희</span></div>
+    </div>
+    <div class="end-right">
+      <div class="end-card">
+        <div class="end-card-cap">NEXT · 6회차</div>
+        <div class="end-chat">
+          <span class="ec-ic">6</span>
+          <span class="ec-text">3분 발표 + 나만의 AI 규칙서(AGENTS.md)</span>
+          <span class="ec-btn">마지막 회차</span>
+        </div>
+        <div class="end-card-foot"><b>준비물</b> 3분 발표 메모 · 내 AI 규칙서 초안<br><b>오늘 남는 것</b> 내 불편함 도구 1개 · 반복 자동화 설계 1건</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="notes" id="notesPanel" hidden role="note" aria-live="polite">
+  <div class="n-head"><span>발표자 노트</span><span id="notesNum"></span></div>
+  <p class="n-body" id="notesText"></p>
+</div>
+
+<nav class="hud" id="hud" aria-label="슬라이드 조작">
+  <button type="button" id="btnPrev" aria-label="이전 슬라이드">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="lbl">이전</span>
+  </button>
+  <span class="count" id="count">1 / 17</span>
+  <button type="button" id="btnNext" aria-label="다음 슬라이드">
+    <span class="lbl">다음</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <button type="button" id="btnNotes" aria-label="발표자 노트 토글" aria-pressed="false" title="발표자 노트 (N)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12H8l-3 3z"/><path d="M8 8h8M8 11h5"/></svg><span class="lbl lbl-long">노트</span>
+  </button>
+  <button type="button" id="btnFs" aria-label="전체 화면 토글" aria-pressed="false" title="전체 화면 (F)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl lbl-long">전체화면</span>
+  </button>
+</nav>
+
+<script>
+(function(){
+  'use strict';
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var stage = document.getElementById('stage');
+  var count = document.getElementById('count');
+  var progress = document.getElementById('progress');
+  var notesPanel = document.getElementById('notesPanel');
+  var notesText = document.getElementById('notesText');
+  var notesNum = document.getElementById('notesNum');
+  var btnPrev = document.getElementById('btnPrev');
+  var btnNext = document.getElementById('btnNext');
+  var btnNotes = document.getElementById('btnNotes');
+  var btnFs = document.getElementById('btnFs');
+  var current = 0;
+  var notesOn = false;
+
+  slides.forEach(function(s, i){
+    var pg = s.querySelector('.s-pg');
+    if (pg) pg.textContent = (i + 1) + ' / ' + total;
+  });
+
+  function isReflow(){ return document.body.classList.contains('reflow'); }
+
+  function layout(){
+    var reflow = window.matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
+    if (reflow && !document.body.classList.contains('reflow')) {
+      document.body.classList.add('reflow');
+    } else if (!reflow && document.body.classList.contains('reflow')) {
+      document.body.classList.remove('reflow');
+    }
+    if (document.body.classList.contains('reflow')) {
+      stage.style.transform = 'none';
+    } else {
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var availH = vh - 62;
+      var s = Math.min(vw / 1280, availH / 720) * 0.975;
+      if (s > 1.6) s = 1.6;
+      stage.style.transform = 'scale(' + s.toFixed(4) + ')';
+    }
+  }
+
+  function render(){
+    slides.forEach(function(s, i){
+      s.classList.toggle('active', i === current);
+      s.setAttribute('aria-hidden', i === current ? 'false' : 'true');
+    });
+    count.textContent = (current + 1) + ' / ' + total;
+    progress.style.width = ((current + 1) / total * 100) + '%';
+    var note = slides[current].getAttribute('data-notes') || '';
+    notesText.textContent = note;
+    notesNum.textContent = (current + 1) + ' / ' + total;
+    if (isReflow()) window.scrollTo(0, 0);
+    if (history.replaceState) history.replaceState(null, '', '#' + (current + 1));
+  }
+
+  function go(n){
+    if (n < 0) n = 0;
+    if (n > total - 1) n = total - 1;
+    if (n === current) return;
+    current = n;
+    render();
+  }
+  function next(){ go(current + 1); }
+  function prev(){ go(current - 1); }
+
+  function toggleNotes(force){
+    notesOn = (typeof force === 'boolean') ? force : !notesOn;
+    notesPanel.hidden = !notesOn;
+    btnNotes.setAttribute('aria-pressed', notesOn ? 'true' : 'false');
+  }
+
+  function toggleFullscreen(){
+    var el = document.documentElement;
+    if (!document.fullscreenElement) {
+      if (el.requestFullscreen) el.requestFullscreen().catch(function(){});
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen().catch(function(){});
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+  }
+  function onFsChange(){
+    var on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    btnFs.setAttribute('aria-pressed', on ? 'true' : 'false');
+    layout();
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if (e.target && /^(BUTTON|INPUT|TEXTAREA|SELECT|A)$/.test(e.target.tagName) && (k === ' ' || k === 'Enter')) return;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') {
+      e.preventDefault(); next();
+    } else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') {
+      e.preventDefault(); prev();
+    } else if (k === 'Home') {
+      e.preventDefault(); go(0);
+    } else if (k === 'End') {
+      e.preventDefault(); go(total - 1);
+    } else if (k === 'f' || k === 'F') {
+      e.preventDefault(); toggleFullscreen();
+    } else if (k === 'n' || k === 'N') {
+      e.preventDefault(); toggleNotes();
+    } else if (k === 'Escape') {
+      if (notesOn) toggleNotes(false);
+    }
+  });
+
+  btnPrev.addEventListener('click', prev);
+  btnNext.addEventListener('click', next);
+  btnNotes.addEventListener('click', function(){ toggleNotes(); });
+  btnFs.addEventListener('click', toggleFullscreen);
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+
+  var tx = 0, ty = 0, tt = 0, tracking = false;
+  document.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) return;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now(); tracking = true;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (!tracking) return; tracking = false;
+    if (!e.changedTouches || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    var dy = e.changedTouches[0].clientY - ty;
+    var dt = Date.now() - tt;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3 && dt < 800) {
+      if (dx < 0) next(); else prev();
+    }
+  }, {passive:true});
+
+  window.addEventListener('resize', layout);
+  window.addEventListener('hashchange', function(){
+    var n = parseInt((location.hash || '').replace('#', ''), 10);
+    if (n >= 1 && n <= total && n - 1 !== current) { current = n - 1; render(); }
+  });
+  window.addEventListener('orientationchange', function(){ setTimeout(layout, 120); });
+  window.addEventListener('beforeprint', function(){ document.body.classList.remove('reflow'); stage.style.transform = 'none'; });
+  window.addEventListener('afterprint', function(){ layout(); });
+
+  var h = parseInt((location.hash || '').replace('#', ''), 10);
+  if (h >= 1 && h <= total) current = h - 1;
+  layout();
+  render();
+})();
+</script>
+</body>
+</html>
