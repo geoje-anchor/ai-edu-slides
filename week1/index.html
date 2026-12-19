@@ -235,11 +235,22 @@ button{font-family:inherit}
 .why{display:flex;gap:.5em;align-items:flex-start;font-size:.74em;line-height:1.42;color:var(--ink)}
 .why .dot{flex:none;width:1.15em;height:1.15em;border-radius:50%;background:var(--blue);color:#fff;font-size:.7em;display:flex;align-items:center;justify-content:center;font-weight:900;margin-top:.12em}
 .why b{color:var(--navy);font-weight:800}
+.data-banner{
+  display:flex;flex-direction:column;gap:.2em;
+  background:linear-gradient(100deg,var(--navy) 0%,var(--blue) 100%);
+  color:#fff;border-radius:.9em;padding:.66em 1em .7em;
+  box-shadow:0 .35em .9em rgba(15,44,89,.22);
+}
+.data-banner .db-main{display:flex;align-items:center;gap:.5em;font-size:.98em;font-weight:800;line-height:1.35;letter-spacing:-.015em}
+.data-banner .db-tag{flex:none;font-size:.58em;font-weight:900;letter-spacing:.05em;color:#5A2A0A;background:#FFB27A;border-radius:.45em;padding:.3em .6em}
+.data-banner .db-main .hl{color:#FFD38A}
+.data-banner .db-sub{font-size:.72em;font-weight:500;line-height:1.42;color:#D6E6FA;letter-spacing:-.005em}
+.data-banner .db-sub b{color:#fff;font-weight:800}
 
 /* ---------- slide 8 hub 4 ---------- */
 .h-card{background:var(--sky2);border:1px solid var(--line);border-radius:.95em;padding:.85em .8em;display:flex;flex-direction:column;gap:.3em}
-.h-card .h-ic{width:2.4em;height:2.4em;border-radius:.7em;background:linear-gradient(150deg,var(--blue),var(--navy));color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:.2em}
-.h-card .h-ic .ic{width:1.3em;height:1.3em}
+.h-card .h-ic{width:3.05em;height:3.05em;border-radius:.85em;background:#fff;border:1px solid var(--line);box-shadow:0 .12em .4em rgba(15,44,89,.10);display:flex;align-items:center;justify-content:center;margin-bottom:.15em}
+.h-card .h-ic svg{width:1.9em;height:1.9em;display:block}
 .h-card h3{margin:0;font-size:1.08em;font-weight:800;color:var(--navy);letter-spacing:-.01em}
 .h-role{margin:0;font-size:.74em;color:var(--blue);font-weight:700;line-height:1.35}
 .h-eg{margin:.15em 0 0;font-size:.68em;color:var(--muted);line-height:1.45;border-top:1px dashed var(--line);padding-top:.4em}
@@ -320,6 +331,22 @@ button{font-family:inherit}
 .nw{white-space:nowrap}
 .rule-line .tip{font-size:.75em;font-weight:500;opacity:.85}
 .rule-line code{font-family:inherit;background:rgba(255,255,255,.18);border-radius:.35em;padding:.05em .35em;font-weight:800}
+.name-rule{display:flex;flex-direction:column;gap:.42em;background:#fff;border:1px solid var(--line);border-left:.32em solid var(--accent);border-radius:.9em;padding:.58em .85em .62em}
+.nr-head{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+.nr-badge{flex:none;font-size:.62em;font-weight:900;letter-spacing:.03em;color:#fff;background:var(--accent);border-radius:.45em;padding:.32em .65em}
+.nr-pattern{display:flex;align-items:center;gap:.26em;flex-wrap:wrap;font-size:.82em;line-height:1.2}
+.nr-pattern .tok{display:inline-flex;align-items:baseline;gap:.3em;border-radius:.5em;padding:.3em .6em;font-weight:800;color:#fff;white-space:nowrap}
+.nr-pattern .tok small{font-size:.72em;font-weight:600;opacity:.92}
+.nr-pattern .tok.t1{background:#0F2C59}
+.nr-pattern .tok.t2{background:#1D5B9B}
+.nr-pattern .tok.t3{background:#3F7FBF}
+.nr-pattern .tok.t4{background:#C25A22}
+.nr-pattern .tok.t5{background:#16786A}
+.nr-pattern .sep{font-weight:900;color:var(--blue);font-size:1.05em}
+.nr-ex{display:flex;align-items:center;gap:.45em;font-size:.74em;font-weight:700;color:var(--muted);flex-wrap:wrap}
+.nr-ex code{font-family:inherit;font-size:1em;font-weight:800;color:var(--navy);background:var(--sky);border-radius:.45em;padding:.22em .55em;letter-spacing:.01em}
+.nr-why{font-size:.74em;font-weight:600;color:var(--ink);line-height:1.4}
+.nr-why b{color:var(--blue);font-weight:800}
 
 /* ---------- slide 12 calendar & task ---------- */
 .cal-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65em}
@@ -739,7 +766,7 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
 </section>
 
 <!-- ============ 7. 왜 구글인가 ============ -->
-<section class="slide" data-notes="“나는 구글 안 쓰는데요”라는 질문을 먼저 받아냅니다. 핵심은 구글이 좋아서가 아니라, AI가 일하려면 메일·파일·일정이 한곳에 모여야 하기 때문입니다.">
+<section class="slide" data-notes="“나는 구글 안 쓰는데요”라는 질문을 먼저 받아냅니다. 핵심은 구글이 좋아서가 아니라, AI의 실력은 질문 기술보다 내가 넘긴 데이터의 질과 정리 상태에서 갈리기 때문입니다. 메일·파일·일정이 흩어져 있으면 AI도 헛짚고, 한곳에 정리된 데이터라야 정확하게 일합니다.">
   <div class="s-top">
     <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
     <span class="s-pg"></span>
@@ -749,8 +776,9 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
     <h2 class="s-title">“나는 구글과 아무 상관 없는데 왜 구글이어야 하나?”</h2>
   </div>
   <div class="s-body">
-    <div class="msg-banner slim">
-      <span>AI가 일하려면 <span class="hl">메일 · 파일 · 일정</span>이 한곳에 모여야 합니다.</span>
+    <div class="data-banner">
+      <div class="db-main"><span class="db-tag">데이터</span><span>AI의 실력은 질문 기술보다 <span class="hl">내가 넘긴 데이터의 질과 정리 상태</span>에서 갈립니다.</span></div>
+      <div class="db-sub">메일 · 파일 · 일정이 흩어져 있으면 AI도 헛짚습니다. <b>한곳에 정리된 데이터</b>가 있어야 비로소 정확하게 일합니다.</div>
     </div>
     <div class="hub-wrap">
       <div class="hub-flow">
@@ -773,7 +801,7 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
     <div class="why-grid">
       <div class="why"><span class="dot">1</span><span><b>구글을 안 쓰셔도 됩니다.</b> 대부분의 AI 서비스가 구글 연동을 가장 먼저, 가장 넓게 지원합니다.</span></div>
       <div class="why"><span class="dot">2</span><span><b>무료로 시작</b>할 수 있고, 폰과 PC가 같은 계정으로 이어집니다.</span></div>
-      <div class="why"><span class="dot">3</span><span><b>한곳에 모여야</b> AI가 한 번에 읽고, 정리하고, 초안까지 씁니다.</span></div>
+      <div class="why"><span class="dot">3</span><span><b>한곳에 정리된 데이터</b>가 AI의 실력을 만듭니다. 흩어져 있으면 AI도 헛짚습니다.</span></div>
     </div>
   </div>
 </section>
@@ -791,25 +819,25 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
   <div class="s-body">
     <div class="grid4">
       <div class="h-card">
-        <div class="h-ic"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 8l9 6 9-6"/></svg></div>
+        <div class="h-ic"><svg viewBox="52 42 88 66" role="img" aria-label="Gmail"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></div>
         <h3>Gmail</h3>
         <p class="h-role">메일 검색 · 요약 · 초안</p>
         <p class="h-eg">“지난주 안 읽은 메일 3줄로 요약해 줘”</p>
       </div>
       <div class="h-card">
-        <div class="h-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <div class="h-ic"><svg viewBox="0 0 87.3 78" role="img" aria-label="Google 드라이브"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg></div>
         <h3>Google 드라이브</h3>
         <p class="h-role">파일 · 문서 보관 · 검색</p>
         <p class="h-eg">“회의 자료 어디 있지?” → 한 번에 찾기</p>
       </div>
       <div class="h-card">
-        <div class="h-ic"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+        <div class="h-ic"><svg viewBox="0 0 200 200" role="img" aria-label="Google 캘린더"><g transform="translate(3.75 3.75)"><path fill="#FFFFFF" d="M148.882,43.618l-47.368-5.263l-57.895,5.263L38.355,96.25l5.263,52.632l52.632,6.579l52.632-6.579l5.263-53.947L148.882,43.618z"/><path fill="#1A73E8" d="M65.211,125.276c-3.934-2.658-6.658-6.539-8.145-11.671l9.132-3.763c0.829,3.158,2.276,5.605,4.342,7.342c2.053,1.737,4.553,2.592,7.474,2.592c2.987,0,5.553-0.908,7.697-2.724s3.224-4.132,3.224-6.934c0-2.868-1.132-5.211-3.395-7.026s-5.105-2.724-8.5-2.724h-5.276v-9.039H76.5c2.921,0,5.382-0.789,7.382-2.368c2-1.579,3-3.737,3-6.487c0-2.447-0.895-4.395-2.684-5.855s-4.053-2.197-6.803-2.197c-2.684,0-4.816,0.711-6.395,2.145s-2.724,3.197-3.447,5.276l-9.039-3.763c1.197-3.395,3.395-6.395,6.618-8.987c3.224-2.592,7.342-3.895,12.342-3.895c3.697,0,7.026,0.711,9.974,2.145c2.947,1.434,5.263,3.421,6.934,5.947c1.671,2.539,2.5,5.382,2.5,8.539c0,3.224-0.776,5.947-2.329,8.184c-1.553,2.237-3.461,3.947-5.724,5.145v0.539c2.987,1.25,5.421,3.158,7.342,5.724c1.908,2.566,2.868,5.632,2.868,9.211s-0.908,6.776-2.724,9.579c-1.816,2.803-4.329,5.013-7.513,6.618c-3.197,1.605-6.789,2.421-10.776,2.421C73.408,129.263,69.145,127.934,65.211,125.276z"/><path fill="#1A73E8" d="M121.25,79.961l-9.974,7.25l-5.013-7.605l17.987-12.974h6.895v61.197h-9.895L121.25,79.961z"/><path fill="#EA4335" d="M148.882,196.25l47.368-47.368l-23.684-10.526l-23.684,10.526l-10.526,23.684L148.882,196.25z"/><path fill="#34A853" d="M33.092,172.566l10.526,23.684h105.263v-47.368H43.618L33.092,172.566z"/><path fill="#4285F4" d="M12.039-3.75C3.316-3.75-3.75,3.316-3.75,12.039v136.842l23.684,10.526l23.684-10.526V43.618h105.263l10.526-23.684L148.882-3.75H12.039z"/><path fill="#188038" d="M-3.75,148.882v31.579c0,8.724,7.066,15.789,15.789,15.789h31.579v-47.368H-3.75z"/><path fill="#FBBC04" d="M148.882,43.618v105.263h47.368V43.618l-23.684-10.526L148.882,43.618z"/><path fill="#1967D2" d="M196.25,43.618V12.039c0-8.724-7.066-15.789-15.789-15.789h-31.579v47.368H196.25z"/></g></svg></div>
         <h3>Google 캘린더</h3>
         <p class="h-role">일정 등록 · 조회 · 충돌 확인</p>
         <p class="h-eg">“다음 주 화요일 3시 회의 잡아 줘”</p>
       </div>
       <div class="h-card">
-        <div class="h-ic"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg></div>
+        <div class="h-ic"><svg viewBox="0 0 527.1 500" role="img" aria-label="Google 태스크"><polygon fill="#0066DA" points="410.4,58.3 368.8,81.2 348.2,120.6 368.8,168.8 407.8,211 450,187.5 475.9,142.8 450,87.5"/><path fill="#2684FC" d="M249.3,219.4l98.9-98.9c29.1,22.1,50.5,53.8,59.6,90.4L272.1,346.7c-12.2,12.2-32,12.2-44.2,0l-91.5-91.5c-9.8-9.8-9.8-25.6,0-35.3l39-39c9.8-9.8,25.6-9.8,35.3,0L249.3,219.4z M519.8,63.6l-39.7-39.7c-9.7-9.7-25.6-9.7-35.3,0l-34.4,34.4c27.5,23,49.9,51.8,65.5,84.5l43.9-43.9C529.6,89.2,529.6,73.3,519.8,63.6z M412.5,250c0,89.8-72.8,162.5-162.5,162.5S87.5,339.8,87.5,250S160.2,87.5,250,87.5c36.9,0,70.9,12.3,98.2,33.1l62.2-62.2C367,21.9,311.1,0,250,0C111.9,0,0,111.9,0,250s111.9,250,250,250s250-111.9,250-250c0-38.3-8.7-74.7-24.1-107.2L407.8,211C410.8,223.5,412.5,236.6,412.5,250z"/></svg></div>
         <h3>Google 태스크</h3>
         <p class="h-role">할 일 목록</p>
         <p class="h-eg">“금요일까지 예산 정리 — 할 일에 추가해”</p>
@@ -905,14 +933,14 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
 </section>
 
 <!-- ============ 11. 2교시 — 드라이브 폴더 분리 ============ -->
-<section class="slide" data-notes="드라이브에는 개인정보 없는 업무 자료만, 원본은 내 PC에. 두 칸을 나란히 보여주고 “나중에 AI에 물어볼 자료는 어느 쪽인가요?”를 물어 봅니다.">
+<section class="slide" data-notes="드라이브에는 개인정보 없는 업무 자료만, 원본은 내 PC에. 두 칸을 나란히 보여주고 “나중에 AI에 물어볼 자료는 어느 쪽인가요?”를 물어 봅니다. 이어서 파일 이름 규칙을 같이 만듭니다. 날짜_업무명_내용_상태_공개 순서로 이름을 붙이면 사람도 한눈에 찾고, AI도 최신 파일과 공개 가능한 파일을 헷갈리지 않습니다.">
   <div class="s-top">
     <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
     <span class="s-pg"></span>
   </div>
   <div class="s-head">
-    <div class="kicker">2교시 · 시연 ② 파일은 어디에 둘까</div>
-    <h2 class="s-title">구글 드라이브 — 업무 폴더와 로컬 보관, 이렇게 나눕니다</h2>
+    <div class="kicker">2교시 · 시연 ② 폴더 분리와 파일 이름 규칙</div>
+    <h2 class="s-title">구글 드라이브 — 폴더 분리 &amp; 파일 이름 규칙</h2>
   </div>
   <div class="s-body">
     <div class="two-col">
@@ -941,7 +969,16 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
         </ul>
       </div>
     </div>
-    <div class="rule-line"><span>원본은 로컬에, AI에 물어볼 자료는 개인정보를 뺀 사본으로.</span><span class="tip">이름 끝에 <code>_공개</code> <code>_초안</code></span></div>
+    <div class="name-rule">
+      <div class="nr-head">
+        <span class="nr-badge">파일 이름 규칙</span>
+        <div class="nr-pattern">
+          <span class="tok t1">날짜</span><span class="sep">_</span><span class="tok t2">업무명</span><span class="sep">_</span><span class="tok t3">내용</span><span class="sep">_</span><span class="tok t4">상태<small>초안 / 최종</small></span><span class="sep">_</span><span class="tok t5">공개<small>공개 / 비공개</small></span>
+        </div>
+      </div>
+      <div class="nr-ex"><span>예시</span><code>2026-12-19_예산정산_보고자료_초안_비공개.hwp</code><span>→ 최종본은</span><code>2026-12-19_예산정산_보고자료_최종_공개.hwp</code></div>
+      <div class="nr-why">사람도 한눈에 찾고, <b>AI도 최신 파일 · 공개 가능 파일</b>을 헷갈리지 않습니다.</div>
+    </div>
   </div>
 </section>
 
