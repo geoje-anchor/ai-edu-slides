@@ -441,6 +441,11 @@ button{font-family:inherit}
 .next-card li::before{content:"›";color:#79B2FF;font-weight:900}
 .next-prep{margin-top:auto;font-size:.58em;background:rgba(0,100,255,.16);border:1px solid rgba(121,178,255,.3);border-radius:.6em;padding:.38em .58em;color:#D9E9FF}
 .next-prep b{color:#8FC0FF;margin-right:.35em}
+.homework{margin-top:.44em;display:flex;align-items:flex-start;gap:.5em;background:var(--blue-soft);border:1.5px dashed var(--blue);border-radius:.82em;padding:.5em .66em}
+.homework .hw-ic{flex:none;width:1.7em;height:1.7em;border-radius:.5em;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.68em;line-height:1;margin-top:.06em}
+.homework p{margin:0;font-size:.68em;line-height:1.44;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.homework p b{color:var(--blue-d);font-weight:900}
+.homework .hw-tag{display:block;font-size:.82em;font-weight:800;color:var(--blue);letter-spacing:.03em;margin-bottom:.08em}
 
 /* ---------- slide 17 end ---------- */
 .s-end{
@@ -773,7 +778,7 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
 </section>
 
 <!-- ============ 5. AI와 내 역할 ============ -->
-<section class="slide" data-notes="1교시 개념으로 들어갑니다. AI는 초안 담당, 나는 판단 담당이라고 역할을 나눕니다. 자료 준비부터 최종 발송까지 네 단계로 설명합니다.">
+<section class="slide" data-notes="1교시 개념으로 들어갑니다. 2회차의 ‘일정과 다음 일을 챙기는 게 AI 비서의 기본’과 연결해, 뭘 해야 하는지·다음 일 챙김과 일정 등록은 비서에게 맡기고 자료 정리·생성도 초안으로 넘긴 뒤 나는 중요한 일과 판단만 챙긴다고 역할을 나눕니다. 아래 네 단계는 자료 준비부터 최종 발송까지의 순서입니다.">
   <div class="s-top">
     <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
     <span class="s-pg"></span>
@@ -781,18 +786,18 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
   <div class="s-head">
     <div class="kicker">1교시 · 개념</div>
     <h2 class="s-title">AI는 <span class="hl">초안 담당</span>, 나는 <span class="hl">판단 담당</span>입니다</h2>
-    <p class="s-sub">내 업무 1건에 AI를 투입한다는 건, 일을 통째로 넘기는 게 아니라 초안을 빠르게 받는 것입니다.</p>
+    <p class="s-sub">뭘 해야 하는지·다음 일 챙김과 일정 등록은 비서에게 맡기고, 자료 정리·생성도 초안으로 넘긴 뒤 — 나는 중요한 일과 판단만 챙깁니다.</p>
   </div>
   <div class="s-body">
     <div class="role-strip">
       <div class="role-card ai">
-        <span class="role-tag">AI · 초안 담당</span>
-        <div class="role-big">읽고, 요약하고, 표로 만들고, 초안을 씁니다</div>
-        <p>속도가 빠릅니다. 대신 기준을 모르면 엉뚱하게 채우거나, 자신 있게 틀릴 수 있습니다.</p>
+        <span class="role-tag">AI 비서 · 초안 담당</span>
+        <div class="role-big">일정 등록·다음 일 챙김, 자료 정리·생성 초안</div>
+        <p>뭘 해야 하는지 먼저 챙기고, 읽고 요약하고 표로 만들고 초안을 씁니다. 기준을 모르면 엉뚱하게 채우거나 자신 있게 틀릴 수 있습니다.</p>
       </div>
       <div class="role-card me">
         <span class="role-tag">나 · 판단 담당</span>
-        <div class="role-big">확인하고, 기준을 정하고, 내 이름으로 보냅니다</div>
+        <div class="role-big">중요한 일과 판단만 챙깁니다</div>
         <p>사실·금액·일정은 내가 대조합니다. 개인정보를 가리고, 최종 발송은 내가 누릅니다.</p>
       </div>
     </div>
@@ -1201,7 +1206,7 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
 </section>
 
 <!-- ============ 16. 정리 & 5회차 예고 ============ -->
-<section class="slide" data-notes="오늘 한 것을 체크하고 5회차를 예고합니다. 5회차는 애플 스타일로, 반복 업무 자동화와 구글 드라이브·노션 연결을 다룹니다. 준비물은 반복 업무 하나와 계정입니다.">
+<section class="slide" data-notes="오늘 한 것을 체크하고 4회차 숙제를 냅니다. 다음 주까지 내가 겪는 불편함 1가지를 어떻게 해결할지 기획해 오는 숙제입니다. 5회차는 애플 스타일로, 그 숙제를 바이브코딩과 MCP(구글·드라이브·노션 연결 원리)로 직접 해결해 봅니다. 준비물은 4회차 숙제입니다.">
   <div class="s-top">
     <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
     <span class="s-pg"></span>
@@ -1221,24 +1226,28 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
           <div class="check-item"><span class="box"></span><p>틀린 결과를 <b>“이건 이렇게 고쳐졌으면 좋겠어요”</b>로 고쳐 봄</p></div>
           <div class="check-item"><span class="box"></span><p>완성본을 <b>내 눈으로 확인</b>하고 최종 확정함</p></div>
         </div>
+        <div class="homework">
+          <span class="hw-ic" aria-hidden="true">📝</span>
+          <p><span class="hw-tag">4회차 숙제</span><b>다음 주까지 숙제:</b> 내가 겪는 불편함 1가지를 어떻게 해결할지 기획해 오기</p>
+        </div>
       </div>
       <div class="next-card">
         <span class="next-badge">5회차 미리보기 · Apple 스타일</span>
-        <h3>반복 업무 자동화와 드라이브·노션 연결</h3>
+        <h3>4회차 숙제(내 불편함)를 바이브코딩과 MCP로 직접 해결</h3>
         <ul>
-          <li>매주 반복하는 일을 자동화 후보로 고르기</li>
-          <li>구글 드라이브·노션 자료를 AI 작업 공간에 연결하기</li>
-          <li>자동화 전에 지켜야 할 권한·개인정보 선</li>
-          <li>“내가 먼저 시키지 않아도 돌아가는” 루틴 1개</li>
+          <li>4회차 숙제 — 내가 겪는 불편함 1가지, 어떻게 해결할지 기획</li>
+          <li>바이브코딩 — 불편함을 푸는 도구를 직접 만들어 해결</li>
+          <li>MCP — 구글·드라이브·노션을 AI에 연결하는 원리</li>
+          <li>구글 연동도 사실 MCP — 왜 필요한지 알고 내 도구에 붙이기</li>
         </ul>
-        <div class="next-prep"><b>준비물</b> 반복 업무 1개 · 내 드라이브·노션 계정</div>
+        <div class="next-prep"><b>준비물</b> 4회차 숙제(내 불편함 1가지 기획) · 내 구글 계정</div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ============ 17. 마무리 ============ -->
-<section class="slide s-end" data-notes="한 문장으로 닫습니다. AI가 다 해 주지만 잘 시키는 건 내 몫입니다. 오류는 창을 닫지 말고 말로 고치고, 최종 확인은 내가 한다고 정리합니다.">
+<section class="slide s-end" data-notes="한 문장으로 닫습니다. AI가 다 해 주지만 잘 시키는 건 내 몫입니다. 오류는 창을 닫지 말고 말로 고치고, 최종 확인은 내가 합니다. 다음 주 5회차까지 4회차 숙제 — 내가 겪는 불편함 1가지를 어떻게 해결할지 기획해 오시라고 말합니다.">
   <div class="s-top light">
     <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span>거제대학교 앵커사업단 · AI 실무 적용 워크숍</span></div>
     <span class="s-pg"></span>
@@ -1259,10 +1268,10 @@ body.reflow .hud button{padding:7px 9px;font-size:12px}
         <div class="end-card-cap">NEXT · 5회차</div>
         <div class="end-chat">
           <span class="ec-ic">5</span>
-          <span class="ec-text">반복 업무 자동화와 드라이브·노션 연결</span>
+          <span class="ec-text">4회차 숙제 → 바이브코딩·MCP로 해결</span>
           <span class="ec-btn">Apple 스타일</span>
         </div>
-        <div class="end-card-foot"><b>준비물</b> 반복 업무 1개 · 내 드라이브·노션 계정<br><b>오늘 남는 것</b> 내 업무에 적용해 고친 명령문 1개</div>
+        <div class="end-card-foot"><b>준비물</b> 4회차 숙제 — 내가 겪는 불편함 1가지 기획<br><b>오늘 남는 것</b> 내 업무에 적용해 고친 명령문 1개 · 다음 주까지 숙제</div>
       </div>
     </div>
   </div>
