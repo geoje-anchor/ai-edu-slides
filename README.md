@@ -39,3 +39,4 @@
 - 5회차 색상(애플 스타일): 라이트 그레이 `#F5F5F7` · 화이트 `#FFFFFF` · 다크 `#1D1D1F` / `#000000` · 애플 블루 `#0071E3` · 서브 텍스트 `#6E6E73` / `#86868B` · 미세 보더 `rgba(0,0,0,0.08)`
 - 6회차 색상(뉴스 특집호 스타일): 지면 오프화이트 `#FAF8F5` / `#F3EFE6` · 카드 화이트 `#FFFFFF` · 딥 잉크 `#111111` · 서브 잉크 `#525252` · 프레스 레드 `#C81E1E` · 구분선 `#111111` / `#D6D1C7` · 마스트헤드 `GEOJE ANCHOR TIMES · 제6회차 최종 특집호`
 - 3회차 따님 제작 게임 링크: `week3/index.html`의 `<a id="daughter-game-link" href="#">`에서 `href` 한 곳만 실제 URL로 바꾸면 링크 카드가 바로 연결됩니다.
+- 3회차 실제 화면 스크린샷(`week3/assets/screens/`): `codex.png`·`claude-code.png`·`antigravity.png` — editors.dev([codex](https://editors.dev/agents/codex/) · [claude-code](https://editors.dev/agents/claude-code/) · [antigravity](https://editors.dev/editors/antigravity/)) 스크린샷(2026. 11. 23~26 촬영, 2026. 12. 14. 확인). `skill-create.png` — 3회차 2교시 시연 화면(말로 요청 → SKILL.md 생성).
