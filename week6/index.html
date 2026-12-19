@@ -1,0 +1,1388 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GEOJE ANCHOR TIMES — AI 실무 적용 워크숍 6회차 최종 특집호 | 거제대학교 앵커사업단</title>
+<meta name="description" content="AI 실무 적용 6회차 워크숍 — 6회차: 실전 사례 발표 &amp; 나만의 AI 규칙서 (3시간 180분 과정). 거제대학교 앵커사업단 옥영희.">
+<link rel="icon" href="assets/pini-favicon.png" type="image/png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap">
+<style>
+:root{
+  --paper:#FAF8F5;
+  --paper2:#F3EFE6;
+  --card:#FFFFFF;
+  --ink:#111111;
+  --sub:#525252;
+  --muted:#8A8478;
+  --red:#C81E1E;
+  --red-soft:#FBEDED;
+  --line:#111111;
+  --line2:#D6D1C7;
+  --serif:'Playfair Display','Noto Serif KR','Nanum Myeongjo',Georgia,'Times New Roman',serif;
+  --serif-kr:'Noto Serif KR','Nanum Myeongjo',Georgia,serif;
+  --sans:'Pretendard Variable',Pretendard,'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:#231F1C;
+  color:var(--ink);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow:hidden;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+button{font-family:inherit}
+
+/* ---------- viewer ---------- */
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;flex:none;position:relative;transform-origin:center center}
+.slide{
+  position:absolute;inset:0;width:1280px;height:720px;
+  background:var(--paper);
+  border-radius:2px;overflow:hidden;
+  display:none;flex-direction:column;
+  font-size:22px;line-height:1.45;
+  padding:1.02em 1.75em .82em;
+  box-shadow:0 30px 90px rgba(0,0,0,.45);
+}
+.slide.active{display:flex}
+
+/* ---------- folio (top bar) ---------- */
+.s-top{display:flex;align-items:center;justify-content:space-between;gap:.7em;padding-bottom:.26em;border-bottom:1px solid var(--ink);margin-bottom:.42em;font-size:.5em;line-height:1.2;letter-spacing:.03em}
+.s-brand{display:flex;align-items:center;gap:.5em;min-width:0}
+.s-brand img{height:2.1em;width:auto;display:block}
+.s-mast{font-family:var(--serif);font-weight:900;letter-spacing:.08em;font-size:1.06em;color:var(--ink);white-space:nowrap}
+.s-sec{font-weight:800;color:var(--sub);letter-spacing:.04em;white-space:nowrap}
+.s-pg{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.04em;white-space:nowrap;border-left:1px solid var(--line2);padding-left:.7em}
+
+/* ---------- head ---------- */
+.s-head{margin-bottom:.28em}
+.kicker{display:inline-flex;align-items:center;gap:.45em;font-size:.52em;font-weight:800;color:var(--red);letter-spacing:.08em}
+.kicker::before{content:"";width:.7em;height:.7em;background:var(--red);flex:none}
+.s-title{font-family:var(--serif-kr);margin:.15em 0 0;font-size:1.36em;line-height:1.2;font-weight:900;letter-spacing:-.035em;color:var(--ink)}
+.s-title .hl{color:var(--red)}
+.s-sub{margin:.16em 0 0;font-size:.68em;line-height:1.44;color:var(--sub);font-weight:500}
+.s-sub b{color:var(--ink);font-weight:800}
+
+/* ---------- body ---------- */
+.s-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.44em}
+
+/* ---------- shared ---------- */
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.56em;align-items:stretch;min-height:0}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em;align-items:stretch;min-height:0}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:.42em;align-items:stretch;min-height:0}
+.box{background:var(--card);border:1px solid var(--line2);padding:.55em .68em;min-width:0;display:flex;flex-direction:column;gap:.24em}
+.box.top-ink{border-top:3px solid var(--ink)}
+.box.top-red{border-top:3px solid var(--red)}
+.box-cap{font-size:.5em;font-weight:800;letter-spacing:.1em;color:var(--red)}
+.box h3{margin:0;font-family:var(--serif-kr);font-size:.84em;font-weight:900;letter-spacing:-.02em;line-height:1.3}
+.box p{margin:0;font-size:.63em;line-height:1.44;color:var(--ink);font-weight:600}
+.box p b{font-weight:800}
+.box small{font-size:.88em;color:var(--sub);font-weight:500;display:block;margin-top:.1em}
+.box ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.16em}
+.box li{font-size:.62em;line-height:1.4;font-weight:600;padding-left:.8em;position:relative}
+.box li::before{content:"";position:absolute;left:0;top:.52em;width:.32em;height:.32em;background:var(--ink)}
+
+.pull{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:.3em .4em;display:flex;align-items:center;justify-content:center;gap:.6em;text-align:center;background:var(--paper)}
+.pull q{quotes:none;font-family:var(--serif-kr);font-size:.96em;font-weight:700;line-height:1.34;letter-spacing:-.02em}
+.pull q em{font-style:normal;color:var(--red)}
+.pull .by{font-size:.52em;font-weight:700;color:var(--sub);white-space:nowrap}
+
+.grow{flex:1}
+.box.center,.ba.center,.flow.center,.done-list.center,.cert.center{justify-content:center}
+.strip-note{display:flex;align-items:center;gap:.5em;background:var(--ink);color:var(--paper);padding:.34em .62em;font-size:.62em;font-weight:700;line-height:1.4}
+.strip-note b{color:#F2B8B8}
+
+.target-strip{display:flex;align-items:center;gap:.6em;background:var(--paper2);border:1px solid var(--line2);padding:.32em .6em;font-size:.6em;font-weight:600;color:var(--ink);line-height:1.35}
+.target-strip .tg{flex:none;background:var(--ink);color:var(--paper);font-weight:800;padding:.16em .5em;font-size:.9em;letter-spacing:.02em}
+
+.roadmap{display:flex;align-items:center;gap:.3em;flex-wrap:wrap;font-size:.56em;font-weight:700;color:var(--sub)}
+.rm{padding:.24em .58em;border:1px solid var(--line2);background:var(--card);white-space:nowrap}
+.rm.now{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:800}
+.rm-arrow{color:var(--muted);font-weight:800}
+.rm-cap{font-family:var(--serif-kr);font-weight:900;color:var(--red);letter-spacing:.04em;margin-right:.2em}
+
+/* ---------- slide 1 cover ---------- */
+.s-cover{padding:.92em 1.75em .82em}
+.cover-top{border-bottom:3px double var(--ink);padding-bottom:.3em;margin-bottom:.42em;text-align:center}
+.ct-org{font-size:.44em;font-weight:700;letter-spacing:.13em;color:var(--sub)}
+.ct-mast{font-family:var(--serif);font-weight:900;font-size:1.92em;line-height:1.04;letter-spacing:.045em;margin:.06em 0 .04em}
+.ct-meta{display:flex;justify-content:center;gap:1.1em;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:.24em;font-size:.44em;font-weight:700;color:var(--sub);letter-spacing:.04em}
+.ct-meta .ct-ed{color:var(--red);font-weight:800}
+.cover-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.17fr .83fr;gap:.9em;align-items:stretch}
+.cover-left{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0}
+.cover-title{font-family:var(--serif-kr);margin:.12em 0 0;font-size:1.95em;line-height:1.1;font-weight:900;letter-spacing:-.05em}
+.cover-title em{font-style:normal;color:var(--red)}
+.cover-deck{margin:.4em 0 .48em;font-size:.76em;line-height:1.46;font-weight:500;color:var(--sub)}
+.cover-deck b{color:var(--ink);font-weight:800}
+.cover-tags{display:flex;flex-wrap:wrap;gap:.22em;margin-bottom:.52em}
+.cover-tags span{font-size:.5em;font-weight:700;color:var(--ink);border:1px solid var(--ink);padding:.24em .56em;background:var(--card)}
+.cover-meta{display:flex;gap:1.1em;flex-wrap:wrap;border-top:1px solid var(--line2);padding-top:.36em;width:100%}
+.cm small{display:block;font-size:.44em;font-weight:800;letter-spacing:.1em;color:var(--red);margin-bottom:.08em}
+.cm b{display:block;font-size:.7em;font-weight:800;color:var(--ink);line-height:1.25}
+.cm span{display:block;font-size:.48em;color:var(--sub);font-weight:500;margin-top:.12em}
+.cover-right{display:flex;flex-direction:column;gap:.4em;min-height:0;justify-content:center}
+.photo{margin:0;background:var(--card);border:1px solid var(--ink);padding:.3em .3em .24em;display:flex;flex-direction:column;align-items:center}
+.photo img{width:auto;height:11.2em;max-width:100%;object-fit:contain;display:block}
+.photo figcaption{font-size:.47em;color:var(--sub);border-top:1px solid var(--line2);width:100%;padding-top:.2em;margin-top:.22em;text-align:center;font-weight:600}
+.issue-box{background:var(--card);border:1px solid var(--line2);border-top:3px solid var(--ink);padding:.32em .54em}
+.ib-cap{font-size:.47em;font-weight:800;letter-spacing:.1em;color:var(--red);margin-bottom:.16em}
+.issue-box ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.12em}
+.issue-box li{font-size:.58em;font-weight:600;color:var(--ink);display:flex;gap:.4em;align-items:baseline}
+.issue-box li b{font-family:var(--serif-kr);color:var(--red);font-weight:900;font-size:.95em;flex:none}
+
+/* ---------- slide 2 schedule ---------- */
+.sched{display:flex;align-items:stretch;gap:.16em}
+.sch-main{flex:1;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ink);padding:.32em .5em;display:flex;flex-direction:column;gap:.04em;min-width:0}
+.sch-main.alt{border-top-color:var(--red)}
+.sch-main b{font-family:var(--serif-kr);font-size:.8em;font-weight:900;letter-spacing:-.02em}
+.sch-main span{font-size:.5em;font-weight:800;color:var(--red);letter-spacing:.02em}
+.sch-main em{font-style:normal;font-size:.56em;font-weight:600;color:var(--ink);line-height:1.35;margin-top:.1em}
+.sch-break{flex:none;width:3.6em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.04em;background:var(--paper2);border:1px solid var(--line2);padding:.2em}
+.sch-break b{font-size:.5em;font-weight:800;color:var(--sub)}
+.sch-break span{font-size:.44em;color:var(--muted);font-weight:700}
+
+/* ---------- slide 3 themes ---------- */
+.theme-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.3em}
+.th-card{background:var(--card);border:1px solid var(--line2);display:flex;flex-direction:column;min-width:0}
+.th-swatch{height:4.3em;display:flex;align-items:flex-start;justify-content:space-between;padding:.26em .32em}
+.th-swatch .no{font-family:var(--serif);font-size:1.08em;font-weight:900;line-height:1;background:rgba(255,255,255,.94);color:#111;padding:.08em .24em}
+.th-card.light .th-swatch .no{background:#111;color:var(--paper)}
+.th-swatch .sw{align-self:flex-end;font-size:.39em;font-weight:800;letter-spacing:.05em;background:rgba(255,255,255,.92);color:#111;padding:.14em .34em;line-height:1.2}
+.th-body{padding:.34em .4em .4em;display:flex;flex-direction:column;gap:.12em}
+.th-name{font-family:var(--serif-kr);font-size:.78em;font-weight:900;letter-spacing:-.02em;line-height:1.25}
+.th-topic{font-size:.52em;font-weight:700;color:var(--sub);line-height:1.3}
+.th-quote{font-size:.52em;font-weight:600;color:var(--ink);line-height:1.36;border-top:1px solid var(--line2);padding-top:.2em;margin-top:.06em}
+
+/* ---------- slide 4 making-of 2 ---------- */
+.mk-item{display:grid;grid-template-columns:3.6em 1fr;gap:.4em;align-items:start;border-top:1px solid var(--line2);padding-top:.32em}
+.mk-item:first-of-type{border-top:0;padding-top:.1em}
+.mk-time{font-size:.52em;font-weight:800;color:var(--red);letter-spacing:.02em;line-height:1.3}
+.mk-q{font-size:.62em;font-weight:700;line-height:1.4;color:var(--ink)}
+.mk-q q{quotes:none}
+.mk-r{grid-column:2;font-size:.54em;font-weight:700;color:var(--sub);line-height:1.36}
+.mk-r b{color:var(--ink)}
+.big-quote{margin:0;font-family:var(--serif-kr);font-size:1.3em;font-weight:900;letter-spacing:-.03em;line-height:1.2}
+
+/* ---------- slide 5 before/after table ---------- */
+.ntable{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--card);flex:1}
+.nt-head,.nt-row{display:grid;grid-template-columns:1.05fr 1.25fr 1.2fr;gap:.6em;padding:.34em .56em}
+.nt-head{background:var(--ink);color:var(--paper);font-size:.55em;font-weight:800;letter-spacing:.05em}
+.nt-row{border-top:1px solid var(--line2);align-items:center;flex:1}
+.nt-row>div{font-size:.64em;line-height:1.42;font-weight:600}
+.nt-row b{font-weight:800}
+.nt-row .rt{display:inline-block;font-size:.82em;font-weight:800;color:var(--red);border:1px solid var(--red);padding:.02em .34em;margin-right:.28em;vertical-align:.06em}
+.nt-row small{display:block;font-size:.86em;font-weight:500;color:var(--sub);margin-top:.08em}
+
+/* ---------- slide 6/7 ---------- */
+.big-no{font-family:var(--serif);font-size:1.7em;font-weight:900;line-height:.95;color:var(--red)}
+.time-chip{align-self:flex-start;font-size:.48em;font-weight:800;letter-spacing:.04em;background:var(--ink);color:var(--paper);padding:.2em .5em}
+.example{margin-top:auto;background:var(--paper2);border-left:3px solid var(--red);padding:.3em .5em;font-size:.56em;font-weight:600;line-height:1.4;color:var(--ink)}
+.example::before{content:"예 — ";font-weight:800;color:var(--red)}
+.timer-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:.28em}
+.tm{background:var(--card);border:1px solid var(--line2);padding:.24em .4em;text-align:center}
+.tm b{display:block;font-family:var(--serif);font-size:.78em;font-weight:900;color:var(--red)}
+.tm span{font-size:.5em;font-weight:600;color:var(--sub)}
+.fb-list{display:flex;flex-direction:column;gap:.24em}
+.fb{display:grid;grid-template-columns:1.35em 1fr;gap:.4em;align-items:start;background:var(--paper2);padding:.32em .46em}
+.fb i{font-style:normal;width:1.25em;height:1.25em;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-size:.62em;font-weight:900}
+.fb p{margin:0;font-size:.62em;line-height:1.4;font-weight:600}
+.fb p b{font-weight:800}
+.fb p small{display:block;font-size:.88em;font-weight:500;color:var(--sub)}
+
+/* ---------- slide 8 permission line ---------- */
+.line-split{display:grid;grid-template-columns:1fr .34fr 1fr;align-items:stretch;min-height:0;flex:1}
+.perm{border:1px solid var(--line);background:var(--card);padding:.56em .72em;display:flex;flex-direction:column;gap:.3em;min-width:0}
+.perm.auto{border-top:4px solid var(--ink)}
+.perm.approve{border-top:4px solid var(--red)}
+.perm-head{display:flex;align-items:baseline;justify-content:space-between;gap:.4em;border-bottom:1px solid var(--line2);padding-bottom:.2em}
+.perm-head b{font-family:var(--serif-kr);font-size:.94em;font-weight:900;letter-spacing:-.01em}
+.perm-head span{font-size:.48em;font-weight:800;letter-spacing:.1em;color:var(--sub)}
+.perm.approve .perm-head span{color:var(--red)}
+.perm-sub{margin:0;font-size:.56em;line-height:1.4;color:var(--sub);font-weight:600}
+.perm-list{display:grid;grid-template-columns:1fr 1fr;gap:.24em .44em;flex:1;align-content:space-evenly}
+.perm-list div{font-size:.68em;font-weight:700;line-height:1.36;display:flex;align-items:flex-start;gap:.34em}
+.perm-list i{font-style:normal;flex:none;display:inline-flex;width:1.05em;height:1.05em;align-items:center;justify-content:center;font-size:.82em;font-weight:900;margin-top:.08em;background:var(--ink);color:var(--paper)}
+.perm.approve .perm-list i{background:var(--red);color:#fff}
+.perm-list small{display:block;font-size:.84em;font-weight:500;color:var(--sub);line-height:1.32}
+.line-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.line-mid::before{content:"";position:absolute;top:.1em;bottom:.1em;left:50%;border-left:1px dashed var(--ink)}
+.line-mid span{position:relative;background:var(--red);color:#fff;font-size:.4em;font-weight:900;letter-spacing:.12em;padding:.36em .16em;writing-mode:vertical-rl;text-orientation:mixed;white-space:nowrap}
+
+/* ---------- slide 9 identity ---------- */
+.quote-hero{border-top:3px double var(--ink);border-bottom:3px double var(--ink);padding:.34em .3em;text-align:center;background:var(--card)}
+.quote-hero .qh-cap{font-size:.48em;font-weight:800;letter-spacing:.12em;color:var(--red);margin-bottom:.16em}
+.quote-hero q{quotes:none;font-family:var(--serif-kr);font-size:1.3em;font-weight:900;letter-spacing:-.03em;line-height:1.3}
+.quote-hero q em{font-style:normal;color:var(--red)}
+.quote-hero .qh-by{font-size:.52em;color:var(--sub);font-weight:600;margin-top:.2em}
+
+/* ---------- slide 11 before/after ---------- */
+.ba{background:var(--card);border:1px solid var(--line2);padding:.46em .58em;display:flex;flex-direction:column;gap:.26em;min-width:0}
+.ba.before{border-top:4px solid var(--sub)}
+.ba.after{border-top:4px solid var(--red);background:#FFFDF9}
+.ba-label{font-size:.5em;font-weight:800;letter-spacing:.1em;color:var(--sub)}
+.ba.after .ba-label{color:var(--red)}
+.ba-q{font-family:var(--serif-kr);font-size:.76em;font-weight:700;line-height:1.42;border-left:3px solid var(--line2);padding-left:.42em}
+.ba.after .ba-q{border-left-color:var(--red)}
+.ba-res{font-size:.62em;line-height:1.42;font-weight:600;color:var(--ink)}
+.ba-res b{color:var(--red)}
+
+/* ---------- slide 12 worksheet ---------- */
+.ws-grid{display:grid;grid-template-columns:1fr 1fr;gap:.38em}
+.ws{background:var(--card);border:1px solid var(--line);padding:.4em .52em;display:flex;flex-direction:column;gap:.14em;min-width:0}
+.ws-head{display:flex;align-items:center;gap:.38em}
+.ws-no{width:1.2em;height:1.2em;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:.7em;font-weight:900;flex:none}
+.ws h3{margin:0;font-family:var(--serif-kr);font-size:.78em;font-weight:900;letter-spacing:-.02em}
+.ws p{margin:0;font-size:.55em;color:var(--sub);font-weight:600;line-height:1.36}
+.ws .line{border-bottom:1px dashed #9A9488;height:1.05em}
+.ws .eg{font-size:.5em;color:var(--red);font-weight:700}
+.time-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.28em}
+.time-row div{background:var(--paper2);border:1px solid var(--line2);padding:.24em .4em;font-size:.5em;font-weight:700;color:var(--ink);text-align:center;line-height:1.3}
+.time-row b{display:block;font-family:var(--serif);color:var(--red);font-size:.95em}
+
+/* ---------- slide 13 rulebook ---------- */
+.doc{background:var(--card);border:1px solid var(--line);padding:.5em .68em;display:flex;flex-direction:column;gap:.32em;min-height:0;flex:1;justify-content:space-between}
+.doc-head{display:flex;align-items:baseline;justify-content:space-between;gap:.5em;border-bottom:2px solid var(--ink);padding-bottom:.22em}
+.doc-head b{font-family:var(--serif-kr);font-size:.86em;font-weight:900;letter-spacing:-.02em}
+.doc-head span{font-size:.48em;font-weight:700;color:var(--sub);letter-spacing:.03em}
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:.34em .58em;flex:1;align-content:space-evenly}
+.doc-sec{border-top:2px solid var(--ink);padding-top:.2em;min-width:0}
+.doc-sec.red{border-top-color:var(--red)}
+.doc-sec h3{margin:0 0 .1em;font-size:.58em;font-weight:800;color:var(--red);letter-spacing:.02em;display:flex;gap:.34em;align-items:baseline}
+.doc-sec h3 i{font-style:normal;font-family:var(--serif);font-size:1.15em;color:var(--ink)}
+.doc-sec ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.06em}
+.doc-sec li{font-size:.66em;line-height:1.48;font-weight:600;padding-left:.68em;position:relative}
+.doc-sec li::before{content:"·";position:absolute;left:.1em;top:-.06em;font-weight:900;color:var(--red)}
+.doc-sec li b{font-weight:800}
+.doc-foot{display:flex;align-items:center;justify-content:space-between;gap:.5em;border-top:1px solid var(--line2);padding-top:.2em;font-size:.5em;color:var(--sub);font-weight:600}
+.stamp{border:2px solid var(--red);color:var(--red);font-weight:900;letter-spacing:.08em;padding:.14em .5em;transform:rotate(-2deg);font-size:.95em;display:inline-block;white-space:nowrap}
+
+/* ---------- slide 14 flow ---------- */
+.flow4{display:grid;grid-template-columns:repeat(4,1fr);gap:.3em}
+.flow{background:var(--card);border:1px solid var(--line2);border-top:3px solid var(--ink);padding:.4em .5em;display:flex;flex-direction:column;gap:.12em;min-width:0}
+.flow .st{font-family:var(--serif);font-size:1.15em;font-weight:900;color:var(--red);line-height:1}
+.flow h3{margin:0;font-family:var(--serif-kr);font-size:.76em;font-weight:900}
+.flow p{margin:0;font-size:.56em;line-height:1.4;color:var(--ink);font-weight:600}
+.flow p b{font-weight:800}
+
+/* ---------- slide 15 archive ---------- */
+.archive{display:grid;grid-template-columns:repeat(3,1fr);gap:.34em .5em;flex:1}
+.arc{background:var(--card);border:1px solid var(--line2);border-left:5px solid var(--ink);padding:.32em .52em;display:flex;flex-direction:column;justify-content:center;gap:.1em;min-width:0}
+.arc .ah{display:flex;align-items:baseline;gap:.4em}
+.arc .ano{font-family:var(--serif);font-size:.95em;font-weight:900;color:var(--red);line-height:1}
+.arc .atheme{font-size:.46em;font-weight:800;letter-spacing:.03em;color:var(--sub)}
+.arc h3{margin:0;font-size:.62em;font-weight:800;line-height:1.3}
+.arc p{margin:0;font-size:.54em;font-weight:600;color:var(--sub);line-height:1.36}
+.arc.now{border-left-color:var(--red);background:#FFFCF7}
+
+/* ---------- slide 16 completion ---------- */
+.done-list{display:flex;flex-direction:column;gap:.24em}
+.done{display:flex;align-items:flex-start;gap:.42em;background:var(--card);border:1px solid var(--line2);padding:.3em .48em}
+.done .ck{flex:none;width:1.08em;height:1.08em;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.62em;margin-top:.1em;color:var(--red)}
+.done p{margin:0;font-size:.62em;line-height:1.4;font-weight:600}
+.done b{font-weight:800}
+.cert{background:var(--ink);color:var(--paper);padding:.56em .66em;display:flex;flex-direction:column;gap:.26em;border:1px solid var(--ink)}
+.cert .ccap{font-size:.46em;font-weight:800;letter-spacing:.12em;color:#E7B7B7}
+.cert h3{margin:0;font-family:var(--serif-kr);font-size:.98em;font-weight:900;line-height:1.26;letter-spacing:-.02em}
+.cert .cline{height:1px;background:rgba(255,255,255,.28)}
+.cert p{margin:0;font-size:.55em;line-height:1.44;color:#E9E3D8;font-weight:500}
+.cert .sig{font-family:var(--serif-kr);font-size:.72em;font-weight:700}
+
+/* ---------- slide 17 end ---------- */
+.end-quote{font-family:var(--serif-kr);font-size:1.85em;line-height:1.28;font-weight:900;letter-spacing:-.04em;border-top:4px double var(--ink);border-bottom:4px double var(--ink);padding:.28em 0;text-align:center;margin:0}
+.end-quote em{font-style:normal;color:var(--red)}
+.end-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em}
+.end-item{border-top:2px solid var(--ink);padding-top:.24em}
+.end-item b{display:block;font-family:var(--serif-kr);font-size:.76em;font-weight:900;margin-bottom:.08em}
+.end-item p{margin:0;font-size:.58em;line-height:1.4;color:var(--sub);font-weight:600}
+.end-sig{display:flex;align-items:center;justify-content:space-between;gap:.6em}
+.end-sig .es-by b{display:block;font-family:var(--serif-kr);font-size:.88em;font-weight:900}
+.end-sig .es-by span{font-size:.52em;color:var(--sub);font-weight:600}
+.end-sig img{height:4em;width:auto}
+
+/* ---------- HUD ---------- */
+.progress{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--ink));z-index:70;transition:width .25s ease}
+.hud{
+  position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;
+  display:flex;align-items:center;gap:5px;
+  background:rgba(17,17,17,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:999px;padding:6px 8px;color:#FAF8F5;font-size:13px;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+  white-space:nowrap;
+}
+.hud button{
+  border:0;background:rgba(255,255,255,.1);color:#FAF8F5;cursor:pointer;
+  padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;
+  display:inline-flex;align-items:center;gap:5px;line-height:1;
+  transition:background .15s ease;
+}
+.hud button:hover{background:rgba(255,255,255,.22)}
+.hud button:focus-visible{outline:2px solid #F2B8B8;outline-offset:2px}
+.hud button[aria-pressed="true"]{background:var(--red);color:#fff}
+.hud .count{min-width:54px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.03em;opacity:.95}
+.hud svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* notes */
+.notes{
+  position:fixed;left:50%;bottom:66px;transform:translateX(-50%);z-index:65;
+  width:min(860px,calc(100vw - 24px));
+  background:rgba(17,17,17,.96);color:#FAF8F5;border:1px solid rgba(200,30,30,.45);
+  border-radius:14px;padding:12px 16px 13px;font-size:14px;line-height:1.5;
+  box-shadow:0 14px 40px rgba(0,0,0,.42);
+}
+.notes[hidden]{display:none}
+.notes .n-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;letter-spacing:.08em;color:#F0A9A9;margin-bottom:4px}
+.notes p{margin:0}
+.notes .n-body{white-space:pre-line}
+
+/* ---------- reflow (mobile portrait) ---------- */
+body.reflow{background:var(--paper);overflow-y:auto;-webkit-overflow-scrolling:touch}
+body.reflow #viewport{position:static;display:block;padding:0 0 66px}
+body.reflow #stage{width:100%;height:auto;transform:none!important}
+body.reflow .slide{
+  position:relative;width:100%;height:auto;min-height:calc(100vh - 66px);
+  border-radius:0;box-shadow:none;overflow:visible;
+  font-size:clamp(15px,4.25vw,20px);
+  padding:1.1em 1.05em 1.4em;
+}
+body.reflow .s-title{font-size:1.22em}
+body.reflow .s-sub{font-size:.7em}
+body.reflow .s-body{justify-content:flex-start}
+body.reflow .cover-grid,body.reflow .row2,body.reflow .row3,body.reflow .row4,
+body.reflow .line-split,body.reflow .ws-grid,body.reflow .doc-grid,
+body.reflow .archive,body.reflow .flow4,body.reflow .time-row,body.reflow .end-row,
+body.reflow .timer-strip,body.reflow .doc-grid,body.reflow .make-grid{
+  grid-template-columns:1fr;
+}
+body.reflow .theme-grid{grid-template-columns:1fr 1fr}
+body.reflow .cover-right{order:-1;margin:.2em 0 .6em}
+body.reflow .cover-left{justify-content:flex-start}
+body.reflow .cover-grid{flex:none}
+body.reflow .cover-top{text-align:left}
+body.reflow .ct-meta{justify-content:flex-start}
+body.reflow .ct-mast{font-size:1.45em}
+body.reflow .cover-title{font-size:1.55em}
+body.reflow .cover-meta{gap:.7em;flex-direction:column}
+body.reflow .sched{flex-direction:column}
+body.reflow .sch-break{width:auto;flex-direction:row;gap:.5em;padding:.28em}
+body.reflow .line-mid{padding:.1em 0}
+body.reflow .line-mid::before{display:none}
+body.reflow .line-mid span{writing-mode:horizontal-tb}
+body.reflow .perm-list{grid-template-columns:1fr}
+body.reflow .nt-head{display:none}
+body.reflow .nt-row{grid-template-columns:1fr;gap:.18em}
+body.reflow .mk-item{grid-template-columns:1fr}
+body.reflow .mk-r{grid-column:1}
+body.reflow .s-top{font-size:.46em;gap:.4em}
+body.reflow .s-sec{display:none}
+body.reflow .photo img{height:9em}
+body.reflow .notes{bottom:58px;font-size:13px}
+body.reflow .hud{bottom:8px;font-size:12px;padding:5px 6px;gap:3px;max-width:calc(100vw - 12px)}
+body.reflow .hud button{padding:7px 9px;font-size:12px}
+
+@media (max-width:760px){
+  .hud .lbl-long{display:none}
+  .hud .count{min-width:44px}
+}
+@media (max-width:400px){
+  .hud button{padding:7px 8px;font-size:11.5px}
+  .hud button .lbl{display:none}
+  .hud .lbl-long{display:none}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  html,body{overflow:visible!important;height:auto!important;background:#fff!important}
+  .hud,.notes,.progress{display:none!important}
+  #viewport{position:static!important;display:block!important;padding:0!important}
+  #stage{width:auto!important;height:auto!important;transform:none!important}
+  .slide,body.reflow .slide{
+    display:flex!important;position:relative!important;
+    width:1280px!important;height:720px!important;min-height:0!important;
+    border-radius:0!important;box-shadow:none!important;overflow:hidden!important;
+    font-size:22px!important;padding:1.02em 1.75em .82em!important;
+    break-after:page;page-break-after:always;zoom:.8;
+  }
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+</style>
+</head>
+<body>
+
+<main id="viewport" aria-label="AI 실무 적용 워크숍 6회차 최종 특집호 슬라이드">
+<div id="stage">
+
+<!-- ============ 1. 표지 ============ -->
+<section class="slide s-cover active" data-notes="6회차 마지막 특집호를 엽니다. 오늘은 1회차 불편함이 어떻게 풀렸는지 3분 사례로 나누고, 안전하게 맡길 선과 내 출력 포맷을 정한 뒤, 내 업무용 AI 규칙서 한 장을 완성합니다.">
+  <div class="cover-top">
+    <div class="ct-org">거제대학교 앵커사업단 · AI 실무 적용 6회차 워크숍</div>
+    <div class="ct-mast" aria-label="GEOJE ANCHOR TIMES · 제6회차 최종 특집호">GEOJE ANCHOR TIMES</div>
+    <div class="ct-meta">
+      <span class="ct-ed">제6회차 최종 특집호</span>
+      <span>2026년 12월 19일 토요일</span>
+      <span>제6호 · 전 17면</span>
+      <span>값 · 오늘의 불편함 1건</span>
+    </div>
+  </div>
+  <div class="cover-grid">
+    <div class="cover-left">
+      <span class="kicker">FINAL EDITION · 6회차</span>
+      <h1 class="cover-title">실전 사례 발표 &amp;<br><em>나만의 AI 규칙서</em></h1>
+      <p class="cover-deck">1회차에 적은 불편함이 <b>어디까지 왔는지</b> 나누고,<br>안전하게 맡길 선과 내 출력 포맷을 정해 <b>AGENTS.md 한 장</b>으로 마무리합니다.</p>
+      <div class="cover-tags" aria-hidden="true">
+        <span>#3분_사례_발표</span><span>#안전한_위임_선</span><span>#출력_포맷_고정</span><span>#AI_규칙서_완성</span>
+      </div>
+      <div class="cover-meta">
+        <div class="cm"><small>과정</small><b>3시간 · 180분</b><span>1교시 50 · 휴식 10 · 2교시 60 · 휴식 10 · 3교시 50</span></div>
+        <div class="cm"><small>강사</small><b>앵커사업단 옥영희</b><span>대상 · 직장 동료</span></div>
+      </div>
+    </div>
+    <div class="cover-right">
+      <figure class="photo">
+        <img src="assets/pini.webp" alt="거제대학교 캐릭터 피니">
+        <figcaption>오늘 특집호의 길잡이 — 거제대학교 캐릭터 피니</figcaption>
+      </figure>
+      <div class="issue-box">
+        <div class="ib-cap">이 번호의 주기사</div>
+        <ol>
+          <li><b>1교시</b> 비포·애프터 &amp; 3분 사례 발표</li>
+          <li><b>2교시</b> 안전한 위임 선 &amp; 출력 포맷 고정</li>
+          <li><b>3교시</b> 내 업무용 AI 규칙서 1장 완성</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. 오늘의 3시간 ============ -->
+<section class="slide" data-notes="오늘의 3시간 편성입니다. 1교시에 비포·애프터와 3분 사례 발표, 2교시에 안전한 위임 선과 출력 포맷, 3교시에 AI 규칙서 1장 완성과 수료입니다. 준비물은 3분 발표 메모와 규칙서 초안입니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span class="s-mast">GEOJE ANCHOR TIMES</span></div>
+    <span class="s-sec">AI 실무 적용 워크숍 · 제6회차 최종 특집호</span>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">진행 안내 · 오늘의 편성표</div>
+    <h2 class="s-title">오늘의 3시간 — <span class="hl">사례 발표</span>에서 <span class="hl">AI 규칙서</span>까지</h2>
+    <p class="s-sub">1교시에 나누고, 2교시에 선을 긋고, 3교시에 한 장으로 완성합니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="target-strip"><span class="tg">대상 · 직장 동료</span><span>준비물 — 3분 발표 메모 · AI 규칙서 초안 · 5회차에 만든 내 도구</span></div>
+    <div class="sched">
+      <div class="sch-main"><b>1교시 · 50분</b><span>비포·애프터 정리 &amp; 3분 사례 발표</span><em>1회차 불편함은 어떻게 풀렸나 · 동료 간 발표와 피드백</em></div>
+      <div class="sch-break"><b>휴식</b><span>10분</span></div>
+      <div class="sch-main alt"><b>2교시 · 60분</b><span>안전한 위임 선 &amp; 출력 포맷 고정</span><em>자동 vs 승인 · AI 비서 명의 · 나만의 출력 포맷</em></div>
+      <div class="sch-break"><b>휴식</b><span>10분</span></div>
+      <div class="sch-main"><b>3교시 · 50분</b><span>AI 규칙서 1장 완성 &amp; 수료</span><em>AGENTS.md 네 칸 실습 · 완성 예시 · 6회차 수료</em></div>
+    </div>
+    <div class="row3">
+      <div class="box top-ink">
+        <div class="box-cap">1교시 · 50분</div>
+        <h3>비포·애프터 &amp; 3분 사례 발표</h3>
+        <ul>
+          <li>1회차 불편함 Top 3 → 2~5회차 해법 → 달라진 것</li>
+          <li>3분 발표 가이드 3칸 — 불편함 · 만든 것 · 달라진 점</li>
+          <li>동료 피드백 — 칭찬 한 줄, 제안 한 문장</li>
+        </ul>
+      </div>
+      <div class="box top-red">
+        <div class="box-cap">2교시 · 60분</div>
+        <h3>안전한 위임 선 &amp; 출력 포맷 고정</h3>
+        <ul>
+          <li>자동 영역 vs 승인 필수 영역 — 권한 경계</li>
+          <li>외부 발송은 AI 비서 명의로 — 첫 줄에 밝히기</li>
+          <li>두괄식 · 표 · 실제 값 · 일정 구분 4가지</li>
+        </ul>
+      </div>
+      <div class="box top-ink">
+        <div class="box-cap">3교시 · 50분</div>
+        <h3>내 업무용 AI 규칙서 1장 완성</h3>
+        <ul>
+          <li>4칸 워크시트 — 역할 · 포맷 · 권한 선 · 절대 금지</li>
+          <li>옥영희 님의 실제 규칙서 완성 예시</li>
+          <li>규칙서 두는 법 · 6회차 대장정 마무리</li>
+        </ul>
+      </div>
+    </div>
+    <div class="roadmap">
+      <span class="rm-cap">6회차 로드맵</span>
+      <span class="rm">01 불편함 찾기</span><span class="rm-arrow">›</span>
+      <span class="rm">02 AI 3사·개인비서</span><span class="rm-arrow">›</span>
+      <span class="rm">03 스킬 만들기</span><span class="rm-arrow">›</span>
+      <span class="rm">04 실무 적용·명령법</span><span class="rm-arrow">›</span>
+      <span class="rm">05 바이브코딩·MCP</span><span class="rm-arrow">›</span>
+      <span class="rm now">06 사례 발표 · AI 규칙서</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. 제작 과정 공개 1/2 ============ -->
+<section class="slide" data-notes="제작 과정 공개입니다. 1회차 거제대·피니부터 2회차 네이버, 3회차 카톡, 4회차 토스, 5회차 애플, 6회차 뉴스까지 — 여섯 테마 모두 '디자인은 6회차 다 다르게'라는 한 마디에서 나왔습니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span class="s-mast">GEOJE ANCHOR TIMES</span></div>
+    <span class="s-sec">AI 실무 적용 워크숍 · 제6회차 최종 특집호</span>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">제작 과정 공개 · 1/2</div>
+    <h2 class="s-title">여섯 회차, 여섯 개의 지면 — 스타일도 모두 <span class="hl">대화</span>로 정했습니다</h2>
+    <p class="s-sub">옥영희 님이 회차마다 스타일을 한 마디로 정하면, AI가 그 테마의 슬라이드와 배포까지 만들었습니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="theme-grid">
+      <div class="th-card">
+        <div class="th-swatch" style="background:linear-gradient(135deg,#0F2C59,#1D5B9B)"><span class="no">01</span><span class="sw">#0F2C59</span></div>
+        <div class="th-body"><b class="th-name">거제대 · 피니</b><span class="th-topic">불편함 찾기 · 구글 생태계 · 보안</span><span class="th-quote">“1회차는 대학 색상과 피니로고”</span></div>
+      </div>
+      <div class="th-card">
+        <div class="th-swatch" style="background:#03C75A"><span class="no">02</span><span class="sw">#03C75A</span></div>
+        <div class="th-body"><b class="th-name">네이버</b><span class="th-topic">AI 3사 비교 · 개인비서 실사용</span><span class="th-quote">“네이버”</span></div>
+      </div>
+      <div class="th-card light">
+        <div class="th-swatch" style="background:#FEE500"><span class="no">03</span><span class="sw">#FEE500</span></div>
+        <div class="th-body"><b class="th-name">카카오톡</b><span class="th-topic">바이브코딩 입문 · 스킬 만들기</span><span class="th-quote">“카톡”</span></div>
+      </div>
+      <div class="th-card">
+        <div class="th-swatch" style="background:linear-gradient(135deg,#0064FF,#191F28)"><span class="no">04</span><span class="sw">#0064FF</span></div>
+        <div class="th-body"><b class="th-name">토스</b><span class="th-topic">실전 업무 적용 · 오류 고치기 · 명령법</span><span class="th-quote">“토스”</span></div>
+      </div>
+      <div class="th-card light">
+        <div class="th-swatch" style="background:linear-gradient(135deg,#F5F5F7 0%,#F5F5F7 48%,#1D1D1F 50%,#1D1D1F 100%)"><span class="no">05</span><span class="sw">#0071E3</span></div>
+        <div class="th-body"><b class="th-name">애플</b><span class="th-topic">바이브코딩 · MCP로 숙제 해결</span><span class="th-quote">“애플스타일”</span></div>
+      </div>
+      <div class="th-card light">
+        <div class="th-swatch" style="background:linear-gradient(#111 0 16%,#FAF8F5 16% 84%,#C81E1E 84% 100%)"><span class="no">06</span><span class="sw">NEWS</span></div>
+        <div class="th-body"><b class="th-name">뉴스 특집호</b><span class="th-topic">실전 사례 발표 · 나만의 AI 규칙서</span><span class="th-quote">“뉴스 스타일”</span></div>
+      </div>
+    </div>
+    <div class="pull">
+      <q>“디자인은 6회차 다 다르게”</q>
+      <span class="by">옥영희 님 실제 입력 · 12/19 00:27</span>
+    </div>
+    <div class="row2">
+      <div class="box top-ink">
+        <div class="box-cap">한 마디 → 여섯 지면</div>
+        <p>스타일 이름을 하나씩 던지면, AI가 그 테마로 슬라이드 17장을 만들고 배포·검수까지 마쳤습니다. <b>6회차 모두 다른 디자인</b>은 이렇게 나왔습니다.</p>
+      </div>
+      <div class="box top-red">
+        <div class="box-cap">FACT CHECK · 실제 입력 그대로</div>
+        <p>1회차 <b>대학 색상과 피니로고</b> · 2회차 <b>네이버</b> · 3회차 <b>카톡</b> · 4회차 <b>토스</b> · 5회차 <b>애플스타일</b> · 6회차 <b>뉴스 스타일</b> — 화면의 문장은 다듬지 않고 그대로 옮겼습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. 제작 과정 공개 2/2 ============ -->
+<section class="slide" data-notes="마지막 회차에 남은 지시는 '뉴스 스타일' 한 마디였습니다. 13:09에 이 한 마디를 받고 지금 보시는 특집호 17장을 만들었습니다. 짧게 던지고 기준을 한 줄로 주면 끝까지 간다는 것을 보여 줍니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span class="s-mast">GEOJE ANCHOR TIMES</span></div>
+    <span class="s-sec">AI 실무 적용 워크숍 · 제6회차 최종 특집호</span>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">제작 과정 공개 · 2/2</div>
+    <h2 class="s-title">“뉴스 스타일” — 한 마디가 마지막 <span class="hl">특집호</span>가 됐습니다</h2>
+    <p class="s-sub">12월 19일 13:09, 마지막 회차에 남은 지시는 세 글자였습니다. 이 슬라이드도 그 한 마디로 시작했습니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="row2 grow">
+      <div class="box top-ink center">
+        <div class="box-cap">실제 입력 그대로 · 시간순</div>
+        <div class="mk-item">
+          <div class="mk-time">12/19 00:27</div>
+          <div class="mk-q"><q>디자인은 6회차 다 다르게 … 네이버 카톡 토스 애플스타일 등등</q></div>
+          <div class="mk-r">→ <b>6개 회차 테마 확정</b> — 거제대·피니 / 네이버 / 카톡 / 토스 / 애플 / 뉴스</div>
+        </div>
+        <div class="mk-item">
+          <div class="mk-time">12/19 12:47</div>
+          <div class="mk-q"><q>시작해</q></div>
+          <div class="mk-r">→ <b>5회차 Apple 스타일 17장</b> 완성 · GitHub Pages 배포 · 시각 검수</div>
+        </div>
+        <div class="mk-item">
+          <div class="mk-time">12/19 13:09</div>
+          <div class="mk-q"><q>뉴스 스타일</q></div>
+          <div class="mk-r">→ <b>지금 보는 6회차 최종 특집호</b> — 뉴스 스타일 17장 · 데스크톱·모바일 검수까지</div>
+        </div>
+      </div>
+      <div class="box top-red center">
+        <div class="box-cap">이 회차의 헤드라인</div>
+        <h3 class="big-quote">“뉴스 스타일”</h3>
+        <p>이름 한 마디면 됩니다. 스타일·장수·배포·검수는 AI가 이어서 끝까지 갑니다.</p>
+        <ul>
+          <li><b>처음부터 잘 쓰지 않는다</b> — 짧게 던지고 결과를 봅니다</li>
+          <li><b>기준은 한 줄로</b> — “6회차 다 다르게”, “뉴스 스타일”</li>
+          <li><b>한 마디면 끝까지</b> — 스타일·장수·배포·검수까지 한 번에</li>
+        </ul>
+        <p><small>이 특집호도 AI가 만들었습니다 — 옥영희 님이 입력한 말을 다듬지 않고 그대로 옮겼습니다.</small></p>
+      </div>
+    </div>
+    <div class="strip-note"><b>제작 과정 공개</b> · 여섯 회차 · 여섯 테마 — 거제대·피니 → 네이버 → 카톡 → 토스 → 애플 → <b>뉴스 특집호(오늘)</b></div>
+  </div>
+</section>
+
+<!-- ============ 5. 비포·애프터 ============ -->
+<section class="slide" data-notes="1교시입니다. 1회차에 적은 불편함 Top 3가 2~5회차의 비서·스킬·피드백·바이브코딩·MCP를 거쳐 어떻게 풀렸는지 표로 정리합니다. 열쇠는 하나 — 말로 시키고 초안을 받고 내가 확인하는 것입니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span class="s-mast">GEOJE ANCHOR TIMES</span></div>
+    <span class="s-sec">AI 실무 적용 워크숍 · 제6회차 최종 특집호</span>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">1교시 · 비포 &amp; 애프터</div>
+    <h2 class="s-title">1회차에 적은 불편함은, <span class="hl">이렇게 풀렸습니다</span></h2>
+    <p class="s-sub">2~5회차에서 배운 개인비서 · 스킬 · 피드백 · 바이브코딩 · MCP가 한 줄씩 해결했습니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="ntable">
+      <div class="nt-head"><span>1회차에 적은 불편함 Top 3</span><span>2~5회차에서 만난 해법</span><span>지금 달라진 것</span></div>
+      <div class="nt-row">
+        <div><span class="rt">TOP 1</span><b>매주 반복되는 일</b><small>“또 이거 하네” — 주간 보고 정리 · 월요일 회의 안내</small></div>
+        <div><b>2회차 개인비서 · 3회차 스킬 · 5회차 자동화</b><small>아침 브리핑, 반복 루틴을 시키지 않아도 도는 구조로</small></div>
+        <div><b>매일 07:19 아침 브리핑</b><small>메일·일정·할 일·날씨를 한 장으로 — 내가 시키지 않아도 도착</small></div>
+      </div>
+      <div class="nt-row">
+        <div><span class="rt">TOP 2</span><b>10분 이상 걸리는 일</b><small>메일함 훑어 마감 골라내기 · 예산표 옮겨 적기</small></div>
+        <div><b>2회차 비서 연결 · 4회차 명령법 · 5회차 MCP·바이브코딩</b><small>복붙 대신 연결된 메일·드라이브를 AI가 직접 읽어 표와 초안으로</small></div>
+        <div><b>메일·드라이브를 직접 읽고 표·초안</b><small>“어제 온 공문을 찾아 제출 기한만 표로” — 한 문장으로</small></div>
+      </div>
+      <div class="nt-row">
+        <div><span class="rt">TOP 3</span><b>틀리면 다시 해야 하는 일</b><small>일정 겹침 확인 · 할 일 목록 옮겨 적기</small></div>
+        <div><b>2회차 일정·할 일 관리 · 4회차 피드백</b><small>겹침은 미리 알리고, 틀린 결과는 “이건 이렇게”로 한 줄 고치기</small></div>
+        <div><b>겹침 사전 감지 · 말 한마디 할 일 등록</b><small>“금요일까지 예산 정리 — 거제대 목록에 넣어 줘”</small></div>
+      </div>
+    </div>
+    <div class="strip-note"><b>열쇠는 하나</b> · 말로 시키고 → 초안을 받고 → 내가 확인한다</div>
+    <div class="roadmap">
+      <span class="rm-cap">해법 지도</span>
+      <span class="rm">2회차 개인비서</span><span class="rm-arrow">›</span>
+      <span class="rm">3회차 스킬 만들기</span><span class="rm-arrow">›</span>
+      <span class="rm">4회차 피드백·명령법</span><span class="rm-arrow">›</span>
+      <span class="rm">5회차 바이브코딩·MCP</span><span class="rm-arrow">›</span>
+      <span class="rm now">6회차 사례 발표·규칙서</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. 3분 사례 발표 가이드 ============ -->
+<section class="slide" data-notes="동료 간 3분 사례 발표입니다. 원래 불편했던 일 30초, 내가 만든 도구나 연결한 비서 60초, 달라진 점과 줄어든 시간 60초, 다음에 고칠 것 30초로 말합니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span class="s-mast">GEOJE ANCHOR TIMES</span></div>
+    <span class="s-sec">AI 실무 적용 워크숍 · 제6회차 최종 특집호</span>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">1교시 · 동료 간 3분 사례 발표</div>
+    <h2 class="s-title">3분 발표 — <span class="hl">세 칸</span>이면 됩니다</h2>
+    <p class="s-sub">① 원래 불편했던 일 → ② 내가 만든 도구 / 연결한 비서 → ③ 달라진 점 · 줄어든 시간.</p>
+  </div>
+  <div class="s-body">
+    <div class="row3">
+      <div class="box top-ink">
+        <div class="big-no">01</div>
+        <span class="time-chip">30초 · 원래 불편했던 일</span>
+        <h3>1회차에 적은 한 줄 그대로</h3>
+        <p>누가 · 언제 · 얼마나 자주. 거창하게 말하지 않고 그때 적은 불편함을 그대로 읽습니다.</p>
+        <div class="example">매주 월요일, 명단 표를 엑셀에서 손으로 다시 만들었어요.</div>
+      </div>
+      <div class="box top-red">
+        <div class="big-no">02</div>
+        <span class="time-chip">60초 · 만든 도구 / 연결한 비서</span>
+        <h3>무엇을 만들었고, 무엇을 연결했나</h3>
+        <p>스킬 · 바이브코딩 도구 · 스킬 에이전트, 그리고 연결한 비서(Gmail · 캘린더 · 드라이브 · 노션)를 말합니다.</p>
+        <div class="example">이름·부서·기한을 넣으면 버튼 한 번으로 뽑는 도구를 만들었어요.</div>
+      </div>
+      <div class="box top-ink">
+        <div class="big-no">03</div>
+        <span class="time-chip">60초 · 달라진 점 · 줄어든 시간</span>
+        <h3>전 → 후, 숫자로 말하면 더 좋습니다</h3>
+        <p>줄어든 시간, 줄인 횟수, 없어진 실수. 그리고 다음에 고칠 것 한 가지를 덧붙입니다.</p>
+        <div class="example">30분 걸리던 표가 3분으로 줄었어요. 다음엔 기한 지난 줄만 색으로 표시할래요.</div>
+      </div>
+    </div>
+    <div class="timer-strip">
+      <div class="tm"><b>0:00–0:30</b><span>① 원래 불편했던 일</span></div>
+      <div class="tm"><b>0:30–1:30</b><span>② 만든 도구 · 연결한 비서</span></div>
+      <div class="tm"><b>1:30–2:30</b><span>③ 달라진 점 · 줄어든 시간</span></div>
+      <div class="tm"><b>2:30–3:00</b><span>④ 다음에 고칠 것 한 가지</span></div>
+    </div>
+    <div class="strip-note"><b>3분 = 180초</b> · 발표 메모는 5회차 3교시에 적은 세 줄 — 어떤 불편함 → 무엇을 만들었나 → 어떻게 고쳤나</div>
+  </div>
+</section>
+
+<!-- ============ 7. 발표 진행 & 피드백 ============ -->
+<section class="slide" data-notes="발표는 한 명 3분, 동료 피드백 1분입니다. 듣는 사람은 칭찬 한 줄과 제안 한 문장만 건넵니다. 5회차에 적은 세 줄 메모를 그대로 펴면 됩니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span class="s-mast">GEOJE ANCHOR TIMES</span></div>
+    <span class="s-sec">AI 실무 적용 워크숍 · 제6회차 최종 특집호</span>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">1교시 · 발표 진행과 피드백</div>
+    <h2 class="s-title">3분 발표, <span class="hl">듣는 사람</span>도 한몫합니다</h2>
+    <p class="s-sub">한 명이 3분 발표, 동료 피드백 1분 — 칭찬 한 줄, 제안 한 문장으로 돕습니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="row2">
+      <div class="box top-ink">
+        <div class="box-cap">진행 순서 · 한 사람당 4분</div>
+        <div class="fb-list">
+          <div class="fb"><i>1</i><p><b>3분 발표</b><small>① 불편함 → ② 만든 것 · 연결한 비서 → ③ 달라진 점</small></p></div>
+          <div class="fb"><i>2</i><p><b>동료 피드백 1분</b><small>칭찬 한 줄 + 제안 한 문장 — “나도 써 보고 싶어요” / “이렇게 하면 더 좋겠어요”</small></p></div>
+          <div class="fb"><i>3</i><p><b>발표자 한 줄 메모</b><small>오늘 들은 제안 중 내일 해 볼 것 하나를 적습니다</small></p></div>
+          <div class="fb"><i>4</i><p><b>다음 발표자로</b><small>사회자가 이름을 부르고 타이머를 다시 3분으로 맞춥니다</small></p></div>
+        </div>
+      </div>
+      <div class="box top-red">
+        <div class="box-cap">듣는 동료 — 이 세 가지만</div>
+        <div class="fb-list">
+          <div class="fb"><i>Q</i><p><b>원래 얼마나 걸렸나요?</b><small>줄어든 시간을 숫자로 확인</small></p></div>
+          <div class="fb"><i>Q</i><p><b>어디서 막혔나요?</b><small>만들 때 고친 곳이 곧 배울 점</small></p></div>
+          <div class="fb"><i>Q</i><p><b>다음에 뭘 고칠까요?</b><small>제안 한 문장으로 마무리</small></p></div>
+        </div>
+        <div class="example">“좋아요, 매주 반복하던 그 표가 3분이 됐네요. 다음엔 담당자별로 한 번에 분류하면 더 빠를 것 같아요.”</div>
+      </div>
+    </div>
+    <div class="strip-note"><b>잘한 발표</b> · 완성도가 아니라 <b>어디서 막혔고 어떻게 고쳤는지</b>를 말한 발표</div>
+  </div>
+</section>
+
+<!-- ============ 8. 안전한 위임 선 (권한 경계) ============ -->
+<section class="slide" data-notes="2교시의 핵심입니다. 읽기·요약·정리·초안·내 캘린더와 할 일 메모는 자동으로 맡깁니다. 외부 메일·메시지 발송, 전화, 결제, 파일·메일 삭제는 내가 승인합니다. 옥영희 님의 실제 설정도 '되돌리기 힘든 일만 허락 받기'입니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span class="s-mast">GEOJE ANCHOR TIMES</span></div>
+    <span class="s-sec">AI 실무 적용 워크숍 · 제6회차 최종 특집호</span>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">2교시 · 안전한 위임 선 정하기</div>
+    <h2 class="s-title">안전한 위임 선 — 어디까지 맡기고, <span class="hl">어디부터 내가 누르나</span></h2>
+    <p class="s-sub">선을 먼저 그으면, AI에게 더 과감하게 맡길 수 있습니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="line-split">
+      <div class="perm auto">
+        <div class="perm-head"><b>자동 영역 — 맡겨도 됩니다</b><span>AUTO</span></div>
+        <p class="perm-sub">내가 보고 판단할 것이니까, AI가 먼저 해도 되는 일</p>
+        <div class="perm-list">
+          <div><i>✓</i><span>읽기<small>메일 · 문서 · 일정</small></span></div>
+          <div><i>✓</i><span>요약<small>5줄 요약 · 회의록</small></span></div>
+          <div><i>✓</i><span>정리<small>분류 · 표 만들기</small></span></div>
+          <div><i>✓</i><span>초안 작성<small>회신 메일 · 보고서</small></span></div>
+          <div><i>✓</i><span>내 캘린더 · 할 일 메모<small>일정 등록 후보 · 거제대 목록</small></span></div>
+          <div><i>✓</i><span>후보 찾기 · 비교<small>가격 · 일정 · 장단점</small></span></div>
+        </div>
+      </div>
+      <div class="line-mid"><span>SAFE LINE · 되돌리기 힘든 일</span></div>
+      <div class="perm approve">
+        <div class="perm-head"><b>승인 필수 — 내가 누릅니다</b><span>APPROVE</span></div>
+        <p class="perm-sub">한 번 나가면 되돌리기 힘든 일 — 하기 전에 허락을 받습니다</p>
+        <div class="perm-list">
+          <div><i>!</i><span>외부 메일 · 메시지 발송<small>내 이름으로 나가는 글</small></span></div>
+          <div><i>!</i><span>전화<small>건다는 말이 있을 때만</small></span></div>
+          <div><i>!</i><span>결제 · 주문 · 예약<small>돈이 나가는 일</small></span></div>
+          <div><i>!</i><span>파일 · 메일 삭제<small>승인 후 휴지통으로만</small></span></div>
+          <div><i>!</i><span>권한 변경<small>계정 · 공유 범위</small></span></div>
+          <div><i>!</i><span>운영 자료 수정<small>확인 없이 바꾸지 않음</small></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="pull">
+      <q>“<em>되돌리기 힘든 일만</em> 허락 받기”</q>
+      <span class="by">옥영희 님의 실제 권한 설정</span>
+    </div>
+    <div class="strip-note"><b>AI는 초안까지</b> · 최종 발송 · 삭제 · 결제는 내가 누릅니다</div>
+  </div>
+</section>
+
+<!-- ============ 9. 외부 발송 원칙 — AI 비서 명의 ============ -->
+<section class="slide" data-notes="밖으로 나가는 메시지는 AI 비서 명의를 첫 줄에 밝힙니다. '안녕하세요, 옥영희 님의 AI 비서 다조르입니다'로 시작합니다. 실제로 명의 없이 나간 메시지를 정정해 비서 명의로 다시 보낸 일도 있었습니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span class="s-mast">GEOJE ANCHOR TIMES</span></div>
+    <span class="s-sec">AI 실무 적용 워크숍 · 제6회차 최종 특집호</span>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">2교시 · 외부로 나가는 말</div>
+    <h2 class="s-title">밖으로 나가는 메시지는, <span class="hl">AI 비서 명의</span>로</h2>
+    <p class="s-sub">누가 보냈는지 숨기지 않습니다 — 첫 줄에 명의를 밝히면 사고가 줄고 신뢰가 생깁니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="quote-hero">
+      <div class="qh-cap">외부 발송 첫 줄 · 실제 문장</div>
+      <q>“안녕하세요, <em>옥영희 님의 AI 비서</em> 다조르입니다.”</q>
+      <div class="qh-by">사람인 척 쓰지 않는다 — 원칙은 “나는 옥영희 님의 AI 비서입니다”</div>
+    </div>
+    <div class="row3">
+      <div class="box top-ink">
+        <div class="box-cap">원칙 01 · 첫 줄</div>
+        <h3>명의를 먼저 밝힙니다</h3>
+        <p>외부로 나가는 메일·메시지 어디든 첫 줄에 AI 비서 명의를 적습니다. 받는 사람이 누구에게 답하는지 알 수 있어야 합니다.</p>
+      </div>
+      <div class="box top-ink">
+        <div class="box-cap">원칙 02 · 초안과 말투</div>
+        <h3>초안은 그대로, 말투는 그 사람답게</h3>
+        <p>비서가 대신 보내는 글에만 명의가 붙습니다. 옥영희 님이 직접 쓸 초안은 그분의 사투리 말투 그대로 씁니다.</p>
+      </div>
+      <div class="box top-red">
+        <div class="box-cap">원칙 03 · 정정</div>
+        <h3>명의를 빠뜨렸으면 바로잡습니다</h3>
+        <p>이미 나갔더라도 다음 발송분부터 정정해 다시 보냅니다. 한 번의 실수를 규칙으로 남깁니다.</p>
+      </div>
+    </div>
+    <div class="box top-red">
+      <div class="box-cap">FACT CHECK · 실제 있었던 일 (2026-12-14)</div>
+      <p>가족방에 보낸 안내 글이 옥영희 님 말처럼 나갔습니다. 지시는 <b>“이번 발송분부터 정정해서 … 꼭 AI 비서라고 밝히고 보내라”</b> — 비서 명의 문장으로 다시 보냈습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. 나만의 출력 포맷 고정하기 ============ -->
+<section class="slide" data-notes="나만의 출력 포맷 네 가지입니다. 두괄식 결론부터, 비교는 표로, 빈칸 없이 실제 값으로, 그리고 내 일정 '거제대(옥영희)'와 부서 일정 '거제대'를 가르는 것입니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span class="s-mast">GEOJE ANCHOR TIMES</span></div>
+    <span class="s-sec">AI 실무 적용 워크숍 · 제6회차 최종 특집호</span>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">2교시 · 나만의 출력 포맷 고정하기</div>
+    <h2 class="s-title">돌려받는 모양을 정해 두면, <span class="hl">고칠 시간</span>이 줄어듭니다</h2>
+    <p class="s-sub">매번 “이렇게 정리해 줘”라고 말하지 않아도, 규칙서에 적어 두면 늘 같은 모양으로 돌아옵니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="row4">
+      <div class="box top-ink">
+        <div class="box-cap">포맷 01</div>
+        <h3>두괄식 — 결론부터</h3>
+        <p>결론을 첫 줄에, 근거는 그다음. 긴 배경 설명은 뒤로 보냅니다.</p>
+        <div class="example">결론: 잔액 12% 남음. 근거: 3줄.</div>
+      </div>
+      <div class="box top-ink">
+        <div class="box-cap">포맷 02</div>
+        <h3>비교는 표로</h3>
+        <p>장단점 · 가격 · 일정은 줄글이 아니라 표 한 장으로 비교합니다.</p>
+        <div class="example">항목 · 장점 · 단점 · 결론 4열 표</div>
+      </div>
+      <div class="box top-ink">
+        <div class="box-cap">포맷 03</div>
+        <h3>빈칸 없이 실제 값으로</h3>
+        <p>“○○”, “TBD”, “추후 입력” 금지. 모르면 지어내지 말고 ‘확인 필요’로 적습니다.</p>
+        <div class="example">미정 → 확인 필요 (출처: ○○)</div>
+      </div>
+      <div class="box top-red">
+        <div class="box-cap">포맷 04</div>
+        <h3>일정은 주체로 가릅니다</h3>
+        <p><b>거제대(옥영희)</b> = 내가 챙길 일정 / <b>거제대</b> = 부서 일정. 섞지 않습니다.</p>
+        <div class="example">동료 연차는 ‘거제대’ — 내 일정 아님</div>
+      </div>
+    </div>
+    <div class="pull">
+      <q>고정 문장 — “두괄식 3줄 요약 → 근거 → 표. 빈칸 없이 실제 값으로.”</q>
+      <span class="by">규칙서 ②번 칸에 그대로</span>
+    </div>
+    <div class="strip-note"><b>출력 포맷은 취향이 아니라 규칙</b> · 한 번 정해 규칙서에 적어 두면 매번 말하지 않아도 됩니다</div>
+  </div>
+</section>
+
+<!-- ============ 11. Before / After ============ -->
+<section class="slide" data-notes="같은 일도 '정리해 줘'와 '두괄식 3줄 요약, 표, 실제 값으로'가 어떻게 다른지 보여 줍니다. 형식을 정해 두면 고치는 시간이 줄어듭니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span class="s-mast">GEOJE ANCHOR TIMES</span></div>
+    <span class="s-sec">AI 실무 적용 워크숍 · 제6회차 최종 특집호</span>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">2교시 · Before / After</div>
+    <h2 class="s-title">같은 일, 다른 결과 — 형식을 정해 주면 <span class="hl">바로 씁니다</span></h2>
+    <p class="s-sub">“정리해 줘” 한 줄과, 네 줄 고정 문장의 차이.</p>
+  </div>
+  <div class="s-body">
+    <div class="row2 grow">
+      <div class="ba before center">
+        <span class="ba-label">BEFORE · 그냥 시켰을 때</span>
+        <div class="ba-q">“이거 정리해 줘.”</div>
+        <div class="ba-res"><b>결과 —</b> 긴 줄글, 내가 원하지 않은 순서, 다시 물어보기. 고치는 시간이 더 걸립니다.</div>
+        <div class="ba-res"><b>왜 —</b> 무엇을, 어떤 모양으로, 어디까지 원하는지 말하지 않았습니다.</div>
+        <div class="ba-res"><b>고칠 것 —</b> “표로 해 줘”, “짧게 해 줘”를 몇 번씩 더 말하게 됩니다.</div>
+      </div>
+      <div class="ba after center">
+        <span class="ba-label">AFTER · 내 출력 포맷을 적었다</span>
+        <div class="ba-q">“두괄식 3줄 요약 → 과목별 표(과목·예산·집행·잔액) → 빈칸 없이 실제 값. 모르면 ‘확인 필요’. 200자 이내.”</div>
+        <div class="ba-res"><b>결과 —</b> 바로 보고에 붙일 수 있는 요약 + 표. 고칠 곳은 숫자 하나만 확인.</div>
+        <div class="ba-res"><b>왜 —</b> 결론 먼저 · 표로 비교 · 실값만 — 내가 정한 모양을 그대로 적었습니다.</div>
+        <div class="ba-res"><b>쓰는 법 —</b> 받은 그대로 보고서에 붙이고, 숫자 한 줄만 대조합니다.</div>
+      </div>
+    </div>
+    <div class="strip-note"><b>내 출력 포맷</b> · 결론 먼저 · 표로 비교 · 빈칸 없이 실제 값 · 일정은 주체로 구분</div>
+  </div>
+</section>
+
+<!-- ============ 12. 4칸 워크시트 ============ -->
+<section class="slide" data-notes="3교시 실습입니다. 내 업무용 AI 규칙서(AGENTS.md) 네 칸 — 역할, 말투·출력 포맷, 자동과 승인 선, 절대 금지 — 을 50분 동안 채웁니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span class="s-mast">GEOJE ANCHOR TIMES</span></div>
+    <span class="s-sec">AI 실무 적용 워크숍 · 제6회차 최종 특집호</span>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">3교시 · 실전 적용 실습</div>
+    <h2 class="s-title">내 업무용 AI 규칙서(AGENTS.md) — <span class="hl">네 칸</span>을 채웁니다</h2>
+    <p class="s-sub">50분 동안 한 장을 완성합니다. ① 역할 ② 말투·출력 포맷 ③ 자동 vs 승인 선 ④ 절대 금지.</p>
+  </div>
+  <div class="s-body">
+    <div class="ws-grid">
+      <div class="ws">
+        <div class="ws-head"><span class="ws-no">1</span><h3>내 역할 · 자주 하는 일</h3></div>
+        <p>소속 · 담당 업무 · 매주·매일 반복하는 일</p>
+        <div class="line"></div>
+        <div class="line"></div>
+        <span class="eg">예 — 나는 ○○ 담당, 매주 ○○를 반복한다</span>
+      </div>
+      <div class="ws">
+        <div class="ws-head"><span class="ws-no">2</span><h3>말투 · 출력 포맷</h3></div>
+        <p>존댓말/반말 · 두괄식 · 표 · 분량 · 일정 구분</p>
+        <div class="line"></div>
+        <div class="line"></div>
+        <span class="eg">예 — 결론부터, 비교는 표, 빈칸 없이 실제 값으로</span>
+      </div>
+      <div class="ws">
+        <div class="ws-head"><span class="ws-no">3</span><h3>자동 vs 승인 선</h3></div>
+        <p>맡겨도 되는 일 / 내가 누르는 일</p>
+        <div class="line"></div>
+        <div class="line"></div>
+        <span class="eg">예 — 읽기·초안은 자동, 발송·결제는 승인</span>
+      </div>
+      <div class="ws">
+        <div class="ws-head"><span class="ws-no">4</span><h3>절대 금지</h3></div>
+        <p>추정 금지 · 개인정보 · 대신 발송 · 삭제</p>
+        <div class="line"></div>
+        <div class="line"></div>
+        <span class="eg">예 — 숫자 없으면 ‘확인 필요’, 발송은 내가</span>
+      </div>
+    </div>
+    <div class="time-row">
+      <div><b>00–10</b>5회차 초안 펼치기</div>
+      <div><b>10–30</b>네 칸 채우기</div>
+      <div><b>30–40</b>동료와 바꿔 읽기</div>
+      <div><b>40–50</b>비서에게 읽히기</div>
+    </div>
+    <div class="strip-note"><b>다 채우지 못해도 됩니다</b> · 한 칸이라도 내 문장으로 적으면 오늘의 규칙서</div>
+  </div>
+</section>
+
+<!-- ============ 13. 완성 예시 ============ -->
+<section class="slide" data-notes="완성 예시입니다. 옥영희 님이 실제로 쓰고 있는 규칙을 그대로 옮겼습니다. 역할과 반복 업무, 두괄식·표·실제 값, 자동과 승인 선, 절대 금지 네 칸이 한 장에 들어갑니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span class="s-mast">GEOJE ANCHOR TIMES</span></div>
+    <span class="s-sec">AI 실무 적용 워크숍 · 제6회차 최종 특집호</span>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">3교시 · 완성 예시</div>
+    <h2 class="s-title">완성하면 이렇게 됩니다 — <span class="hl">옥영희 님의 실제 규칙서</span></h2>
+    <p class="s-sub">실제로 쓰고 있는 규칙을 그대로 옮겼습니다. 이 한 장이 내 비서 매뉴얼이 됩니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="doc">
+      <div class="doc-head">
+        <b>AGENTS.md — 내 업무용 AI 규칙서</b>
+        <span>앵커사업단 옥영희 · 2026. 12. 19. 완성</span>
+      </div>
+      <div class="doc-grid">
+        <div class="doc-sec">
+          <h3><i>1</i>내 역할 · 자주 하는 일</h3>
+          <ul>
+            <li>거제대학교 앵커사업단 — 예산 · 집행 · 정산 담당</li>
+            <li>카페 잠언(고현동) 운영 · 거제교회 토요학교 교사</li>
+            <li>매주 반복 — 예산 정리, 마감 확인, 아침 브리핑</li>
+            <li>자주 하는 일 — 시세·견적 비교, 일정 정리, 공문·메일 초안</li>
+          </ul>
+        </div>
+        <div class="doc-sec">
+          <h3><i>2</i>말투 · 출력 포맷</h3>
+          <ul>
+            <li>두괄식으로, 짧고 실무적으로 · 존댓말로 답한다</li>
+            <li>비교는 표로 · 산출물은 빈칸 없이 실제 값으로</li>
+            <li>할 일은 구글 태스크 <b>‘거제대’</b> 목록에 넣는다</li>
+            <li>일정은 <b>거제대(옥영희)</b>=내 일정 / <b>거제대</b>=부서 일정</li>
+          </ul>
+        </div>
+        <div class="doc-sec red">
+          <h3><i>3</i>자동 vs 승인 선</h3>
+          <ul>
+            <li><b>자동</b> — 읽기 · 요약 · 정리 · 초안 · 내 캘린더/할 일 메모</li>
+            <li><b>승인</b> — 외부 메일·메시지 발송 · 전화 · 결제 · 삭제</li>
+            <li>전화는 요청할 때만 건다 · 삭제는 승인 후 휴지통으로만</li>
+            <li>외부 발송엔 “안녕하세요, 옥영희 님의 AI 비서 다조르입니다”</li>
+          </ul>
+        </div>
+        <div class="doc-sec red">
+          <h3><i>4</i>절대 금지</h3>
+          <ul>
+            <li>승인 없이 밖으로 보내지 않는다 · 사람인 척 쓰지 않는다</li>
+            <li>개인정보·계좌·비밀번호를 그대로 옮겨 적지 않는다</li>
+            <li>운영 자료·결제는 확인 없이 손대지 않는다 (영구삭제 금지)</li>
+            <li>없는 숫자를 지어내지 않는다 — 모르면 ‘확인 필요’</li>
+          </ul>
+        </div>
+      </div>
+      <div class="doc-foot">
+        <span>이제 이 규칙서를 비서에게 먼저 읽힙니다 — “이 규칙서를 먼저 읽고 답해 줘.”</span>
+        <span class="stamp">완성 · 2026. 12. 19</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 14. 규칙서를 두고 쓰는 법 ============ -->
+<section class="slide" data-notes="규칙서는 드라이브나 노션에 두고 비서에게 먼저 읽힙니다. AI 모델이 바뀌어도 내 규칙서는 그대로 옮겨 쓰면 됩니다. 한 달에 한 번 고치게 한 말을 한 줄씩 더합니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span class="s-mast">GEOJE ANCHOR TIMES</span></div>
+    <span class="s-sec">AI 실무 적용 워크숍 · 제6회차 최종 특집호</span>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">3교시 · 규칙서 활용</div>
+    <h2 class="s-title">한 번 쓴 규칙서는, <span class="hl">새 모델이 와도</span> 그대로 씁니다</h2>
+    <p class="s-sub">AI는 바뀌어도 내 업무 규칙은 그대로 — 규칙서 1장만 옮기면 됩니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="flow4 grow">
+      <div class="flow center">
+        <div class="st">01</div>
+        <h3>둔다</h3>
+        <p>드라이브 <b>AGENTS.md</b> · 노션 페이지 · 비서의 기준 문서 하나에 둡니다. 이름은 내 비서 매뉴얼.</p>
+      </div>
+      <div class="flow center">
+        <div class="st">02</div>
+        <h3>읽힌다</h3>
+        <p>“<b>이 규칙서를 먼저 읽고</b> 답해 줘.” 대화를 시작할 때마다 먼저 붙입니다.</p>
+      </div>
+      <div class="flow center">
+        <div class="st">03</div>
+        <h3>쓴다</h3>
+        <p>말할 때마다 늘 <b>같은 모양</b>으로 결과가 돌아옵니다. 표·요약·초안이 같은 순서로.</p>
+      </div>
+      <div class="flow center">
+        <div class="st">04</div>
+        <h3>고친다</h3>
+        <p>월 1회 10분 — 지난달에 나를 고치게 한 말을 규칙서에 <b>한 줄씩</b> 더합니다. 살아 있는 문서.</p>
+      </div>
+    </div>
+    <div class="row2 grow">
+      <div class="box top-ink center">
+        <div class="box-cap">규칙서가 없을 때</div>
+        <p>할 때마다 처음부터 다시 설명합니다. AI를 바꾸면 말투·형식을 또 다시 맞춰야 합니다. 늘 같은 말을 반복합니다.</p>
+      </div>
+      <div class="box top-red center">
+        <div class="box-cap">규칙서가 있을 때</div>
+        <p>새 도구·새 모델이 와도 규칙서 한 장만 옮겨 붙이면 됩니다. 내 기준은 내가 가집니다. 동료가 와도 같은 기준으로.</p>
+      </div>
+    </div>
+    <div class="strip-note"><b>새 모델이 나와도 갈아끼우는 기준</b> · 내 규칙서를 그대로 읽힐 수 있으면 바꿔도 됩니다</div>
+  </div>
+</section>
+
+<!-- ============ 15. 6회차 대장정 아카이브 ============ -->
+<section class="slide" data-notes="1회차부터 6회차까지 여섯 지면을 되돌아봅니다. 불편함 한 줄에서 시작해 한 장의 규칙서로 끝났습니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span class="s-mast">GEOJE ANCHOR TIMES</span></div>
+    <span class="s-sec">AI 실무 적용 워크숍 · 제6회차 최종 특집호</span>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">수료 · 6회차 대장정 마무리</div>
+    <h2 class="s-title">여섯 회의 지면, <span class="hl">한 장의 규칙서</span>로 묶였습니다</h2>
+    <p class="s-sub">1회차의 불편함 한 줄에서 시작해, 6회차의 AGENTS.md 한 장으로 끝났습니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="archive">
+      <div class="arc" style="border-left-color:#0F2C59">
+        <div class="ah"><span class="ano">01</span><span class="atheme">거제대 · 피니</span></div>
+        <h3>불편함 찾기 · 구글 생태계 · 보안</h3>
+        <p>도구보다 내 불편함이 먼저 — 구글 허브와 보안 3원칙</p>
+      </div>
+      <div class="arc" style="border-left-color:#03C75A">
+        <div class="ah"><span class="ano">02</span><span class="atheme">네이버</span></div>
+        <h3>AI 3사 비교 · 개인비서 실사용</h3>
+        <p>일정과 다음 일을 챙기는 게 AI 비서의 기본</p>
+      </div>
+      <div class="arc" style="border-left-color:#FEE500">
+        <div class="ah"><span class="ano">03</span><span class="atheme">카카오톡</span></div>
+        <h3>바이브코딩 입문 · 스킬 만들기</h3>
+        <p>말로 설명하면 AI가 만든다 — 내 불편함 푸는 스킬</p>
+      </div>
+      <div class="arc" style="border-left-color:#0064FF">
+        <div class="ah"><span class="ano">04</span><span class="atheme">토스</span></div>
+        <h3>실전 업무 적용과 오류 고치기 · 명령의 기술</h3>
+        <p>“이건 이렇게 고쳐졌으면 좋겠어요” 한 줄 피드백</p>
+      </div>
+      <div class="arc" style="border-left-color:#1D1D1F">
+        <div class="ah"><span class="ano">05</span><span class="atheme">애플</span></div>
+        <h3>내 불편함을 바이브코딩과 MCP로 해결하기</h3>
+        <p>구글 연동도 사실 MCP — 불편함 1건을 도구로</p>
+      </div>
+      <div class="arc now">
+        <div class="ah"><span class="ano">06</span><span class="atheme">뉴스 특집호</span></div>
+        <h3>실전 사례 발표 &amp; 나만의 AI 규칙서</h3>
+        <p>안전한 위임 선과 출력 포맷을 AGENTS.md 한 장으로</p>
+      </div>
+    </div>
+    <div class="strip-note"><b>전 6회차 완간</b> · 회차당 3시간(180분) · 총 18시간 · 웹 슬라이드 6권 모두 온라인에서 바로 열림</div>
+  </div>
+</section>
+
+<!-- ============ 16. 수료 & 완료 체크 ============ -->
+<section class="slide" data-notes="오늘의 완료 체크 네 가지를 확인합니다. 3분 발표, 안전한 위임 선, 출력 포맷, AI 규칙서 한 장 — 수료입니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span class="s-mast">GEOJE ANCHOR TIMES</span></div>
+    <span class="s-sec">AI 실무 적용 워크숍 · 제6회차 최종 특집호</span>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-head">
+    <div class="kicker">수료 · 오늘의 완료 체크</div>
+    <h2 class="s-title">AI 실무 적용 6회차 — <span class="hl">수료합니다</span></h2>
+    <p class="s-sub">오늘 한 네 가지를 확인하고, 내일 아침부터 내 규칙서대로 맡깁니다.</p>
+  </div>
+  <div class="s-body">
+    <div class="row2 grow">
+      <div class="done-list center">
+        <div class="done"><span class="ck">✓</span><p><b>3분 사례 발표</b> — 1회차 불편함 1개가 어떻게 풀렸는지 나눴다</p></div>
+        <div class="done"><span class="ck">✓</span><p><b>안전한 위임 선</b> — 자동과 승인을 내 문장으로 정했다</p></div>
+        <div class="done"><span class="ck">✓</span><p><b>출력 포맷</b> — 두괄식 · 표 · 실제 값 · 일정 구분을 적었다</p></div>
+        <div class="done"><span class="ck">✓</span><p><b>AI 규칙서</b> — AGENTS.md 한 장을 완성했다</p></div>
+      </div>
+      <div class="cert center">
+        <span class="ccap">CERTIFICATE · 제6회차 최종 특집호</span>
+        <h3>AI 실무 적용 워크숍<br>6회차 과정 수료</h3>
+        <div class="cline"></div>
+        <p>위 수강생은 6회차 18시간 과정을 마치고, 내 업무용 AI 규칙서 한 장을 완성하였기에 이에 수료합니다.</p>
+        <p class="sig">앵커사업단 옥영희 · 2026. 12. 19.</p>
+      </div>
+    </div>
+    <div class="pull">
+      <q>이제 AI에게 일을 맡기고, 나는 <em>중요한 일</em>을 챙깁니다.</q>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 17. 마무리 ============ -->
+<section class="slide s-end" data-notes="한 문장으로 닫습니다. 이제 AI에게 일을 맡기고, 나는 중요한 일을 챙깁니다. 내일 아침, 완성한 규칙서를 비서에게 먼저 읽히시라고 말합니다.">
+  <div class="s-top">
+    <div class="s-brand"><img src="assets/pini.webp" alt="" aria-hidden="true"><span class="s-mast">GEOJE ANCHOR TIMES</span></div>
+    <span class="s-sec">AI 실무 적용 워크숍 · 제6회차 최종 특집호</span>
+    <span class="s-pg"></span>
+  </div>
+  <div class="s-body">
+    <span class="kicker">사설 · 끝맺음</span>
+    <h2 class="end-quote">이제 AI에게 일을 맡기고,<br>나는 <em>중요한 일</em>을 챙깁니다.</h2>
+    <div class="end-row">
+      <div class="end-item">
+        <b>여섯 지면, 한 장의 규칙서</b>
+        <p>1회차의 불편함 한 줄이 6회차 AGENTS.md 한 장으로 묶였습니다.</p>
+      </div>
+      <div class="end-item">
+        <b>안전한 선 안에서 맡긴다</b>
+        <p>읽기·요약·초안은 자동, 발송·삭제·결제는 내가 누릅니다.</p>
+      </div>
+      <div class="end-item">
+        <b>내일 아침, 규칙서를 읽힌다</b>
+        <p>“이 규칙서를 먼저 읽고 답해 줘” — 그 한 문장으로 시작합니다.</p>
+      </div>
+    </div>
+    <div class="end-sig">
+      <div class="es-by">
+        <b>AI 실무 적용 6회차 워크숍 — 수고하셨습니다.</b>
+        <span>거제대학교 앵커사업단 · 옥영희 · GEOJE ANCHOR TIMES 제6호 끝</span>
+      </div>
+      <img src="assets/pini.webp" alt="거제대학교 캐릭터 피니">
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="notes" id="notesPanel" hidden role="note" aria-live="polite">
+  <div class="n-head"><span>발표자 노트</span><span id="notesNum"></span></div>
+  <p class="n-body" id="notesText"></p>
+</div>
+
+<nav class="hud" id="hud" aria-label="슬라이드 조작">
+  <button type="button" id="btnPrev" aria-label="이전 슬라이드">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="lbl">이전</span>
+  </button>
+  <span class="count" id="count">1 / 17</span>
+  <button type="button" id="btnNext" aria-label="다음 슬라이드">
+    <span class="lbl">다음</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <button type="button" id="btnNotes" aria-label="발표자 노트 토글" aria-pressed="false" title="발표자 노트 (N)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12H8l-3 3z"/><path d="M8 8h8M8 11h5"/></svg><span class="lbl lbl-long">노트</span>
+  </button>
+  <button type="button" id="btnFs" aria-label="전체 화면 토글" aria-pressed="false" title="전체 화면 (F)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl lbl-long">전체화면</span>
+  </button>
+</nav>
+
+<script>
+(function(){
+  'use strict';
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var stage = document.getElementById('stage');
+  var count = document.getElementById('count');
+  var progress = document.getElementById('progress');
+  var notesPanel = document.getElementById('notesPanel');
+  var notesText = document.getElementById('notesText');
+  var notesNum = document.getElementById('notesNum');
+  var btnPrev = document.getElementById('btnPrev');
+  var btnNext = document.getElementById('btnNext');
+  var btnNotes = document.getElementById('btnNotes');
+  var btnFs = document.getElementById('btnFs');
+  var current = 0;
+  var notesOn = false;
+
+  slides.forEach(function(s, i){
+    var pg = s.querySelector('.s-pg');
+    if (pg) pg.textContent = (i + 1) + ' / ' + total;
+  });
+
+  function isReflow(){ return document.body.classList.contains('reflow'); }
+
+  function layout(){
+    var reflow = window.matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
+    if (reflow && !document.body.classList.contains('reflow')) {
+      document.body.classList.add('reflow');
+    } else if (!reflow && document.body.classList.contains('reflow')) {
+      document.body.classList.remove('reflow');
+    }
+    if (document.body.classList.contains('reflow')) {
+      stage.style.transform = 'none';
+    } else {
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var availH = vh - 62;
+      var s = Math.min(vw / 1280, availH / 720) * 0.975;
+      if (s > 1.6) s = 1.6;
+      stage.style.transform = 'scale(' + s.toFixed(4) + ')';
+    }
+  }
+
+  function render(){
+    slides.forEach(function(s, i){
+      s.classList.toggle('active', i === current);
+      s.setAttribute('aria-hidden', i === current ? 'false' : 'true');
+    });
+    count.textContent = (current + 1) + ' / ' + total;
+    progress.style.width = ((current + 1) / total * 100) + '%';
+    var note = slides[current].getAttribute('data-notes') || '';
+    notesText.textContent = note;
+    notesNum.textContent = (current + 1) + ' / ' + total;
+    if (isReflow()) window.scrollTo(0, 0);
+    if (history.replaceState) history.replaceState(null, '', '#' + (current + 1));
+  }
+
+  function go(n){
+    if (n < 0) n = 0;
+    if (n > total - 1) n = total - 1;
+    if (n === current) return;
+    current = n;
+    render();
+  }
+  function next(){ go(current + 1); }
+  function prev(){ go(current - 1); }
+
+  function toggleNotes(force){
+    notesOn = (typeof force === 'boolean') ? force : !notesOn;
+    notesPanel.hidden = !notesOn;
+    btnNotes.setAttribute('aria-pressed', notesOn ? 'true' : 'false');
+  }
+
+  function toggleFullscreen(){
+    var el = document.documentElement;
+    if (!document.fullscreenElement) {
+      if (el.requestFullscreen) el.requestFullscreen().catch(function(){});
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen().catch(function(){});
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+  }
+  function onFsChange(){
+    var on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    btnFs.setAttribute('aria-pressed', on ? 'true' : 'false');
+    layout();
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if (e.target && /^(BUTTON|INPUT|TEXTAREA|SELECT|A)$/.test(e.target.tagName) && (k === ' ' || k === 'Enter')) return;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') {
+      e.preventDefault(); next();
+    } else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') {
+      e.preventDefault(); prev();
+    } else if (k === 'Home') {
+      e.preventDefault(); go(0);
+    } else if (k === 'End') {
+      e.preventDefault(); go(total - 1);
+    } else if (k === 'f' || k === 'F') {
+      e.preventDefault(); toggleFullscreen();
+    } else if (k === 'n' || k === 'N') {
+      e.preventDefault(); toggleNotes();
+    } else if (k === 'Escape') {
+      if (notesOn) toggleNotes(false);
+    }
+  });
+
+  btnPrev.addEventListener('click', prev);
+  btnNext.addEventListener('click', next);
+  btnNotes.addEventListener('click', function(){ toggleNotes(); });
+  btnFs.addEventListener('click', toggleFullscreen);
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+
+  var tx = 0, ty = 0, tt = 0, tracking = false;
+  document.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) return;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now(); tracking = true;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (!tracking) return; tracking = false;
+    if (!e.changedTouches || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    var dy = e.changedTouches[0].clientY - ty;
+    var dt = Date.now() - tt;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3 && dt < 800) {
+      if (dx < 0) next(); else prev();
+    }
+  }, {passive:true});
+
+  window.addEventListener('resize', layout);
+  window.addEventListener('hashchange', function(){
+    var n = parseInt((location.hash || '').replace('#', ''), 10);
+    if (n >= 1 && n <= total && n - 1 !== current) { current = n - 1; render(); }
+  });
+  window.addEventListener('orientationchange', function(){ setTimeout(layout, 120); });
+  window.addEventListener('beforeprint', function(){ document.body.classList.remove('reflow'); stage.style.transform = 'none'; });
+  window.addEventListener('afterprint', function(){ layout(); });
+
+  var h = parseInt((location.hash || '').replace('#', ''), 10);
+  if (h >= 1 && h <= total) current = h - 1;
+  layout();
+  render();
+})();
+</script>
+</body>
+</html>
